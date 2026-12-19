@@ -1,8 +1,8 @@
-# The project is tern.db. Git carries only the database and the files `ti publish` writes.
+# The project is tern.db. Git carries only the database, in pieces (db/), and the files `ti publish` writes.
 /*
 !/.gitignore
 !/.gitattributes
-!/tern.db
+!/db/
 !/bin/
 !/README.md
 !/README.ko.md

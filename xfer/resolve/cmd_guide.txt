@@ -1,0 +1,23 @@
+cmd_guide(args) =
+  if args == ["agent"]:
+    say("Windows PowerShell quick start (fresh directory, with ti on PATH):")
+    out_bytes(utf8(CLI_CHECK_DEMO))
+    say("One versioned suite, three inline cases, no separate fixture files; expect check: 3/3 passed and batch: applied 1 operations.")
+    say("Use ti ls main.tn and ti show main.tn:main for named items; ti put main.tn:main --file body.txt replaces that item.")
+    say("Read: ti show 'DIR/*' (outline of items and class methods), then ti show NAME or Cls.method for one item or one method of a class.")
+    say("Change: ti edit REF --old TEXT --new TEXT (part of an item or method; several edits: ti help edit); ti put main.tn:Cls.method --file m.txt replaces or adds one method.")
+    say("Use a write block for a whole source path: ti splits named items itself. Do not split a show outline or signatures.")
+    say("Inline text is exact UTF-8: JSON \\n means LF, omit it for no final LF. >>>! trims the final plan body newline only.")
+    say("Remove the two --check-* options to publish the batch without testing; run ti check main checks/cases.json separately.")
+    say("On other shells, send UTF-8 blocks on stdin or use --file PLAN; legacy path fixtures remain available via ti help check.")
+    say("Review with ti diff --stat, then use ti commit -m MESSAGE when ready.")
+    ret nil
+  if args != ["io"]: fail("guide io|agent")
+  say("File arguments: ti init --template cli, then ti run main -- FILE")
+  say("The cli template installs reusable cli/io.tn: cli_args(), cli_read_bytes(path), cli_read_text(path).")
+  say("Add #!uses cli/io.tn before code in sibling programs; inspect items with ti show cli/io.tn --all.")
+  say("Use cli_read_text for UTF-8; cli_read_bytes preserves bytes. Read failures exit 1.")
+  say("Runnable main.tn used by the cli template:")
+  out_bytes(utf8(CLI_START))
+  say("Reusable cli/io.tn:")
+  out_bytes(utf8(CLI_IO))

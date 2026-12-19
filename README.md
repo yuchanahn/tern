@@ -9,13 +9,17 @@ Phase 1 built and measured a programming language for LLMs. Its main finding was
 | phase | question | status |
 |---|---|---|
 | 1. Language | Can a language designed for LLMs make them write correct code with fewer tokens? | closed: no; summary in `PHASE1.md` |
-| 2. Codebase | Can a codebase organized for LLMs instead of humans make agents faster, cheaper and more often right? | started: this project now lives in one database (below); hypotheses and measurement design below |
+| 2. Codebase | Can a codebase organized for LLMs instead of humans make agents faster, cheaper and more often right? | started: this project lives in one database with branches, item-level merges and builds from items (below) |
 
 ## This repository is one database
 There are no source folders here. The whole project (compiler, runtime, language reference, tools, and its full history) is one database file, `tern.db`, in Tern's own format. Agents work on it through `ti`, a tool written in Tern (`bin/ti` is its Linux x86-64 build, `bin/ti.exe` its Windows x64 build); files and folders exist only as views exported from it. Git is kept only to carry the database between machines and to host this page, the license and sponsorship.
 
 - An **item** is the unit of code: one top-level definition with its comments (Tern and Python are split this way), or one whole file for everything else. Items have names, tags, computed dependencies and their own history.
 - **Versions** live in the database: `ti commit`, `ti log`, `ti diff`, `ti checkout`. The git history before the switch was imported, all six commits.
+- **Branches copy nothing.** A branch is a few refs; it costs only the items it changes, so parallel agents need no worktrees or folder copies. Each command names its branch (`-b NAME`), so agents on different branches never touch each other's state, and two writers on one branch are refused rather than silently merged.
+- **Merges are item by item.** Different items never conflict, only the same item changed on both sides. A merge also reports items that use something the other side changed or removed, builds the affected programs and commits only if they build; compile errors point at `path:item:line`.
+- **Builds read items, not folders.** `ti build` and `ti run` compile a program straight from a branch's items; `ti bootstrap` rebuilds the compiler from its seed item and checks its fixed point. Executables are cached by content.
+- **Agents use it as tools.** `ti mcp` serves the same commands over MCP (pack, show, put, commit, branch, merge, build, run, ...).
 - **Views**: `ti export -o DIR` writes the files for a build; `ti pack NAME` gives an agent one item and everything it depends on (for the compiler's median function, 5.6% of the program); `ti publish .` writes the few files git carries.
 - Contents are content-addressed (SHA-256) and deflate-compressed, both implemented in Tern: 97.6 MB of files and history in a 36 MB database. Every exported file is byte-identical to what git held.
 
@@ -24,7 +28,10 @@ bin/ti files                       # what is in the project
 bin/ti show compiler/front.tn:lex  # one item
 bin/ti pack p_if                   # an item and what it depends on
 bin/ti log                         # history
-bin/ti export -o tree              # files, for building or reading
+bin/ti branch fix-x                 # a branch; then: bin/ti -b fix-x put REF < new.tn
+bin/ti merge fix-x                  # into main, item by item
+bin/ti run tok README.md            # build from items and run
+bin/ti mcp                          # the same, as MCP tools for an agent
 ```
 Design notes and open questions: `bin/ti show items/DESIGN.md`.
 
@@ -88,11 +95,10 @@ What phase 1 left behind is the project's own toolchain. Tern the language (`SPE
 Needs Linux x86-64 or Windows x64 and nothing else; there is no C compiler, assembler, linker, shell or system library to install.
 ```
 git clone https://github.com/yuchanahn/tern && cd tern
-bin/ti export -o tree && cd tree                   # the project's files, from tern.db (bin\ti.exe on Windows)
-compiler/seed/tnc-linux-x64 --bootstrap compiler   # builds the compiler from its seed and checks tnc2 == tnc3
+bin/ti bootstrap                                   # builds the toolchain from the items in tern.db and checks tnc2 == tnc3
 ~/.tern-build/tern prog.tn < input.txt             # compile (cached) and run
 ```
-On Windows the seed is `compiler\seed\tnc-windows-x64.exe` and the driver `%USERPROFILE%\.tern-build\tern.exe`.
+On Windows use `bin\ti.exe`; the driver is `%USERPROFILE%\.tern-build\tern.exe`. `bin/ti export -o DIR` writes the project's files if you want to read them as a folder.
 A word-frequency program in Tern (50 tokens; the same program in idiomatic Python is 66):
 ```
 words = IN.lower().findall(r'[a-z]+')

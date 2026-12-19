@@ -1,0 +1,32 @@
+alpha 2025-08-08 monthly 1 nth 1 Thu until 2027-06-06
+beta 2000-02-29 yearly 1 until 2002-05-12
+gamma 2020-02-29 yearly 3 until 2023-06-09
+delta 2000-02-29 yearly 1
+eps 2020-03-27 monthly 3 last Tue except 2020-09-20,2020-09-25
+zeta 2025-05-08 monthly 2 nth 5 Fri
+---
+list zeta 2026-07-14 2027-07-14
+count alpha 2021-09-09 2029-11-26
+next 2021-07-02
+list delta 2020-02-29 2020-03-30
+busy 2024-05-06 2032-07-23
+list delta 2030-06-03 2030-06-09
+busy 2023-12-03 2032-02-19
+next 2030-05-31
+list delta 2026-05-03 2026-05-09
+list nosuch 2020-03-19 2021-03-19
+busy 2021-12-13 2022-01-12
+next 2025-01-24
+next 2020-03-13
+list nosuch 2024-02-01 2032-04-19
+count alpha 2030-01-30 2031-01-30
+count nosuch 2027-02-25 2028-02-25
+count alpha 2026-06-02 2026-06-02
+count gamma 2025-09-24 2026-09-24
+next 2021-05-26
+busy 2029-03-18 2029-03-18
+list gamma 2025-06-25 2025-08-24
+list eps 2021-02-04 2021-03-06
+list beta 2024-04-17 2024-05-17
+list nosuch 2020-05-17 2099-12-31
+next 2026-07-26

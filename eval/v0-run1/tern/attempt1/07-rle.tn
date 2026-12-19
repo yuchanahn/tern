@@ -1,0 +1,9 @@
+s = IN.strip
+out = []
+i = 0
+while i < s.len
+  j = i
+  while j < s.len and s[j] == s[i]: j += 1
+  out.push(s[i], str(j - i))
+  i = j
+print(out.join)

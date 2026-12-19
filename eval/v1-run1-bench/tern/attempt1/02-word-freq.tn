@@ -1,0 +1,2 @@
+t = IN.lower().findall("[a-z]+").tally
+print(t.items().sort(key=p => (-p[1], p[0])))

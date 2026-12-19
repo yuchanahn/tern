@@ -1,0 +1,8 @@
+ls = IN.split("\n")
+k = int(ls[0])
+text = ls.len > 1 ? ls[1] : ""
+shift(c) =
+  if "a" <= c <= "z": chr((ord(c) - 97 + k) % 26 + 97)
+  elif "A" <= c <= "Z": chr((ord(c) - 65 + k) % 26 + 65)
+  else: c
+print(text.chars.map(shift).join)

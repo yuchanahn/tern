@@ -1,0 +1,41 @@
+v = IN.ints
+n = v[0]
+m = v[1]
+price = v[2:2 + n]
+adj = fill(n, [])
+p = 2 + n
+for _ in 0..m
+  a, b, d = v[p], v[p + 1], v[p + 2]
+  adj[a].push((b, d))
+  adj[b].push((a, d))
+  p += 3
+q = v[p]
+p += 1
+INF = 1000000000000000000
+
+# state = city * (C + 1) + fuel
+solve(C, s, t) =
+  S = C + 1
+  dist = fill(n * S, INF)
+  dist[s * S] = 0
+  h = heap([(0, s * S)])
+  while h
+    c, u = hpop(h)
+    if c > dist[u]: next
+    city = u // S
+    f = u % S
+    if city == t: ret c
+    if f < C and c + price[city] < dist[u + 1]
+      dist[u + 1] = c + price[city]
+      hpush(h, (c + price[city], u + 1))
+    for (w, d) in adj[city]
+      if d <= f
+        x = w * S + f - d
+        if c < dist[x]
+          dist[x] = c
+          hpush(h, (c, x))
+  "impossible"
+
+for _ in 0..q
+  print(solve(v[p], v[p + 1], v[p + 2]))
+  p += 3

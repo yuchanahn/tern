@@ -1,0 +1,32 @@
+tm(s) =
+  h, m = s.split(':').map(int)
+  h * 60 + m
+
+ws = IN.words
+n = int(ws[0])
+ids = []
+ms = []
+for i in 0..n
+  st = tm(ws[2 + 3 * i])
+  en = tm(ws[3 + 3 * i])
+  ids.append(ws[1 + 3 * i])
+  ms.append((st, st - en, i, en))
+
+busy = heap()
+free = heap()
+rooms = 0
+room = fill(n, 0)
+for st, _, i, en in ms.sort
+  while busy.len > 0 and hpeek(busy)[0] <= st
+    hpush(free, hpop(busy)[1])
+  r = 0
+  if free.len > 0
+    r = hpop(free)
+  else
+    rooms += 1
+    r = rooms
+  room[i] = r
+  hpush(busy, (en, r))
+
+puts([ "{ids[i]} {room[i]}" for i in 0..n ])
+print("rooms {rooms}")

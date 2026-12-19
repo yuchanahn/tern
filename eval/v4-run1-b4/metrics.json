@@ -1,0 +1,733 @@
+{
+ "problems": {
+  "k01-bank": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "max_time": 0.02,
+      "changed": true,
+      "tokens": 625,
+      "tokens_nocomment": 612,
+      "chars": 1574,
+      "lines": 62,
+      "mtime": 1797620966.685915
+     },
+     "2": {
+      "status": "untested",
+      "max_time": null,
+      "changed": false,
+      "tokens": 625,
+      "tokens_nocomment": 612,
+      "chars": 1574,
+      "lines": 62,
+      "mtime": 1797621284.672526
+     },
+     "3": {
+      "status": "untested",
+      "max_time": null,
+      "changed": false,
+      "tokens": 625,
+      "tokens_nocomment": 612,
+      "chars": 1574,
+      "lines": 62,
+      "mtime": 1797621290.217561
+     },
+     "4": {
+      "status": "pass",
+      "max_time": 0.03,
+      "changed": false,
+      "tokens": 625,
+      "tokens_nocomment": 612,
+      "chars": 1574,
+      "lines": 62,
+      "mtime": 1797621296.466613
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "max_time": 0.03,
+      "changed": true,
+      "tokens": 717,
+      "tokens_nocomment": 713,
+      "chars": 2780,
+      "lines": 91,
+      "mtime": 1797620975.501819
+     },
+     "2": {
+      "status": "pass",
+      "max_time": 0.03,
+      "changed": false,
+      "tokens": 717,
+      "tokens_nocomment": 713,
+      "chars": 2780,
+      "lines": 91,
+      "mtime": 1797621284.232409
+     }
+    }
+   }
+  },
+  "k02-calc": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "max_time": 0.03,
+      "changed": true,
+      "tokens": 826,
+      "tokens_nocomment": 820,
+      "chars": 2114,
+      "lines": 95,
+      "mtime": 1797621007.291568
+     },
+     "2": {
+      "status": "untested",
+      "max_time": null,
+      "changed": false,
+      "tokens": 826,
+      "tokens_nocomment": 820,
+      "chars": 2114,
+      "lines": 95,
+      "mtime": 1797621284.654257
+     },
+     "3": {
+      "status": "untested",
+      "max_time": null,
+      "changed": false,
+      "tokens": 826,
+      "tokens_nocomment": 820,
+      "chars": 2114,
+      "lines": 95,
+      "mtime": 1797621290.227342
+     },
+     "4": {
+      "status": "pass",
+      "max_time": 0.03,
+      "changed": false,
+      "tokens": 826,
+      "tokens_nocomment": 820,
+      "chars": 2114,
+      "lines": 95,
+      "mtime": 1797621296.454651
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "max_time": 0.05,
+      "changed": true,
+      "tokens": 975,
+      "tokens_nocomment": 962,
+      "chars": 3645,
+      "lines": 160,
+      "mtime": 1797620992.859817
+     },
+     "2": {
+      "status": "pass",
+      "max_time": 0.04,
+      "changed": false,
+      "tokens": 975,
+      "tokens_nocomment": 962,
+      "chars": 3645,
+      "lines": 160,
+      "mtime": 1797621284.29502
+     }
+    }
+   }
+  },
+  "k03-justify": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "max_time": 0.31,
+      "changed": true,
+      "tokens": 388,
+      "tokens_nocomment": 372,
+      "chars": 1125,
+      "lines": 53,
+      "mtime": 1797621018.573409
+     },
+     "2": {
+      "status": "untested",
+      "max_time": null,
+      "changed": false,
+      "tokens": 388,
+      "tokens_nocomment": 372,
+      "chars": 1125,
+      "lines": 53,
+      "mtime": 1797621284.722381
+     },
+     "3": {
+      "status": "untested",
+      "max_time": null,
+      "changed": false,
+      "tokens": 388,
+      "tokens_nocomment": 372,
+      "chars": 1125,
+      "lines": 53,
+      "mtime": 1797621290.236129
+     },
+     "4": {
+      "status": "pass",
+      "max_time": 0.02,
+      "changed": false,
+      "tokens": 388,
+      "tokens_nocomment": 372,
+      "chars": 1125,
+      "lines": 53,
+      "mtime": 1797621296.47585
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "max_time": 0.02,
+      "changed": true,
+      "tokens": 437,
+      "tokens_nocomment": 433,
+      "chars": 1720,
+      "lines": 66,
+      "mtime": 1797621024.749526
+     },
+     "2": {
+      "status": "pass",
+      "max_time": 0.02,
+      "changed": false,
+      "tokens": 437,
+      "tokens_nocomment": 433,
+      "chars": 1720,
+      "lines": 66,
+      "mtime": 1797621284.233464
+     }
+    }
+   }
+  },
+  "k04-rooms": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "max_time": 0.84,
+      "changed": true,
+      "tokens": 252,
+      "tokens_nocomment": 249,
+      "chars": 574,
+      "lines": 32,
+      "mtime": 1797621034.97354
+     },
+     "2": {
+      "status": "untested",
+      "max_time": null,
+      "changed": false,
+      "tokens": 252,
+      "tokens_nocomment": 249,
+      "chars": 574,
+      "lines": 32,
+      "mtime": 1797621284.83632
+     },
+     "3": {
+      "status": "untested",
+      "max_time": null,
+      "changed": false,
+      "tokens": 252,
+      "tokens_nocomment": 249,
+      "chars": 574,
+      "lines": 32,
+      "mtime": 1797621290.21915
+     },
+     "4": {
+      "status": "pass",
+      "max_time": 0.71,
+      "changed": false,
+      "tokens": 252,
+      "tokens_nocomment": 249,
+      "chars": 574,
+      "lines": 32,
+      "mtime": 1797621296.495661
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "max_time": 0.94,
+      "changed": true,
+      "tokens": 331,
+      "tokens_nocomment": 319,
+      "chars": 999,
+      "lines": 41,
+      "mtime": 1797621034.768791
+     },
+     "2": {
+      "status": "pass",
+      "max_time": 0.88,
+      "changed": false,
+      "tokens": 331,
+      "tokens_nocomment": 319,
+      "chars": 999,
+      "lines": 41,
+      "mtime": 1797621284.244504
+     }
+    }
+   }
+  },
+  "k05-fuel": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "max_time": 0.05,
+      "changed": true,
+      "tokens": 376,
+      "tokens_nocomment": 374,
+      "chars": 805,
+      "lines": 37,
+      "mtime": 1797621048.682736
+     },
+     "2": {
+      "status": "untested",
+      "max_time": null,
+      "changed": false,
+      "tokens": 376,
+      "tokens_nocomment": 374,
+      "chars": 805,
+      "lines": 37,
+      "mtime": 1797621284.857554
+     },
+     "3": {
+      "status": "untested",
+      "max_time": null,
+      "changed": false,
+      "tokens": 376,
+      "tokens_nocomment": 374,
+      "chars": 805,
+      "lines": 37,
+      "mtime": 1797621290.444794
+     },
+     "4": {
+      "status": "pass",
+      "max_time": 0.04,
+      "changed": false,
+      "tokens": 376,
+      "tokens_nocomment": 374,
+      "chars": 805,
+      "lines": 37,
+      "mtime": 1797621296.672933
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "max_time": 0.06,
+      "changed": true,
+      "tokens": 438,
+      "tokens_nocomment": 436,
+      "chars": 1556,
+      "lines": 56,
+      "mtime": 1797621048.850723
+     },
+     "2": {
+      "status": "pass",
+      "max_time": 0.06,
+      "changed": false,
+      "tokens": 438,
+      "tokens_nocomment": 436,
+      "chars": 1556,
+      "lines": 56,
+      "mtime": 1797621284.448933
+     }
+    }
+   }
+  },
+  "k06-cache": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "max_time": 0.52,
+      "changed": true,
+      "tokens": 436,
+      "tokens_nocomment": 391,
+      "chars": 1186,
+      "lines": 57,
+      "mtime": 1797621067.661204
+     },
+     "2": {
+      "status": "untested",
+      "max_time": null,
+      "changed": false,
+      "tokens": 436,
+      "tokens_nocomment": 391,
+      "chars": 1186,
+      "lines": 57,
+      "mtime": 1797621284.935475
+     },
+     "3": {
+      "status": "untested",
+      "max_time": null,
+      "changed": false,
+      "tokens": 436,
+      "tokens_nocomment": 391,
+      "chars": 1186,
+      "lines": 57,
+      "mtime": 1797621290.431507
+     },
+     "4": {
+      "status": "pass",
+      "max_time": 0.34,
+      "changed": false,
+      "tokens": 436,
+      "tokens_nocomment": 391,
+      "chars": 1186,
+      "lines": 57,
+      "mtime": 1797621296.666785
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "max_time": 0.25,
+      "changed": true,
+      "tokens": 425,
+      "tokens_nocomment": 407,
+      "chars": 1609,
+      "lines": 53,
+      "mtime": 1797621060.316217
+     },
+     "2": {
+      "status": "pass",
+      "max_time": 0.31,
+      "changed": false,
+      "tokens": 425,
+      "tokens_nocomment": 407,
+      "chars": 1609,
+      "lines": 53,
+      "mtime": 1797621284.447956
+     }
+    }
+   }
+  },
+  "k07-diff": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "max_time": 0.33,
+      "changed": true,
+      "tokens": 309,
+      "tokens_nocomment": 286,
+      "chars": 633,
+      "lines": 32,
+      "mtime": 1797621086.813637
+     },
+     "2": {
+      "status": "untested",
+      "max_time": null,
+      "changed": false,
+      "tokens": 309,
+      "tokens_nocomment": 286,
+      "chars": 633,
+      "lines": 32,
+      "mtime": 1797621284.953094
+     },
+     "3": {
+      "status": "untested",
+      "max_time": null,
+      "changed": false,
+      "tokens": 309,
+      "tokens_nocomment": 286,
+      "chars": 633,
+      "lines": 32,
+      "mtime": 1797621290.422171
+     },
+     "4": {
+      "status": "pass",
+      "max_time": 0.31,
+      "changed": false,
+      "tokens": 309,
+      "tokens_nocomment": 286,
+      "chars": 633,
+      "lines": 32,
+      "mtime": 1797621296.682086
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "max_time": 0.19,
+      "changed": true,
+      "tokens": 436,
+      "tokens_nocomment": 428,
+      "chars": 1250,
+      "lines": 47,
+      "mtime": 1797621086.996183
+     },
+     "2": {
+      "status": "pass",
+      "max_time": 0.21,
+      "changed": false,
+      "tokens": 436,
+      "tokens_nocomment": 428,
+      "chars": 1250,
+      "lines": 47,
+      "mtime": 1797621284.451617
+     }
+    }
+   }
+  },
+  "k08-vm": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "max_time": 0.2,
+      "changed": true,
+      "tokens": 1249,
+      "tokens_nocomment": 1226,
+      "chars": 3305,
+      "lines": 103,
+      "mtime": 1797621129.148593
+     },
+     "2": {
+      "status": "untested",
+      "max_time": null,
+      "changed": false,
+      "tokens": 1249,
+      "tokens_nocomment": 1226,
+      "chars": 3305,
+      "lines": 103,
+      "mtime": 1797621285.044716
+     },
+     "3": {
+      "status": "untested",
+      "max_time": null,
+      "changed": false,
+      "tokens": 1249,
+      "tokens_nocomment": 1226,
+      "chars": 3305,
+      "lines": 103,
+      "mtime": 1797621290.449586
+     },
+     "4": {
+      "status": "pass",
+      "max_time": 0.09,
+      "changed": false,
+      "tokens": 1249,
+      "tokens_nocomment": 1226,
+      "chars": 3305,
+      "lines": 103,
+      "mtime": 1797621296.707465
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "max_time": 0.28,
+      "changed": true,
+      "tokens": 1373,
+      "tokens_nocomment": 1343,
+      "chars": 4852,
+      "lines": 151,
+      "mtime": 1797621114.567384
+     },
+     "2": {
+      "status": "pass",
+      "max_time": 0.28,
+      "changed": false,
+      "tokens": 1373,
+      "tokens_nocomment": 1343,
+      "chars": 4852,
+      "lines": 151,
+      "mtime": 1797621284.525194
+     }
+    }
+   }
+  },
+  "k09-linsolve": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "max_time": 0.18,
+      "changed": true,
+      "tokens": 393,
+      "tokens_nocomment": 380,
+      "chars": 817,
+      "lines": 40,
+      "mtime": 1797621142.970728
+     },
+     "2": {
+      "status": "untested",
+      "max_time": null,
+      "changed": false,
+      "tokens": 393,
+      "tokens_nocomment": 380,
+      "chars": 817,
+      "lines": 40,
+      "mtime": 1797621285.064787
+     },
+     "3": {
+      "status": "untested",
+      "max_time": null,
+      "changed": false,
+      "tokens": 393,
+      "tokens_nocomment": 380,
+      "chars": 817,
+      "lines": 40,
+      "mtime": 1797621290.629666
+     },
+     "4": {
+      "status": "pass",
+      "max_time": 0.05,
+      "changed": false,
+      "tokens": 393,
+      "tokens_nocomment": 380,
+      "chars": 817,
+      "lines": 40,
+      "mtime": 1797621296.88098
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "max_time": 0.12,
+      "changed": true,
+      "tokens": 388,
+      "tokens_nocomment": 386,
+      "chars": 1262,
+      "lines": 47,
+      "mtime": 1797621150.159596
+     },
+     "2": {
+      "status": "pass",
+      "max_time": 0.14,
+      "changed": false,
+      "tokens": 388,
+      "tokens_nocomment": 386,
+      "chars": 1262,
+      "lines": 47,
+      "mtime": 1797621284.636533
+     }
+    }
+   }
+  },
+  "k10-config": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "fail",
+      "max_time": 0.18,
+      "changed": true,
+      "tokens": 911,
+      "tokens_nocomment": 883,
+      "chars": 2642,
+      "lines": 106,
+      "mtime": 1797621213.27754
+     },
+     "2": {
+      "status": "fail",
+      "max_time": 0.02,
+      "changed": true,
+      "tokens": 915,
+      "tokens_nocomment": 886,
+      "chars": 2653,
+      "lines": 108,
+      "mtime": 1797621285.639806
+     },
+     "3": {
+      "status": "fail",
+      "max_time": 0.02,
+      "changed": true,
+      "tokens": 915,
+      "tokens_nocomment": 886,
+      "chars": 2653,
+      "lines": 108,
+      "mtime": 1797621291.337468
+     },
+     "4": {
+      "status": "pass",
+      "max_time": 0.02,
+      "changed": true,
+      "tokens": 933,
+      "tokens_nocomment": 904,
+      "chars": 2725,
+      "lines": 110,
+      "mtime": 1797621297.525623
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "fail",
+      "max_time": 0.1,
+      "changed": true,
+      "tokens": 1168,
+      "tokens_nocomment": 1149,
+      "chars": 4364,
+      "lines": 161,
+      "mtime": 1797621199.172683
+     },
+     "2": {
+      "status": "pass",
+      "max_time": 0.13,
+      "changed": true,
+      "tokens": 1179,
+      "tokens_nocomment": 1145,
+      "chars": 4440,
+      "lines": 161,
+      "mtime": 1797621285.164154
+     }
+    }
+   }
+  }
+ },
+ "summary": {
+  "tern": {
+   "problems": 10,
+   "first_try_pass": 9,
+   "final_pass": 10,
+   "mean_attempts_to_pass": 1.3,
+   "tokens_first_total": 5593,
+   "tokens_final_total": 5614,
+   "tokens_all_attempts_total": 8269,
+   "runtime_final_total_s": 1.64,
+   "tokens_to_first_pass_total": 8269,
+   "write_gap_median_s": 13.8,
+   "tokens_final_plus_spec": 7306
+  },
+  "py": {
+   "problems": 10,
+   "first_try_pass": 9,
+   "final_pass": 10,
+   "mean_attempts_to_pass": 1.1,
+   "tokens_first_total": 6576,
+   "tokens_final_total": 6572,
+   "tokens_all_attempts_total": 7721,
+   "runtime_final_total_s": 2.1,
+   "tokens_to_first_pass_total": 7721,
+   "write_gap_median_s": 10.0
+  },
+  "spec_tokens": 1692,
+  "breakeven_problems_per_context": 17.7
+ }
+}

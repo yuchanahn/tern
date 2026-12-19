@@ -1,0 +1,22 @@
+ls = IN.lines
+hd = ls[0].ints
+cap = hd[0]
+q = hd[1]
+# dict keeps insertion order: oldest key first
+cache = {}
+out = []
+for ln in ls[1:q + 1]
+  p = ln.split()
+  if p[0] == "get"
+    k = p[1]
+    if k in cache
+      v = cache.pop(k)
+      cache[k] = v
+      out.push(v)
+    else: out.push("-1")
+  else
+    k = p[1]
+    if k in cache: cache.pop(k)
+    cache[k] = p[2]
+    if cache.len > cap: cache.pop(cache.first)
+if out: print(out.join("\n"))

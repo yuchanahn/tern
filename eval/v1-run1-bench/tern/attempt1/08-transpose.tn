@@ -1,0 +1,5 @@
+xs = IN.ints
+R = xs[0]
+C = xs[1]
+a = xs.drop(2)
+print((0..C).map(j => (0..R).map(i => a[i * C + j])))

@@ -1,0 +1,168 @@
+import bisect
+
+WD = {'Mon': 0, 'Tue': 1, 'Wed': 2, 'Thu': 3, 'Fri': 4, 'Sat': 5, 'Sun': 6}
+END = days(2099, 12, 31)
+
+def pd(s):
+    y, m, d = s.split('-')
+    return days(int(y), int(m), int(d))
+
+def fd(n):
+    y, m, d = ymd(n)
+    return f"{y:04d}-{m:02d}-{d:02d}"
+
+def wday(n):
+    return (n + 3) % 7
+
+def mlen(y, m):
+    if m == 12:
+        return 31
+    return days(y, m + 1, 1) - days(y, m, 1)
+
+def isleap(y):
+    return (y % 4 == 0 and y % 100 != 0) or y % 400 == 0
+
+def gen(start, rule, lim, cnt):
+    res = []
+    def emit(d):
+        if d < start or d > lim:
+            return
+        if cnt is not None and len(res) >= cnt:
+            return
+        res.append(d)
+    kind = rule[0]
+    n = int(rule[1])
+    if kind == 'daily':
+        d = start
+        while d <= lim and (cnt is None or len(res) < cnt):
+            emit(d)
+            d += n
+    elif kind == 'weekly':
+        wds = sorted(set(WD[x] for x in rule[2].split(',')))
+        mon = start - wday(start)
+        while mon <= lim and (cnt is None or len(res) < cnt):
+            for w in wds:
+                emit(mon + w)
+            mon += 7 * n
+    elif kind == 'monthly':
+        sy, sm, sd = ymd(start)
+        y = sy
+        m = sm
+        while days(y, m, 1) <= lim and (cnt is None or len(res) < cnt):
+            ml = mlen(y, m)
+            if rule[2] == 'day':
+                dd = int(rule[3])
+                if dd <= ml:
+                    emit(days(y, m, dd))
+            elif rule[2] == 'last':
+                w = WD[rule[3]]
+                last = days(y, m, ml)
+                emit(last - (wday(last) - w) % 7)
+            else:
+                k = int(rule[3])
+                w = WD[rule[4]]
+                first = days(y, m, 1)
+                d = first + (w - wday(first)) % 7 + 7 * (k - 1)
+                if d < first + ml:
+                    emit(d)
+            m += n
+            while m > 12:
+                m -= 12
+                y += 1
+            if y > 2099:
+                break
+    else:
+        sy, sm, sd = ymd(start)
+        y = sy
+        while y <= 2099 and (cnt is None or len(res) < cnt):
+            if not (sm == 2 and sd == 29 and not isleap(y)):
+                d = days(y, sm, sd)
+                if d > lim:
+                    break
+                emit(d)
+            y += n
+    return res
+
+events = {}
+plines = IN.lines
+pos = 0
+while pos < len(plines) and plines[pos].strip() != '---':
+    p = plines[pos].split()
+    pos += 1
+    if len(p) == 0:
+        continue
+    name = p[0]
+    start = pd(p[1])
+    kind = p[2]
+    if kind == 'daily' or kind == 'yearly':
+        rl = 2
+    elif kind == 'weekly':
+        rl = 3
+    elif p[4] == 'nth':
+        rl = 5
+    else:
+        rl = 4
+    rule = p[2:2 + rl]
+    opts = p[2 + rl:]
+    lim = END
+    cnt = None
+    exc = set()
+    i = 0
+    while i + 1 < len(opts):
+        if opts[i] == 'until':
+            lim = min(lim, pd(opts[i + 1]))
+        elif opts[i] == 'count':
+            cnt = int(opts[i + 1])
+        elif opts[i] == 'except':
+            for x in opts[i + 1].split(','):
+                exc.add(pd(x))
+        i += 2
+    ds = gen(start, rule, lim, cnt)
+    events[name] = [d for d in ds if d not in exc]
+
+allset = set()
+for ds in events.values():
+    for d in ds:
+        allset.add(d)
+alldays = sorted(allset)
+
+out = []
+for line in plines[pos + 1:]:
+    q = line.split()
+    if len(q) == 0:
+        continue
+    if q[0] == 'list' or q[0] == 'count':
+        if q[1] not in events:
+            out.append('unknown')
+            continue
+        ds = events[q[1]]
+        a = bisect.bisect_left(ds, pd(q[2]))
+        b = bisect.bisect_right(ds, pd(q[3]))
+        if q[0] == 'count':
+            out.append(str(b - a))
+        elif b > a:
+            out.append(' '.join(fd(d) for d in ds[a:b]))
+        else:
+            out.append('none')
+    elif q[0] == 'next':
+        d0 = pd(q[1])
+        best = None
+        for name, ds in events.items():
+            i = bisect.bisect_left(ds, d0)
+            if i < len(ds) and (best is None or ds[i] < best):
+                best = ds[i]
+        if best is None:
+            out.append('none')
+        else:
+            names = []
+            for name, ds in events.items():
+                i = bisect.bisect_left(ds, best)
+                if i < len(ds) and ds[i] == best:
+                    names.append(name)
+            out.append(fd(best) + ' ' + ' '.join(sorted(names)))
+    elif q[0] == 'busy':
+        a = bisect.bisect_left(alldays, pd(q[1]))
+        b = bisect.bisect_right(alldays, pd(q[2]))
+        out.append(str(b - a))
+
+print("\n".join(out))

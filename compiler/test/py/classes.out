@@ -1,0 +1,13 @@
+Vec(4, 6) 52 2 Vec(4, 6)
+14 1 true V3
+Job(pri=1, name='a', tags=[]) true 
+a
+err 7 bad 3 bad
+1/2 Fraction(1, 2) 1 true 3/2 0.5 1/4 1 2 2 2
+1 0 1 2 9
+0 1 100 5
+14
+e2 boom
+CalcError deep 3
+tern: py/classes.py:93: runtime error: CalcError: uncaught
+    raise CalcError(1, "uncaught")

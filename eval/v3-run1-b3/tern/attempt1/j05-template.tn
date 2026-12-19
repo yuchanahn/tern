@@ -1,0 +1,47 @@
+ls = IN.lines
+n = int(ls[0].strip)
+vars = {}
+for ln in ls[1:n + 1]
+  k = ln.index("=")
+  vars[ln[:k]] = ln[k + 1:]
+t = ls[n + 1:].join("\n")
+FILTERS = ["upper", "lower", "len", "trim"]
+
+apply(v, f) =
+  if f == "upper": ret v.upper
+  if f == "lower": ret v.lower
+  if f == "len": ret str(v.len)
+  if f == "trim": ret v.strip(" ")
+  v
+
+out = []
+i = 0
+while i < t.len
+  if t[i:i + 2] == "\{\{"
+    out.push("\{")
+    i += 2
+    next
+  if t[i:i + 2] == "}}"
+    out.push("}")
+    i += 2
+    next
+  if t[i] == "\{"
+    nm = t.match("[a-z_][a-z0-9_]*", i + 1)
+    if nm != nil
+      j = i + 1 + nm.len
+      f = nil
+      e = -1
+      if j < t.len and t[j] == "}"
+        e = j + 1
+      elif j < t.len and t[j] == "|"
+        for x in FILTERS
+          if t[j + 1:j + 2 + x.len] == x + "}"
+            f = x
+            e = j + 2 + x.len
+      if e >= 0
+        out.push(nm in vars ? apply(vars[nm], f) : "<?" + nm + ">")
+        i = e
+        next
+  out.push(t[i])
+  i += 1
+print(out.join)

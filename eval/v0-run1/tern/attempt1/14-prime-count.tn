@@ -1,0 +1,11 @@
+xs = IN.ints
+q = xs[0]
+ns = xs[1:q+1]
+lim = max(ns + [1])
+isp = fill(lim + 1, true)
+isp[0] = false; isp[1] = false
+for i in 2..=isqrt(lim)
+  if isp[i]
+    for j in range(i*i, lim + 1, i): isp[j] = false
+cnt = isp.map(b => b ? 1 : 0).scan(0, (a, b) => a + b).drop(1)
+print(ns.map(x => cnt[x]).join("\n"))

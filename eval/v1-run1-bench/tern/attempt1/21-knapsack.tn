@@ -1,0 +1,10 @@
+xs = IN.ints
+n = xs[0]
+W = xs[1]
+dp = fill(W + 1, 0)
+for i in 0..n
+  w = xs[2 + 2 * i]
+  v = xs[3 + 2 * i]
+  for c in range(W, w - 1, -1)
+    if dp[c - w] + v > dp[c]: dp[c] = dp[c - w] + v
+print(dp[W])

@@ -1,0 +1,15 @@
+pr = {")": "(", "]": "[", "\}": "\{"}
+ok(s) =
+  st = []
+  for c in s
+    if c in "([\{": st.push(c)
+    elif c in ")]\}"
+      if not st or st.pop() != pr[c]: ret false
+  st.len == 0
+ls = IN.lines
+n = int(ls[0])
+out = []
+for i in 1..=n
+  s = i < ls.len ? ls[i] : ""
+  out.push(ok(s) ? "YES" : "NO")
+if out: print(out.join("\n"))

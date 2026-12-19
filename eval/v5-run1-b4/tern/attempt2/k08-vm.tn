@@ -1,0 +1,172 @@
+import re
+import sys
+
+REGS = 'abcdefgh'
+NAMERE = r'[A-Za-z_][A-Za-z0-9_]*'
+# operand kinds: R register, X register or int, L label
+SIG = {
+    'mov': 'RX', 'add': 'RX', 'sub': 'RX', 'mul': 'RX', 'div': 'RX', 'mod': 'RX',
+    'jmp': 'L', 'jz': 'XL', 'jnz': 'XL', 'jlt': 'XXL', 'call': 'L', 'ret': '',
+    'push': 'X', 'pop': 'R', 'out': 'X', 'halt': '',
+}
+
+def wrap(x):
+    return (x + 2147483648) % 4294967296 - 2147483648
+
+def isreg(s):
+    return len(s) == 1 and s in REGS
+
+def isint(s):
+    return re.fullmatch(r'-?[0-9]+', s) is not None
+
+def operand_ok(kind, s):
+    if kind == 'R':
+        return isreg(s)
+    if kind == 'X':
+        return isreg(s) or isint(s)
+    return re.fullmatch(NAMERE, s) is not None
+
+def check():
+    labels = {}
+    prog = []   # (op, args, line)
+    for ln, raw in enumerate(IN.lines, 1):
+        text = raw.split(';', 1)[0]
+        toks = text.split()
+        if len(toks) == 0:
+            continue
+        if ':' in toks[0]:
+            lab, _, rest = toks[0].partition(':')
+            if re.fullmatch(NAMERE, lab) is None or lab in labels:
+                return None, None, f"error: line {ln}: syntax"
+            labels[lab] = len(prog)
+            toks = toks[1:]
+            if rest != '':
+                toks = [rest] + toks
+            if len(toks) == 0:
+                continue
+        op = toks[0]
+        args = toks[1:]
+        if op not in SIG:
+            return None, None, f"error: line {ln}: syntax"
+        sig = SIG[op]
+        if len(args) != len(sig):
+            return None, None, f"error: line {ln}: syntax"
+        for k, s in zip(sig, args):
+            if not operand_ok(k, s):
+                return None, None, f"error: line {ln}: syntax"
+        prog.append((op, args, ln))
+    for op, args, ln in prog:
+        if SIG[op].endswith('L') and args[-1] not in labels:
+            return None, None, f"error: line {ln}: unknown label"
+    return prog, labels, None
+
+prog, labels, err = check()
+out = []
+if err is not None:
+    out.append(err)
+else:
+    # pre-resolve operands
+    code = []
+    for op, args, ln in prog:
+        sig = SIG[op]
+        ops = []
+        for k, s in zip(sig, args):
+            if k == 'R':
+                ops.append(REGS.index(s))
+            elif k == 'X':
+                if isreg(s):
+                    ops.append(('r', REGS.index(s)))
+                else:
+                    ops.append(('i', wrap(int(s))))
+            else:
+                ops.append(labels[s])
+        code.append((op, ops, ln))
+    regs = [0] * 8
+    stack = []
+    pc = 0
+    steps = 0
+    ninstr = len(code)
+
+    def val(x):
+        if x[0] == 'r':
+            return regs[x[1]]
+        return x[1]
+
+    def tdiv(a, b):
+        q = abs(a) // abs(b)
+        if (a < 0) != (b < 0):
+            return -q
+        return q
+
+    error = None
+    while pc < ninstr:
+        op, ops, ln = code[pc]
+        if steps >= 1000000:
+            error = f"error: line {ln}: step limit"
+            break
+        steps += 1
+        pc += 1
+        if op == 'mov':
+            regs[ops[0]] = val(ops[1])
+        elif op == 'add':
+            regs[ops[0]] = wrap(regs[ops[0]] + val(ops[1]))
+        elif op == 'sub':
+            regs[ops[0]] = wrap(regs[ops[0]] - val(ops[1]))
+        elif op == 'mul':
+            regs[ops[0]] = wrap(regs[ops[0]] * val(ops[1]))
+        elif op == 'div' or op == 'mod':
+            b = val(ops[1])
+            if b == 0:
+                error = f"error: line {ln}: division by zero"
+                break
+            a = regs[ops[0]]
+            q = tdiv(a, b)
+            if op == 'div':
+                regs[ops[0]] = wrap(q)
+            else:
+                regs[ops[0]] = wrap(a - b * q)
+        elif op == 'jmp':
+            pc = ops[0]
+        elif op == 'jz':
+            if val(ops[0]) == 0:
+                pc = ops[1]
+        elif op == 'jnz':
+            if val(ops[0]) != 0:
+                pc = ops[1]
+        elif op == 'jlt':
+            if val(ops[0]) < val(ops[1]):
+                pc = ops[2]
+        elif op == 'call':
+            if len(stack) >= 10000:
+                error = f"error: line {ln}: stack overflow"
+                break
+            stack.append(pc)
+            pc = ops[0]
+        elif op == 'ret':
+            if len(stack) == 0:
+                error = f"error: line {ln}: stack empty"
+                break
+            addr = stack.pop()
+            if addr < 0 or addr > ninstr:
+                error = f"error: line {ln}: bad address"
+                break
+            pc = addr
+        elif op == 'push':
+            if len(stack) >= 10000:
+                error = f"error: line {ln}: stack overflow"
+                break
+            stack.append(val(ops[0]))
+        elif op == 'pop':
+            if len(stack) == 0:
+                error = f"error: line {ln}: stack empty"
+                break
+            regs[ops[0]] = stack.pop()
+        elif op == 'out':
+            out.append(str(val(ops[0])))
+        else:
+            break
+    if error is not None:
+        out.append(error)
+
+if len(out) > 0:
+    sys.stdout.write("\n".join(out) + "\n")

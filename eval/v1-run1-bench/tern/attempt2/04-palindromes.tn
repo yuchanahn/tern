@@ -1,0 +1,8 @@
+ls = IN.lines
+n = int(ls[0])
+out = []
+for i in 1..=n
+  s = i < ls.len ? ls[i] : ""
+  k = s.lower().filter(c => c.isascii() and c.isalnum())
+  out.push(k == k.rev ? "YES" : "NO")
+if out: print(out.join("\n"))

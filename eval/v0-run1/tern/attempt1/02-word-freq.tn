@@ -1,0 +1,12 @@
+# words = maximal runs of ASCII letters, lowercased
+cnt = dd(0)
+cur = []
+for ch in IN
+  if "a" <= ch <= "z" or "A" <= ch <= "Z"
+    cur.push(ch.lower)
+  elif cur
+    cnt[cur.join] += 1
+    cur = []
+if cur: cnt[cur.join] += 1
+for (w, c) in cnt.items.sort(kv => (-kv[1], kv[0]))
+  print("{w} {c}")

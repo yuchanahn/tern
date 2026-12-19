@@ -1,0 +1,19 @@
+L0: div b a
+L1: jnz 7 L1
+L2: ret
+L3: ret
+add a a
+pop c
+jnz d L2
+push 6
+pop c
+div b -344453303
+mov c a
+mov b a
+out 1817178712
+div b 1656632300
+mod a -2422424117
+halt
+pop c
+push c
+jlt b 450537634 L1

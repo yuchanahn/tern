@@ -1,0 +1,20 @@
+xs = IN.ints
+n = xs[0]
+m = xs[1]
+adj = [[] for _ in 0..=n]
+indeg = fill(n + 1, 0)
+for i in 0..m
+  u = xs[2 + 2 * i]
+  v = xs[3 + 2 * i]
+  adj[u].push(v)
+  indeg[v] += 1
+# Kahn with a min-heap for the lexicographically smallest order
+h = heap((1..=n).filter(v => indeg[v] == 0))
+order = []
+while h
+  u = hpop(h)
+  order.push(u)
+  for v in adj[u]
+    indeg[v] -= 1
+    if indeg[v] == 0: hpush(h, v)
+print(order.len == n ? order : "CYCLE")

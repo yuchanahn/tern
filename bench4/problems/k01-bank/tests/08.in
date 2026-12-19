@@ -1,0 +1,13 @@
+open a 0
+limit a 100
+withdraw a 0.01
+month
+withdraw a 10.10
+month
+deposit a 12.11
+close a
+open a 0.99
+month
+open b 999.99
+month
+month

@@ -1,0 +1,132 @@
+class Bad(Exception):
+    pass
+
+def tokenize(s):
+    toks = []
+    i = 0
+    n = len(s)
+    while i < n:
+        ch = s[i]
+        if ch == ' ':
+            i += 1
+        elif '0' <= ch <= '9':
+            j = i
+            while j < n and '0' <= s[j] <= '9':
+                j += 1
+            toks.append(('num', s[i:j]))
+            i = j
+        elif 'a' <= ch <= 'z':
+            j = i
+            while j < n and 'a' <= s[j] <= 'z':
+                j += 1
+            toks.append(('name', s[i:j]))
+            i = j
+        elif ch in '+-*/^()':
+            toks.append(('op', ch))
+            i += 1
+        else:
+            raise Bad()
+    return toks
+
+class Parser:
+    def __init__(self, toks):
+        self.t = toks
+        self.i = 0
+
+    def isop(self, c):
+        return self.i < len(self.t) and self.t[self.i][0] == 'op' and self.t[self.i][1] == c
+
+    def expr(self):
+        n = self.term()
+        while self.isop('+') or self.isop('-'):
+            op = self.t[self.i][1]
+            self.i += 1
+            n = ('bin', op, n, self.term())
+        return n
+
+    def term(self):
+        n = self.unary()
+        while self.isop('*') or self.isop('/'):
+            op = self.t[self.i][1]
+            self.i += 1
+            n = ('bin', op, n, self.unary())
+        return n
+
+    def unary(self):
+        if self.isop('-'):
+            self.i += 1
+            return ('neg', self.unary())
+        return self.power()
+
+    def power(self):
+        a = self.atom()
+        if self.isop('^'):
+            self.i += 1
+            return ('bin', '^', a, self.unary())
+        return a
+
+    def atom(self):
+        if self.i >= len(self.t):
+            raise Bad()
+        tk = self.t[self.i]
+        if tk[0] == 'num':
+            self.i += 1
+            return ('num', str(int(tk[1])))
+        if tk[0] == 'name':
+            self.i += 1
+            return ('name', tk[1])
+        if self.isop('('):
+            self.i += 1
+            n = self.expr()
+            if not self.isop(')'):
+                raise Bad()
+            self.i += 1
+            return n
+        raise Bad()
+
+def level(n):
+    if n[0] == 'bin':
+        op = n[1]
+        if op == '+' or op == '-':
+            return 1
+        if op == '*' or op == '/':
+            return 2
+        return 4
+    if n[0] == 'neg':
+        return 3
+    return 5
+
+def fmt(n, need):
+    s = show(n)
+    if level(n) < need:
+        return '(' + s + ')'
+    return s
+
+def show(n):
+    k = n[0]
+    if k == 'num' or k == 'name':
+        return n[1]
+    if k == 'neg':
+        return '-' + fmt(n[1], 3)
+    op = n[1]
+    if op == '+' or op == '-':
+        return fmt(n[2], 1) + ' ' + op + ' ' + fmt(n[3], 2)
+    if op == '*' or op == '/':
+        return fmt(n[2], 2) + ' ' + op + ' ' + fmt(n[3], 3)
+    return fmt(n[2], 5) + '^' + fmt(n[3], 3)
+
+def solve(line):
+    try:
+        toks = tokenize(line)
+        p = Parser(toks)
+        tree = p.expr()
+        if p.i != len(toks):
+            return 'error'
+        return show(tree)
+    except Bad:
+        return 'error'
+
+out = []
+for line in IN.lines:
+    out.append(solve(line))
+print("\n".join(out))

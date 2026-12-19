@@ -1,0 +1,12 @@
+fn noret(a)
+  let b = a * 2
+print noret(4)
+fn early(n)
+  let i = 0
+  while 1
+    if i * i > n
+      ret i
+    let i = i + 1
+print early(1000000)
+ret 5
+print 6

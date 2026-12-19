@@ -1,0 +1,21 @@
+name = demo ; a comment
+[ Paths ]
+Root = /srv
+logs = ${root}/logs   # also a comment
+quoted = "${root}; not a comment"  tail
+long = one \
+   two \
+three
+[app]
+title = "say \"hi\"" for ${.name}
+loop = ${loop}
+bad = ${paths.nope}
+%%
+paths.logs
+PATHS.QUOTED
+paths.long
+app.title
+app.loop
+app.bad
+app.none
+.name

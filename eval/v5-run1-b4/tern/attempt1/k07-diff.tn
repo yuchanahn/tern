@@ -1,0 +1,50 @@
+import sys
+
+src = IN.lines
+sep = src.index('---')
+A = src[:sep]
+B = src[sep + 1:]
+
+ids = {}
+def code(s):
+    if s not in ids:
+        ids[s] = len(ids)
+    return ids[s]
+
+a = [code(s) for s in A]
+b = [code(s) for s in B]
+n = len(a)
+m = len(b)
+
+# L[i][j] = LCS length of a[i:], b[j:]
+L = [[0] * (m + 1) for _ in range(n + 1)]
+for i in range(n - 1, -1, -1):
+    row = L[i]
+    below = L[i + 1]
+    ai = a[i]
+    for j in range(m - 1, -1, -1):
+        if ai == b[j]:
+            row[j] = below[j + 1] + 1
+        else:
+            x = below[j]
+            y = row[j + 1]
+            row[j] = x if x > y else y
+
+out = []
+i = 0
+j = 0
+while i < n or j < m:
+    cur = L[i][j]
+    if i < n and L[i + 1][j] == cur:
+        out.append('- ' + A[i])
+        i += 1
+    elif i < n and j < m and a[i] == b[j] and L[i + 1][j + 1] + 1 == cur:
+        out.append('  ' + A[i])
+        i += 1
+        j += 1
+    else:
+        out.append('+ ' + B[j])
+        j += 1
+
+if len(out) > 0:
+    sys.stdout.write("\n".join(out) + "\n")

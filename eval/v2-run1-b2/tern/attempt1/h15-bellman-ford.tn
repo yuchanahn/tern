@@ -1,0 +1,20 @@
+# h15: Bellman-Ford with reachable negative cycle detection
+xs = IN.ints
+n = xs[0]
+m = xs[1]
+s = xs[2]
+E = [(xs[3 + 3 * i], xs[4 + 3 * i], xs[5 + 3 * i]) for i in 0..m]
+d = fill(n + 1, nil)
+d[s] = 0
+for it in 0..n - 1:
+  ch = false
+  for (u, v, w) in E:
+    if d[u] != nil and (d[v] == nil or d[u] + w < d[v]):
+      d[v] = d[u] + w
+      ch = true
+  if not ch: break
+neg = E.any(e => d[e[0]] != nil and (d[e[1]] == nil or d[e[0]] + e[2] < d[e[1]]))
+if neg:
+  print("NEGATIVE CYCLE")
+else:
+  print(d.drop(1).map(x => x == nil ? "INF" : x))

@@ -1,0 +1,13 @@
+ls = IN.split("\n")
+n = int(ls[0])
+match = {")": "(", "]": "[", "\}": "\{"}
+balanced(s) =
+  st = []
+  for ch in s
+    if ch in "([\{": st.push(ch)
+    elif ch in match
+      if not st or st.pop != match[ch]: ret false
+  st.len == 0
+for i in 1..=n
+  s = i < ls.len ? ls[i] : ""
+  print(balanced(s) ? "YES" : "NO")

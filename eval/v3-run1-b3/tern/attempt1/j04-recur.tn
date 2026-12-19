@@ -1,0 +1,51 @@
+WD = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+dn(s) =
+  p = s.ints
+  days(p[0], p[1], p[2])
+leap(y) = y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)
+dim(y, m) = m == 2 ? (leap(y) ? 29 : 28) : (m in [4, 6, 9, 11] ? 30 : 31)
+
+ls = IN.lines
+A = dn(ls[0].words[0])
+B = dn(ls[0].words[1])
+occ = []
+for ln in ls[1:]
+  w = ln.words
+  if w.len == 0: next
+  name = w[0]
+  st = dn(w[1])
+  if w[2] == "every"
+    n = int(w[3][:-1])
+    k = A > st ? (A - st + n - 1) // n : 0
+    d = st + k * n
+    while d <= B
+      occ.push((d, name))
+      d += n
+  elif w[2] == "monthly"
+    y, m, sd = ymd(st)
+    ay, am, _ = ymd(A)
+    if (ay, am) > (y, m)
+      y = ay
+      m = am
+    by, bm, _ = ymd(B)
+    while (y, m) <= (by, bm)
+      d = days(y, m, min(sd, dim(y, m)))
+      if A <= d <= B and d >= st: occ.push((d, name))
+      m += 1
+      if m == 13
+        y += 1
+        m = 1
+  elif w[2] == "weekly"
+    f0 = max(st, A)
+    for wd in set(w[3].split(","))
+      t = WD.index(wd)
+      d = f0 + (t - (f0 + 3) % 7) % 7
+      while d <= B
+        occ.push((d, name))
+        d += 7
+
+out = []
+for (d, name) in occ.sort
+  y, m, dd2 = ymd(d)
+  out.push("%04d-%02d-%02d %s %s" % (y, m, dd2, name, WD[(d + 3) % 7]))
+puts(out)

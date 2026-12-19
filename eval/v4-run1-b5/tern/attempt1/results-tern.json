@@ -1,0 +1,62 @@
+{
+ "m01-sheet": {
+  "status": "pass",
+  "tests": 15,
+  "max_time": 0.19,
+  "detail": null
+ },
+ "m02-mini": {
+  "status": "pass",
+  "tests": 12,
+  "max_time": 0.23,
+  "detail": null
+ },
+ "m03-parens": {
+  "status": "pass",
+  "tests": 8,
+  "max_time": 0.27,
+  "detail": null
+ },
+ "m04-recur": {
+  "status": "pass",
+  "tests": 9,
+  "max_time": 0.03,
+  "detail": null
+ },
+ "m05-life": {
+  "status": "pass",
+  "tests": 15,
+  "max_time": 1.71,
+  "detail": null
+ },
+ "m06-words": {
+  "status": "pass",
+  "tests": 7,
+  "max_time": 0.06,
+  "detail": null
+ },
+ "m07-trains": {
+  "status": "pass",
+  "tests": 9,
+  "max_time": 0.13,
+  "detail": null
+ },
+ "m08-elevator": {
+  "status": "pass",
+  "tests": 13,
+  "max_time": 0.62,
+  "detail": null
+ },
+ "m09-decimal": {
+  "status": "pass",
+  "tests": 6,
+  "max_time": 0.19,
+  "detail": null
+ },
+ "m10-jsonq": {
+  "status": "pass",
+  "tests": 8,
+  "max_time": 0.09,
+  "detail": null
+ }
+}

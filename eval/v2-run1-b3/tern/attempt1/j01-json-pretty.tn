@@ -1,0 +1,106 @@
+# j01: parse JSON, pretty-print with sorted keys
+s = IN
+n = s.len
+p = [0]
+WS = " \t\n" + chr(13)
+esc = {"b": chr(8), "f": chr(12), "n": "\n", "r": chr(13), "t": "\t", '"': '"', "\\": "\\", "/": "/"}
+ctl = {8: "\\b", 12: "\\f", 10: "\\n", 13: "\\r", 9: "\\t"}
+
+ws() =
+  while p[0] < n and s[p[0]] in WS: p[0] += 1
+
+pstr() =
+  p[0] += 1
+  out = []
+  while s[p[0]] != '"':
+    c = s[p[0]]
+    if c == "\\":
+      e = s[p[0] + 1]
+      if e == "u":
+        out.push(chr(int(s[p[0] + 2 : p[0] + 6], 16)))
+        p[0] += 6
+      else:
+        out.push(esc[e])
+        p[0] += 2
+    else:
+      out.push(c)
+      p[0] += 1
+  p[0] += 1
+  out.join
+
+pv() =
+  ws()
+  c = s[p[0]]
+  if c == '{':
+    p[0] += 1
+    m = []
+    ws()
+    if s[p[0]] == '}':
+      p[0] += 1
+      ret ["obj", m]
+    while true:
+      ws()
+      k = pstr()
+      ws()
+      p[0] += 1
+      m.push((k, pv()))
+      ws()
+      if s[p[0]] == ",":
+        p[0] += 1
+      else:
+        p[0] += 1
+        ret ["obj", m]
+  if c == "[":
+    p[0] += 1
+    a = []
+    ws()
+    if s[p[0]] == "]":
+      p[0] += 1
+      ret ["arr", a]
+    while true:
+      a.push(pv())
+      ws()
+      if s[p[0]] == ",":
+        p[0] += 1
+      else:
+        p[0] += 1
+        ret ["arr", a]
+  if c == '"': ret ["str", pstr()]
+  for w in ["true", "false", "null"]:
+    if s[p[0] : p[0] + w.len] == w:
+      p[0] += w.len
+      ret ["lit", w]
+  st = p[0]
+  if s[p[0]] == "-": p[0] += 1
+  while p[0] < n and s[p[0]] in "0123456789": p[0] += 1
+  ["lit", str(int(s[st : p[0]]))]
+
+qs(t) =
+  r = ['"']
+  for c in t:
+    o = ord(c)
+    if c == '"':
+      r.push('\\"')
+    elif c == "\\":
+      r.push("\\\\")
+    elif o < 32:
+      r.push(o in ctl ? ctl[o] : "\\u%04x" % o)
+    else:
+      r.push(c)
+  r.push('"')
+  r.join
+
+pp(v, ind) =
+  t = v[0]
+  if t == "str": ret qs(v[1])
+  if t == "lit": ret v[1]
+  items = v[1]
+  if items.len == 0: ret t == "obj" ? '{}' : '[]'
+  pad = " " * (ind + 2)
+  if t == "obj":
+    parts = items.sort(key=kv => kv[0]).map(kv => pad + qs(kv[0]) + ": " + pp(kv[1], ind + 2))
+    ret '{' + "\n" + parts.join(",\n") + "\n" + " " * ind + '}'
+  parts = items.map(x => pad + pp(x, ind + 2))
+  "[\n" + parts.join(",\n") + "\n" + " " * ind + "]"
+
+print(pp(pv(), 0))

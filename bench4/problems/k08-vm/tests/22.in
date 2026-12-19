@@ -1,0 +1,13 @@
+L0: jz 1535092998 L3
+L1: push -2414914039
+L2: sub d 2
+L3: add b a
+halt
+div a -4
+jlt -1431533136 c L0
+add a -2724011816
+out 3
+add b 476534029
+out 1
+out b
+mod a d

@@ -1,0 +1,16 @@
+{
+ "k10-config": {
+  "status": "fail",
+  "tests": 9,
+  "max_time": 0.02,
+  "detail": {
+   "test": "01",
+   "kind": "wrong",
+   "stderr": "",
+   "input_head": "name = demo ; a comment\n[ Paths ]\nRoot = /srv\nlogs = ${root}/logs   # also a comment\nquoted = \"${root}; not a comment\"  tail\nlong = one \\\n   two \\\nthree\n[app]\ntitle = \"say \\\"hi\\\"\" for ${.name}\nloop = ",
+   "first_diff_line": 5,
+   "expected": "error: missing paths.nope",
+   "got": "error: missing {rs}.{rk}"
+  }
+ }
+}

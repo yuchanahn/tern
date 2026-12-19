@@ -1,0 +1,11 @@
+10
+open alice
+open bob
+deposit alice 100
+transfer alice bob 30
+withdraw bob 50
+freeze bob
+deposit bob 5
+unfreeze bob
+open alice
+close alice

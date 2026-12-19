@@ -1,0 +1,19 @@
+xs = IN.ints
+n = xs[0]
+m = xs[1]
+s = xs[2]
+es = (0..m).map(i => (xs[3 + 3 * i], xs[4 + 3 * i], xs[5 + 3 * i]))
+d = fill(n + 1, inf)
+d[s] = 0
+neg = false
+# n rounds; a change in round n means a reachable negative cycle
+for it in 0..n
+  ch = false
+  for (u, v, w) in es
+    if d[u] < inf and d[u] + w < d[v]
+      d[v] = d[u] + w
+      ch = true
+  if not ch: break
+  if it == n - 1: neg = true
+if neg: print("NEGATIVE CYCLE")
+else: print((1..=n).map(v => d[v] == inf ? "INF" : d[v]))

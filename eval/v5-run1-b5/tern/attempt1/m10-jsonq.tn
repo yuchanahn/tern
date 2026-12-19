@@ -1,0 +1,182 @@
+import json
+import re
+
+class Bad(Exception):
+    pass
+
+ESC = {'"': '\\"', '\\': '\\\\', '\n': '\\n', '\r': '\\r', '\t': '\\t', chr(8): '\\b', chr(12): '\\f'}
+
+def qstr(s):
+    parts = []
+    for ch in s:
+        if ch in ESC:
+            parts.append(ESC[ch])
+        elif ord(ch) < 32:
+            parts.append('\\u%04x' % ord(ch))
+        else:
+            parts.append(ch)
+    return '"' + ''.join(parts) + '"'
+
+def dump(x):
+    if x is None:
+        return 'null'
+    if x is True:
+        return 'true'
+    if x is False:
+        return 'false'
+    if isinstance(x, str):
+        return qstr(x)
+    if isinstance(x, list):
+        return '[' + ', '.join(dump(v) for v in x) + ']'
+    if isinstance(x, dict):
+        return '{' + ', '.join(qstr(k) + ': ' + dump(v) for k, v in x.items()) + '}'
+    if isinstance(x, float):
+        return repr(x)
+    return str(x)
+
+def kind(x):
+    if x is True or x is False:
+        return 'bool'
+    if x is None:
+        return 'null'
+    if isinstance(x, str):
+        return 'str'
+    if isinstance(x, dict):
+        return 'obj'
+    if isinstance(x, list):
+        return 'arr'
+    return 'num'
+
+def children(x):
+    if isinstance(x, dict):
+        return list(x.values())
+    if isinstance(x, list):
+        return x
+    return []
+
+def jeq(a, b):
+    ka = kind(a)
+    kb = kind(b)
+    if ka != kb or ka == 'obj' or ka == 'arr':
+        return False
+    if ka == 'null':
+        return True
+    return a == b
+
+def compare(a, op, b):
+    if op == '==':
+        return jeq(a, b)
+    if op == '!=':
+        return not jeq(a, b)
+    ka = kind(a)
+    kb = kind(b)
+    if ka != kb or (ka != 'num' and ka != 'str'):
+        return False
+    if op == '<':
+        return a < b
+    if op == '<=':
+        return a <= b
+    if op == '>':
+        return a > b
+    return a >= b
+
+NAME = r'[A-Za-z_][A-Za-z0-9_]*'
+STR = r'"(?:[^"\\]|\\.)*"'
+NUM = r'-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?'
+
+def parse_query(q):
+    if not q.startswith('$'):
+        raise Bad()
+    steps = []
+    i = 1
+    n = len(q)
+    while i < n:
+        if q.startswith('..', i):
+            m = re.compile(NAME).match(q, i + 2)
+            if m is None:
+                raise Bad()
+            steps.append(('desc', m.group(0)))
+            i = m.end()
+        elif q[i] == '.':
+            if i + 1 < n and q[i + 1] == '*':
+                steps.append(('all',))
+                i += 2
+                continue
+            m = re.compile(NAME).match(q, i + 1)
+            if m is None:
+                raise Bad()
+            steps.append(('key', m.group(0)))
+            i = m.end()
+        elif q[i] == '[':
+            if q.startswith('[*]', i):
+                steps.append(('all',))
+                i += 3
+                continue
+            m = re.compile(r'\[(' + STR + r')\]').match(q, i)
+            if m is not None:
+                steps.append(('key', json.loads(m.group(1))))
+                i = m.end()
+                continue
+            m = re.compile(r'\[(-?[0-9]+)\]').match(q, i)
+            if m is not None:
+                steps.append(('idx', int(m.group(1))))
+                i = m.end()
+                continue
+            m = re.compile(r'\[\?(' + NAME + r') *(==|!=|<=|>=|<|>) *(' + STR + '|' + NUM + r'|true|false|null)\]').match(q, i)
+            if m is not None:
+                steps.append(('filter', m.group(1), m.group(2), json.loads(m.group(3))))
+                i = m.end()
+                continue
+            raise Bad()
+        else:
+            raise Bad()
+    return steps
+
+def desc(x, name, out):
+    if isinstance(x, dict) and name in x:
+        out.append(x[name])
+    for c in children(x):
+        desc(c, name, out)
+
+def run(doc, steps):
+    cur = [doc]
+    for st in steps:
+        nxt = []
+        k = st[0]
+        for x in cur:
+            if k == 'key':
+                if isinstance(x, dict) and st[1] in x:
+                    nxt.append(x[st[1]])
+            elif k == 'idx':
+                if isinstance(x, list):
+                    j = st[1]
+                    if j < 0:
+                        j += len(x)
+                    if 0 <= j < len(x):
+                        nxt.append(x[j])
+            elif k == 'all':
+                nxt.extend(children(x))
+            elif k == 'desc':
+                desc(x, st[1], nxt)
+            else:
+                for c in children(x):
+                    if isinstance(c, dict) and st[1] in c and compare(c[st[1]], st[2], st[3]):
+                        nxt.append(c)
+        cur = nxt
+    return cur
+
+src = IN.lines
+sep = 0
+while sep < len(src) and src[sep].strip() != '---':
+    sep += 1
+doc = json.loads("\n".join(src[:sep]))
+
+out = []
+for q in src[sep + 1:]:
+    try:
+        steps = parse_query(q)
+    except Bad:
+        out.append('error')
+        continue
+    out.append(dump(run(doc, steps)))
+print("\n".join(out))

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+tools/vendor/
+*.o
+*.a
+*.so
+*.exe
+.tern-build/
+
+private/

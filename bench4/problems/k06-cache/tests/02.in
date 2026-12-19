@@ -1,0 +1,21 @@
+1
+1 get k1
+3 get k1
+3 set k0 v985 2
+3 set k0 v220 3
+3 get k0
+5 set k2 v924 0
+5 get k1
+6 set k0 v58 5
+7 get k2
+9 set k1 v774 1
+11 get k1
+11 set k0 v290 0
+11 get k1
+12 set k0 v159 0
+13 get k0
+13 get k0
+13 get k2
+13 set k0 v469 4
+13 count
+15 get k1

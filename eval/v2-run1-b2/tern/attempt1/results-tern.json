@@ -1,0 +1,92 @@
+{
+ "h01-mean": {
+  "status": "pass",
+  "tests": 11,
+  "max_time": 0.03,
+  "detail": null
+ },
+ "h02-big-div": {
+  "status": "pass",
+  "tests": 2,
+  "max_time": 0.01,
+  "detail": null
+ },
+ "h03-paragraphs": {
+  "status": "pass",
+  "tests": 11,
+  "max_time": 0.01,
+  "detail": null
+ },
+ "h04-subtree": {
+  "status": "pass",
+  "tests": 7,
+  "max_time": 0.15,
+  "detail": null
+ },
+ "h05-ranking": {
+  "status": "pass",
+  "tests": 5,
+  "max_time": 0.14,
+  "detail": null
+ },
+ "h06-grid-ops": {
+  "status": "pass",
+  "tests": 5,
+  "max_time": 0.02,
+  "detail": null
+ },
+ "h07-dates": {
+  "status": "pass",
+  "tests": 2,
+  "max_time": 0.01,
+  "detail": null
+ },
+ "h08-csv": {
+  "status": "pass",
+  "tests": 2,
+  "max_time": 0.01,
+  "detail": null
+ },
+ "h09-meetings": {
+  "status": "pass",
+  "tests": 7,
+  "max_time": 0.13,
+  "detail": null
+ },
+ "h10-fib-mod": {
+  "status": "pass",
+  "tests": 3,
+  "max_time": 0.02,
+  "detail": null
+ },
+ "h11-path-count": {
+  "status": "pass",
+  "tests": 7,
+  "max_time": 0.11,
+  "detail": null
+ },
+ "h12-justify": {
+  "status": "pass",
+  "tests": 8,
+  "max_time": 0.06,
+  "detail": null
+ },
+ "h13-window-max": {
+  "status": "pass",
+  "tests": 7,
+  "max_time": 0.06,
+  "detail": null
+ },
+ "h14-roman": {
+  "status": "pass",
+  "tests": 2,
+  "max_time": 0.01,
+  "detail": null
+ },
+ "h15-bellman-ford": {
+  "status": "pass",
+  "tests": 10,
+  "max_time": 0.01,
+  "detail": null
+ }
+}

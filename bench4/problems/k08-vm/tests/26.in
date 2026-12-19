@@ -1,0 +1,22 @@
+L0: push c
+L1: mov b -2862998608
+L2: div c a
+L3: out 6
+div c 0
+add b -1037109106
+div c -2944924611
+jlt 0 8 L2
+mul d 450221712
+jz c L2
+div c 9
+out -2238839077
+out c
+out -1927323125
+pop c
+push 4
+jlt c -1344632408 L1
+pop d
+add c -1
+pop a
+pop c
+jnz 2 L0

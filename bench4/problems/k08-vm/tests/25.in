@@ -1,0 +1,13 @@
+L0: halt
+L1: halt
+L2: push a
+L3: out b
+mod d 6
+call L3
+jnz d L1
+mul b -845155990
+jlt 8 b L0
+jz 1244552113 L3
+add c c
+mul c 6
+call L2

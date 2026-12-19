@@ -1,0 +1,56 @@
+tokenize(s) =
+  toks = []
+  i = 0
+  while i < s.len
+    ch = s[i]
+    if ch.isdigit
+      j = i
+      while j < s.len and s[j].isdigit: j += 1
+      toks.push(int(s[i:j]))
+      i = j
+    else
+      if not ch.isspace: toks.push(ch)
+      i += 1
+  toks
+
+# integer division truncating toward zero
+tdiv(a, b) =
+  q = abs(a) // abs(b)
+  if (a < 0) == (b < 0): q
+  else: -q
+
+evaluate(s) =
+  toks = tokenize(s)
+  pos = [0]
+  peek() = pos[0] < toks.len ? toks[pos[0]] : nil
+  adv() =
+    t = toks[pos[0]]
+    pos[0] += 1
+    t
+  expr() =
+    v = term()
+    while peek() == "+" or peek() == "-"
+      op = adv()
+      r = term()
+      v = op == "+" ? v + r : v - r
+    v
+  term() =
+    v = factor()
+    while peek() == "*" or peek() == "/"
+      op = adv()
+      r = factor()
+      v = op == "*" ? v * r : tdiv(v, r)
+    v
+  factor() =
+    t = adv()
+    if t == "-": -factor()
+    elif t == "("
+      v = expr()
+      adv()
+      v
+    else: t
+  expr()
+
+ls = IN.split("\n")
+n = int(ls[0])
+for i in 1..=n: print(evaluate(ls[i]))

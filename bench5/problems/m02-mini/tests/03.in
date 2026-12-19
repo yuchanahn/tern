@@ -1,0 +1,10 @@
+fn even(n)
+  if n == 0
+    ret 1
+  ret odd(n - 1)
+fn odd(n)
+  if n == 0
+    ret 0
+  ret even(n - 1)
+print even(60001)
+print odd(60001)

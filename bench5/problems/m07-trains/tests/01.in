@@ -1,0 +1,13 @@
+trip t1 A@08:00 B@08:10 C@08:30
+trip t2 B@08:12 D@08:20
+trip t3 D@08:21 C@08:25
+trip t4 B@08:15 C@08:28
+trip t5 C@08:40 A@09:00
+transfer D 2
+transfer B 3
+query A C 08:00
+query A C 08:01
+query A D 07:00
+query B B 10:00
+query C B 08:00
+query A A 23:59

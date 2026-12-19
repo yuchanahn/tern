@@ -1,0 +1,12 @@
+fn loud(x)
+  print x
+  ret x
+print loud(1) or loud(2)
+print loud(0) or loud(3) and loud(0)
+print loud(0) and loud(4) or loud(5)
+print loud(9) + loud(8) * loud(7)
+print loud(2) - loud(1) < loud(3) == loud(1)
+fn div(a, b)
+  ret a / b
+print div(loud(10), loud(0))
+print 1

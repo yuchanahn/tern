@@ -1,0 +1,8 @@
+/srv/logs
+${root}; not a comment  tail
+one two three
+say "hi" for demo
+error: cycle
+error: missing paths.nope
+not found
+demo

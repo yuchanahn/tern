@@ -1,0 +1,201 @@
+3
+0 get k3
+2 set k7 v847 11
+3 get k1
+3 set k6 v111 9
+4 set k5 v660 0
+6 set k0 v209 17
+8 set k2 v374 1
+10 set k2 v989 0
+12 set k6 v717 8
+13 set k1 v618 15
+15 set k7 v188 0
+16 get k1
+17 get k4
+17 set k2 v831 8
+19 set k3 v160 10
+21 del k5
+23 get k1
+23 get k6
+25 get k1
+26 get k3
+28 set k6 v791 0
+28 set k1 v717 0
+29 del k0
+29 del k3
+31 get k2
+33 get k7
+34 del k7
+35 set k2 v728 0
+37 del k4
+39 set k6 v57 5
+40 get k7
+42 get k6
+42 set k3 v59 12
+42 set k0 v621 2
+44 set k4 v602 13
+46 set k3 v437 10
+48 get k0
+48 get k1
+48 del k7
+50 set k2 v504 0
+52 get k5
+53 set k7 v797 7
+55 set k0 v707 4
+57 set k5 v720 0
+59 get k7
+59 set k6 v137 0
+60 count
+60 get k5
+60 set k1 v228 2
+61 set k6 v818 0
+62 del k3
+63 get k2
+65 get k5
+66 get k3
+67 get k3
+67 get k7
+67 set k4 v29 18
+67 set k5 v980 4
+67 set k1 v269 20
+68 get k3
+68 get k3
+70 set k6 v273 0
+72 get k3
+73 del k6
+75 set k5 v777 16
+76 get k3
+76 set k3 v2 0
+78 get k2
+80 get k0
+80 set k6 v375 20
+82 set k4 v696 0
+82 get k7
+83 set k7 v659 0
+83 get k3
+83 del k2
+84 del k1
+86 count
+86 set k1 v707 0
+86 get k6
+86 set k5 v203 18
+87 del k6
+88 get k4
+90 del k4
+92 get k1
+94 set k3 v834 4
+94 get k4
+96 get k7
+96 del k5
+98 set k2 v182 8
+98 get k3
+98 get k5
+98 get k0
+99 get k7
+101 set k4 v788 12
+102 get k3
+104 get k3
+104 get k7
+104 set k1 v62 20
+104 get k5
+105 get k6
+107 set k2 v141 1
+109 set k3 v528 0
+111 set k5 v80 5
+112 get k5
+112 set k5 v528 7
+114 set k1 v658 3
+114 set k3 v23 0
+115 set k5 v665 20
+116 set k0 v331 0
+117 set k7 v831 5
+119 set k3 v837 6
+120 del k5
+121 count
+123 get k0
+123 get k5
+123 set k0 v887 0
+123 get k5
+125 set k1 v978 8
+125 set k7 v992 11
+126 get k5
+128 get k1
+129 get k6
+129 get k7
+131 set k4 v535 11
+133 count
+134 set k0 v625 17
+136 count
+136 set k1 v56 3
+138 del k6
+140 count
+142 set k7 v51 0
+142 set k5 v642 7
+144 set k3 v490 5
+146 set k5 v456 16
+147 set k5 v61 17
+148 set k3 v850 18
+149 del k3
+151 set k6 v986 2
+151 set k0 v26 9
+153 del k2
+155 del k6
+156 get k6
+158 set k5 v132 4
+160 get k5
+161 get k4
+163 set k1 v901 19
+164 get k0
+166 set k2 v655 0
+168 del k0
+169 get k7
+171 get k3
+172 get k5
+172 get k3
+174 set k3 v322 0
+176 set k0 v655 4
+177 set k0 v72 4
+177 count
+179 set k7 v83 0
+181 set k1 v469 10
+183 set k0 v372 8
+184 del k1
+184 del k5
+184 get k1
+186 set k1 v108 18
+187 get k5
+189 count
+189 del k0
+190 set k3 v985 8
+191 count
+192 get k0
+193 get k4
+193 set k6 v815 1
+193 get k1
+194 set k2 v176 0
+194 set k6 v582 0
+195 get k5
+195 set k0 v618 13
+195 set k3 v62 1
+197 del k0
+197 set k1 v400 4
+197 del k4
+199 get k5
+200 del k2
+202 get k5
+204 set k0 v984 11
+206 get k2
+208 del k6
+210 set k1 v671 5
+212 get k7
+212 set k2 v640 0
+212 set k1 v84 20
+213 get k5
+215 set k7 v672 0
+217 get k3
+217 set k1 v355 2
+219 set k6 v956 0
+219 del k3
+219 set k0 v261 14
+219 count
+221 set k4 v254 2

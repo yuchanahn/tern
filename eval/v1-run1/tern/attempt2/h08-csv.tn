@@ -1,0 +1,38 @@
+parse(ln) =
+  fs = []
+  i = 0
+  n = ln.len
+  while true
+    if i < n and ln[i] == '"'
+      i += 1
+      buf = []
+      while i < n
+        if ln[i] == '"'
+          if i + 1 < n and ln[i + 1] == '"'
+            buf.push('"')
+            i += 2
+          else
+            i += 1
+            break
+        else
+          buf.push(ln[i])
+          i += 1
+      fs.push(buf.join)
+      if i < n and ln[i] == ",": i += 1
+      else: break
+    else
+      j = ln.find(",", i)
+      if j < 0
+        fs.push(ln[i:])
+        break
+      fs.push(ln[i:j])
+      i = j + 1
+  fs
+out = []
+for ln in IN.lines
+  fs = parse(ln)
+  best = fs[0]
+  for f in fs
+    if f.len > best.len: best = f
+  out.push("{fs.len} [{best}]")
+print(out.join("\n"))

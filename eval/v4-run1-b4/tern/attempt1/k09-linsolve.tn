@@ -1,0 +1,40 @@
+import math
+
+xs = IN.ints
+N = xs[0]
+M = [xs[1 + r * (N + 1):1 + (r + 1) * (N + 1)] for r in 0..N]
+
+shrink(row) =
+  g = row.fold(0, (a, x) => math.gcd(a, x))
+  g > 1 ? row.map(x => x // g) : row
+
+# fraction-free Gauss-Jordan
+r = 0
+pivcol = []
+for c in 0..N
+  p = (r..N).filter(i => M[i][c] != 0)
+  if p.len == 0: next
+  M[r], M[p[0]] = M[p[0]], M[r]
+  pr = M[r]
+  for i in 0..N
+    if i != r and M[i][c] != 0
+      f = M[i][c]
+      M[i] = shrink([M[i][k] * pr[c] - pr[k] * f for k in 0..N + 1])
+  pivcol.append(c)
+  r += 1
+
+if (r..N).any(i => M[i][N] != 0)
+  print('no solution')
+elif r < N
+  print('infinitely many')
+else
+  for i in 0..N
+    a = M[i][i]
+    b = M[i][N]
+    if a < 0
+      a = -a
+      b = -b
+    g = math.gcd(a, b)
+    a //= g
+    b //= g
+    print(a == 1 ? "x{i + 1} = {b}" : "x{i + 1} = {b}/{a}")

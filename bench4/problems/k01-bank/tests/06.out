@@ -1,0 +1,347 @@
+line 1: no account
+line 2: no account
+line 3: no account
+line 5: no account
+line 6: no account
+line 7: no account
+line 8: no account
+line 9: no account
+line 10: no account
+line 11: no account
+line 14: no account
+line 15: no account
+line 16: no account
+line 17: no account
+line 18: no account
+line 22: no account
+line 24: no account
+line 25: no account
+line 26: no account
+line 27: no account
+line 30: no account
+line 31: nonzero balance
+line 32: no account
+line 33: no account
+line 36: syntax
+line 39: no account
+line 41: syntax
+line 42: no account
+line 43: no account
+line 44: insufficient
+line 45: insufficient
+line 47: no account
+line 48: no account
+line 49: no account
+line 52: syntax
+line 57: no account
+line 58: syntax
+line 59: bad amount
+line 60: exists
+line 61: no account
+line 62: exists
+line 64: no account
+line 65: no account
+line 66: exists
+line 67: syntax
+line 70: no account
+line 74: no account
+line 78: no account
+line 79: no account
+line 80: same account
+line 81: exists
+line 86: insufficient
+line 90: insufficient
+line 91: insufficient
+line 92: insufficient
+line 94: nonzero balance
+line 97: bad amount
+line 98: bad amount
+line 105: exists
+line 106: syntax
+line 113: insufficient
+line 115: exists
+line 117: insufficient
+line 119: same account
+line 120: syntax
+line 123: insufficient
+line 129: nonzero balance
+line 135: bad amount
+line 140: exists
+line 146: nonzero balance
+line 151: nonzero balance
+line 155: nonzero balance
+line 162: syntax
+line 163: exists
+line 168: nonzero balance
+line 170: same account
+line 171: nonzero balance
+line 172: bad amount
+line 174: same account
+line 180: nonzero balance
+line 181: exists
+line 186: nonzero balance
+line 187: bad amount
+line 189: insufficient
+line 190: bad amount
+line 191: bad amount
+line 193: exists
+line 196: nonzero balance
+line 197: exists
+line 203: bad amount
+line 210: nonzero balance
+line 211: insufficient
+line 214: bad amount
+line 219: bad amount
+line 223: syntax
+line 233: syntax
+line 234: same account
+line 237: insufficient
+line 244: exists
+line 256: bad amount
+line 262: exists
+line 266: exists
+line 270: exists
+line 271: exists
+line 272: bad amount
+line 273: nonzero balance
+line 274: nonzero balance
+line 277: nonzero balance
+line 281: exists
+line 284: exists
+line 287: nonzero balance
+line 290: nonzero balance
+line 291: nonzero balance
+line 292: exists
+line 293: insufficient
+line 303: exists
+line 306: exists
+line 307: bad amount
+line 309: nonzero balance
+line 310: insufficient
+line 319: syntax
+line 320: nonzero balance
+line 321: exists
+line 322: syntax
+line 324: exists
+line 325: insufficient
+line 326: exists
+line 328: insufficient
+line 330: bad amount
+line 336: same account
+line 337: nonzero balance
+line 338: bad amount
+line 339: insufficient
+line 340: same account
+line 345: bad amount
+line 348: syntax
+line 350: exists
+line 356: insufficient
+line 374: same account
+line 377: exists
+line 386: same account
+line 389: exists
+line 394: exists
+line 420: exists
+line 425: exists
+line 434: exists
+line 438: exists
+line 440: exists
+line 443: exists
+line 447: bad amount
+line 450: exists
+line 451: same account
+line 452: exists
+line 453: exists
+line 454: nonzero balance
+line 455: nonzero balance
+line 463: bad amount
+line 465: nonzero balance
+line 466: syntax
+line 475: nonzero balance
+line 479: syntax
+line 486: exists
+line 491: insufficient
+line 492: bad amount
+line 494: exists
+line 500: same account
+line 502: insufficient
+line 503: exists
+line 504: insufficient
+line 506: insufficient
+line 517: bad amount
+line 518: same account
+line 519: syntax
+line 521: exists
+line 527: syntax
+line 530: exists
+line 532: nonzero balance
+line 533: same account
+line 535: exists
+line 539: bad amount
+line 548: exists
+line 551: nonzero balance
+line 552: same account
+line 554: same account
+line 556: syntax
+line 557: bad amount
+line 559: syntax
+line 566: insufficient
+line 567: exists
+line 568: syntax
+line 570: insufficient
+line 573: exists
+line 574: exists
+line 575: exists
+line 576: nonzero balance
+line 578: bad amount
+line 582: insufficient
+line 584: syntax
+line 585: exists
+line 587: insufficient
+line 593: exists
+line 596: same account
+line 598: nonzero balance
+line 600: syntax
+line 602: bad amount
+line 603: same account
+line 607: nonzero balance
+line 611: exists
+line 623: bad amount
+line 625: bad amount
+line 627: syntax
+line 632: syntax
+line 633: insufficient
+line 634: syntax
+line 637: bad amount
+line 639: exists
+line 650: insufficient
+line 652: same account
+line 654: nonzero balance
+line 659: insufficient
+line 664: exists
+line 669: insufficient
+line 670: insufficient
+line 671: exists
+line 673: exists
+line 677: bad amount
+line 678: insufficient
+line 682: exists
+line 688: exists
+line 689: nonzero balance
+line 691: exists
+line 693: bad amount
+line 697: exists
+line 707: syntax
+line 708: nonzero balance
+line 710: bad amount
+line 716: exists
+line 718: syntax
+line 722: nonzero balance
+line 726: same account
+line 734: nonzero balance
+line 736: syntax
+line 741: insufficient
+line 748: nonzero balance
+line 749: same account
+line 754: exists
+line 756: nonzero balance
+line 757: insufficient
+line 758: insufficient
+line 761: nonzero balance
+line 763: insufficient
+line 766: exists
+line 771: nonzero balance
+line 772: exists
+line 776: nonzero balance
+line 780: syntax
+line 783: exists
+line 784: insufficient
+line 790: exists
+line 793: insufficient
+line 794: nonzero balance
+line 796: exists
+line 798: nonzero balance
+line 802: bad amount
+line 803: bad amount
+line 807: same account
+line 808: same account
+line 809: exists
+line 810: insufficient
+line 811: insufficient
+line 812: exists
+line 815: insufficient
+line 818: exists
+line 821: nonzero balance
+line 824: bad amount
+line 825: insufficient
+line 826: exists
+line 829: exists
+line 830: insufficient
+line 831: syntax
+line 832: exists
+line 833: nonzero balance
+line 834: same account
+line 837: nonzero balance
+line 839: same account
+line 840: insufficient
+line 842: exists
+line 843: exists
+line 844: exists
+line 849: same account
+line 854: insufficient
+line 859: exists
+line 861: insufficient
+line 863: insufficient
+line 864: insufficient
+line 868: insufficient
+line 871: nonzero balance
+line 872: exists
+line 873: insufficient
+line 878: nonzero balance
+line 880: syntax
+line 882: bad amount
+line 883: exists
+line 884: syntax
+line 886: exists
+line 889: exists
+line 890: nonzero balance
+line 893: exists
+line 896: bad amount
+line 897: exists
+line 899: syntax
+line 908: insufficient
+line 910: insufficient
+line 911: exists
+line 912: exists
+line 913: bad amount
+line 914: insufficient
+line 916: insufficient
+line 918: exists
+line 920: nonzero balance
+line 922: insufficient
+line 924: exists
+line 925: insufficient
+line 928: exists
+line 929: syntax
+line 931: same account
+line 932: nonzero balance
+line 933: nonzero balance
+line 936: insufficient
+line 941: insufficient
+line 952: insufficient
+line 960: insufficient
+line 962: exists
+line 966: syntax
+line 968: insufficient
+line 972: exists
+line 981: bad amount
+line 982: insufficient
+line 992: exists
+line 996: insufficient
+line 997: insufficient
+Al 201.52
+al 51.30
+bo -51.98
+cy 77.58
+d1 -40.76
+zed -153.72

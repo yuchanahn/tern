@@ -1,0 +1,6 @@
+ws = IN.words
+n = int(ws[0])
+g = group(ws[1:n+1], w => w.sort.join)
+groups = [grp.sort for grp in g.vals]
+for grp in groups.sort(grp => (-grp.len, grp[0]))
+  print(grp)

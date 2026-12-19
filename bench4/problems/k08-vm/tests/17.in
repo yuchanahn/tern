@@ -1,0 +1,7 @@
+; sum 1..n with a counted loop, n large
+mov a 0
+mov b 300000
+lp: add a b
+sub b 1
+jnz b lp
+out a

@@ -1,0 +1,12 @@
+xs = IN.ints
+n, t = xs[0], xs[1]
+a = xs[2:2+n]
+pos = {}   # value -> first index
+found = false
+for (j, v) in a.enum
+  if t - v in pos
+    print(pos[t - v] + 1, j + 1)
+    found = true
+    break
+  if v not in pos: pos[v] = j
+if not found: print(-1)

@@ -1,0 +1,661 @@
+{
+ "problems": {
+  "h01-mean": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 101,
+      "tokens_nocomment": 80,
+      "chars": 208,
+      "lines": 8,
+      "mtime": 1797533633.279453
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 101,
+      "tokens_nocomment": 80,
+      "chars": 208,
+      "lines": 8,
+      "mtime": 1797533747.732504
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 112,
+      "tokens_nocomment": 100,
+      "chars": 262,
+      "lines": 10,
+      "mtime": 1797533633.455836
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 112,
+      "tokens_nocomment": 100,
+      "chars": 262,
+      "lines": 10,
+      "mtime": 1797533748.426239
+     }
+    }
+   }
+  },
+  "h02-big-div": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 72,
+      "tokens_nocomment": 72,
+      "chars": 146,
+      "lines": 8,
+      "mtime": 1797533699.784911
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 72,
+      "tokens_nocomment": 72,
+      "chars": 146,
+      "lines": 8,
+      "mtime": 1797533747.755674
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 90,
+      "tokens_nocomment": 89,
+      "chars": 200,
+      "lines": 10,
+      "mtime": 1797533699.543634
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 90,
+      "tokens_nocomment": 89,
+      "chars": 200,
+      "lines": 10,
+      "mtime": 1797533748.442464
+     }
+    }
+   }
+  },
+  "h03-paragraphs": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 90,
+      "tokens_nocomment": 90,
+      "chars": 226,
+      "lines": 13,
+      "mtime": 1797533699.830304
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 90,
+      "tokens_nocomment": 90,
+      "chars": 226,
+      "lines": 13,
+      "mtime": 1797533747.772115
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 145,
+      "tokens_nocomment": 144,
+      "chars": 425,
+      "lines": 21,
+      "mtime": 1797533700.31488
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 145,
+      "tokens_nocomment": 144,
+      "chars": 425,
+      "lines": 21,
+      "mtime": 1797533748.525763
+     }
+    }
+   }
+  },
+  "h04-subtree": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 210,
+      "tokens_nocomment": 198,
+      "chars": 457,
+      "lines": 24,
+      "mtime": 1797533700.202064
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 210,
+      "tokens_nocomment": 198,
+      "chars": 457,
+      "lines": 24,
+      "mtime": 1797533747.768165
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 235,
+      "tokens_nocomment": 225,
+      "chars": 683,
+      "lines": 30,
+      "mtime": 1797533700.07334
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 235,
+      "tokens_nocomment": 225,
+      "chars": 683,
+      "lines": 30,
+      "mtime": 1797533748.615681
+     }
+    }
+   }
+  },
+  "h05-ranking": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 155,
+      "tokens_nocomment": 155,
+      "chars": 308,
+      "lines": 10,
+      "mtime": 1797533700.791746
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 155,
+      "tokens_nocomment": 155,
+      "chars": 308,
+      "lines": 10,
+      "mtime": 1797533747.942184
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 171,
+      "tokens_nocomment": 163,
+      "chars": 387,
+      "lines": 13,
+      "mtime": 1797533700.423027
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 171,
+      "tokens_nocomment": 163,
+      "chars": 387,
+      "lines": 13,
+      "mtime": 1797533748.626668
+     }
+    }
+   }
+  },
+  "h06-grid-ops": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 333,
+      "tokens_nocomment": 317,
+      "chars": 716,
+      "lines": 29,
+      "mtime": 1797533700.637961
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 333,
+      "tokens_nocomment": 317,
+      "chars": 716,
+      "lines": 29,
+      "mtime": 1797533747.995991
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 383,
+      "tokens_nocomment": 361,
+      "chars": 1054,
+      "lines": 39,
+      "mtime": 1797533700.524632
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 383,
+      "tokens_nocomment": 361,
+      "chars": 1054,
+      "lines": 39,
+      "mtime": 1797533748.650573
+     }
+    }
+   }
+  },
+  "h07-dates": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 261,
+      "tokens_nocomment": 240,
+      "chars": 558,
+      "lines": 21,
+      "mtime": 1797533700.754101
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 261,
+      "tokens_nocomment": 240,
+      "chars": 558,
+      "lines": 21,
+      "mtime": 1797533747.989413
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 160,
+      "tokens_nocomment": 157,
+      "chars": 396,
+      "lines": 19,
+      "mtime": 1797533700.852823
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 160,
+      "tokens_nocomment": 157,
+      "chars": 396,
+      "lines": 19,
+      "mtime": 1797533749.179868
+     }
+    }
+   }
+  },
+  "h08-csv": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "fail",
+      "tokens": 243,
+      "tokens_nocomment": 243,
+      "chars": 727,
+      "lines": 38,
+      "mtime": 1797533701.038658
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 244,
+      "tokens_nocomment": 244,
+      "chars": 729,
+      "lines": 38,
+      "mtime": 1797533749.357239
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "fail",
+      "tokens": 313,
+      "tokens_nocomment": 311,
+      "chars": 1204,
+      "lines": 50,
+      "mtime": 1797533700.96681
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 314,
+      "tokens_nocomment": 312,
+      "chars": 1206,
+      "lines": 50,
+      "mtime": 1797533749.456805
+     }
+    }
+   }
+  },
+  "h09-meetings": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 86,
+      "tokens_nocomment": 79,
+      "chars": 197,
+      "lines": 11,
+      "mtime": 1797533701.180935
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 86,
+      "tokens_nocomment": 79,
+      "chars": 197,
+      "lines": 11,
+      "mtime": 1797533747.97364
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 104,
+      "tokens_nocomment": 97,
+      "chars": 259,
+      "lines": 12,
+      "mtime": 1797533701.313994
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 104,
+      "tokens_nocomment": 97,
+      "chars": 259,
+      "lines": 12,
+      "mtime": 1797533748.811438
+     }
+    }
+   }
+  },
+  "h10-fib-mod": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 140,
+      "tokens_nocomment": 124,
+      "chars": 267,
+      "lines": 10,
+      "mtime": 1797533701.504524
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 140,
+      "tokens_nocomment": 124,
+      "chars": 267,
+      "lines": 10,
+      "mtime": 1797533748.146454
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 161,
+      "tokens_nocomment": 141,
+      "chars": 365,
+      "lines": 18,
+      "mtime": 1797533701.386617
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 161,
+      "tokens_nocomment": 141,
+      "chars": 365,
+      "lines": 18,
+      "mtime": 1797533748.843934
+     }
+    }
+   }
+  },
+  "h11-path-count": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 230,
+      "tokens_nocomment": 230,
+      "chars": 476,
+      "lines": 26,
+      "mtime": 1797533701.60603
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 230,
+      "tokens_nocomment": 230,
+      "chars": 476,
+      "lines": 26,
+      "mtime": 1797533748.220244
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 268,
+      "tokens_nocomment": 265,
+      "chars": 754,
+      "lines": 35,
+      "mtime": 1797533701.719501
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 268,
+      "tokens_nocomment": 265,
+      "chars": 754,
+      "lines": 35,
+      "mtime": 1797533749.135108
+     }
+    }
+   }
+  },
+  "h12-justify": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 220,
+      "tokens_nocomment": 220,
+      "chars": 506,
+      "lines": 24,
+      "mtime": 1797533701.911266
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 220,
+      "tokens_nocomment": 220,
+      "chars": 506,
+      "lines": 24,
+      "mtime": 1797533748.200219
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 241,
+      "tokens_nocomment": 240,
+      "chars": 658,
+      "lines": 28,
+      "mtime": 1797533702.036932
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 241,
+      "tokens_nocomment": 240,
+      "chars": 658,
+      "lines": 28,
+      "mtime": 1797533749.03781
+     }
+    }
+   }
+  },
+  "h13-window-max": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 120,
+      "tokens_nocomment": 111,
+      "chars": 272,
+      "lines": 13,
+      "mtime": 1797533702.015409
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 120,
+      "tokens_nocomment": 111,
+      "chars": 272,
+      "lines": 13,
+      "mtime": 1797533748.21221
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 166,
+      "tokens_nocomment": 159,
+      "chars": 497,
+      "lines": 23,
+      "mtime": 1797533702.20747
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 166,
+      "tokens_nocomment": 159,
+      "chars": 497,
+      "lines": 23,
+      "mtime": 1797533749.044741
+     }
+    }
+   }
+  },
+  "h14-roman": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 233,
+      "tokens_nocomment": 233,
+      "chars": 511,
+      "lines": 20,
+      "mtime": 1797533702.397732
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 233,
+      "tokens_nocomment": 233,
+      "chars": 511,
+      "lines": 20,
+      "mtime": 1797533748.341767
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 262,
+      "tokens_nocomment": 258,
+      "chars": 650,
+      "lines": 27,
+      "mtime": 1797533702.326111
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 262,
+      "tokens_nocomment": 258,
+      "chars": 650,
+      "lines": 27,
+      "mtime": 1797533749.236943
+     }
+    }
+   }
+  },
+  "h15-bellman-ford": {
+   "tern": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 217,
+      "tokens_nocomment": 202,
+      "chars": 482,
+      "lines": 19,
+      "mtime": 1797533702.506992
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 217,
+      "tokens_nocomment": 202,
+      "chars": 482,
+      "lines": 19,
+      "mtime": 1797533748.410993
+     }
+    }
+   },
+   "py": {
+    "attempts": {
+     "1": {
+      "status": "pass",
+      "tokens": 252,
+      "tokens_nocomment": 242,
+      "chars": 805,
+      "lines": 31,
+      "mtime": 1797533702.609087
+     },
+     "2": {
+      "status": "pass",
+      "tokens": 252,
+      "tokens_nocomment": 242,
+      "chars": 805,
+      "lines": 31,
+      "mtime": 1797533749.268253
+     }
+    }
+   }
+  }
+ },
+ "summary": {
+  "tern": {
+   "problems": 15,
+   "first_try_pass": 14,
+   "final_pass": 15,
+   "mean_attempts_to_pass": 1.07,
+   "tokens_first_total": 2594,
+   "tokens_final_total": 2595,
+   "tokens_all_attempts_total": 5189,
+   "tokens_to_first_pass_total": 2838,
+   "write_gap_median_s": 0.1,
+   "tokens_final_plus_spec": 4085
+  },
+  "py": {
+   "problems": 15,
+   "first_try_pass": 14,
+   "final_pass": 15,
+   "mean_attempts_to_pass": 1.07,
+   "tokens_first_total": 2952,
+   "tokens_final_total": 2953,
+   "tokens_all_attempts_total": 5905,
+   "tokens_to_first_pass_total": 3264,
+   "write_gap_median_s": 0.1
+  },
+  "spec_tokens": 1490,
+  "breakeven_problems_per_context": 62.4
+ }
+}

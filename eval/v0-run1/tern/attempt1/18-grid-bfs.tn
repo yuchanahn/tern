@@ -1,0 +1,23 @@
+ls = IN.split("\n")
+r, c = ints(ls[0])
+g = ls[1:1+r]
+start = -1; goal = -1
+for i in 0..r
+  for j in 0..c
+    if g[i][j] == "S": start = i*c + j
+    elif g[i][j] == "E": goal = i*c + j
+dist = fill(r*c, -1)
+dist[start] = 0
+q = deque([start])
+while q
+  p = q.popleft
+  if p == goal: break
+  i = p // c; j = p % c
+  for (di, dj) in [(1, 0), (-1, 0), (0, 1), (0, -1)]
+    ni = i + di; nj = j + dj
+    if 0 <= ni < r and 0 <= nj < c and g[ni][nj] != "#"
+      np = ni*c + nj
+      if dist[np] == -1
+        dist[np] = dist[p] + 1
+        q.push(np)
+print(dist[goal])

@@ -1,0 +1,47 @@
+DIG = "0123456789"
+PAT = "DDDD-DD-DDTDD:DD:DDSDD:DD"
+leap(y) = y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)
+dim(y, m) = m == 2 ? (leap(y) ? 29 : 28) : (m in [4, 6, 9, 11] ? 30 : 31)
+
+# (level, UTC minute) or nil
+parse(ln) =
+  p = ln.split(" ", 2)
+  if p.len < 2 or p[1] not in ["INFO", "WARN", "ERROR"]: ret nil
+  ts = p[0]
+  if ts.len != 25: ret nil
+  for (i, c) in PAT.enum
+    if c == "D"
+      if ts[i] not in DIG: ret nil
+    elif c == "S"
+      if ts[i] != "+" and ts[i] != "-": ret nil
+    elif ts[i] != c
+      ret nil
+  y = int(ts[:4])
+  mo = int(ts[5:7])
+  d = int(ts[8:10])
+  h = int(ts[11:13])
+  mi = int(ts[14:16])
+  se = int(ts[17:19])
+  oh = int(ts[20:22])
+  om = int(ts[23:25])
+  if mo < 1 or mo > 12 or d < 1 or d > dim(y, mo): ret nil
+  if h > 23 or mi > 59 or se > 59 or oh > 23 or om > 59: ret nil
+  sg = ts[19] == "+" ? 1 : -1
+  (p[1], days(y, mo, d) * 1440 + h * 60 + mi - sg * (oh * 60 + om))
+
+total = 0
+bad = 0
+cnt = dd(0)
+for ln in IN.lines
+  if ln.strip == "": next
+  total += 1
+  r = parse(ln)
+  if r == nil
+    bad += 1
+  elif r[0] == "ERROR"
+    cnt[r[1] // 60] += 1
+
+print(total, bad)
+for hr in cnt.keys.sort
+  y, m, d = ymd(hr // 24)
+  print("%04d-%02d-%02d %02d %d" % (y, m, d, hr % 24, cnt[hr]))

@@ -1,0 +1,95 @@
+tokens(s) =
+  if s.search(r'[^-+*/%^()= a-z0-9]') is not nil: fail('syntax')
+  s.findall(r'[0-9]+|[a-z]+|[-+*/%^()=]')
+
+isname(t) = t is not nil and t.fullmatch(r'[a-z]+') is not nil and t != 'let'
+
+parse(t) =
+  p = [0]
+  peek() = t[p[0]] ?? nil
+  take() =
+    if p[0] >= t.len: fail('syntax')
+    p[0] += 1
+    t[p[0] - 1]
+  expr() =
+    a = term()
+    while peek() in ('+', '-')
+      op = take()
+      a = (op, a, term())
+    a
+  term() =
+    a = unary()
+    while peek() in ('*', '/', '%')
+      op = take()
+      a = (op, a, unary())
+    a
+  unary() =
+    if peek() == '-'
+      take()
+      ret ('neg', unary(), nil)
+    power()
+  power() =
+    a = atom()
+    if peek() == '^'
+      take()
+      ret ('^', a, unary())
+    a
+  atom() =
+    v = take()
+    if v.isdigit: ret ('n', int(v), nil)
+    if isname(v): ret ('v', v, nil)
+    if v == '('
+      e = expr()
+      if take() != ')': fail('syntax')
+      ret e
+    fail('syntax')
+  e = expr()
+  if p[0] != t.len: fail('syntax')
+  e
+
+env = {}
+
+ev(e) =
+  k = e[0]
+  if k == 'n': ret e[1]
+  if k == 'v'
+    if e[1] not in env: fail('undefined ' + e[1])
+    ret env[e[1]]
+  if k == 'neg': ret -ev(e[1])
+  a = ev(e[1])
+  b = ev(e[2])
+  if k == '+': ret a + b
+  if k == '-': ret a - b
+  if k == '*': ret a * b
+  if k == '/' or k == '%'
+    if b == 0: fail('division by zero')
+    ret k == '/' ? a // b : a % b
+  if b < 0: fail('negative exponent')
+  if b > 10000 and a not in (-1, 0, 1): fail('too big')
+  if a == 0 or a == 1: ret b == 0 ? 1 : a
+  if a == -1: ret b % 2 == 0 ? 1 : -1
+  a ** b
+
+stmt(line) =
+  t = tokens(line)
+  name = nil
+  if t.len > 0 and t[0] == 'let'
+    if t.len < 3 or not isname(t[1]) or t[2] != '=': fail('syntax')
+    name = t[1]
+    t = t.drop(3)
+  if '=' in t: fail('syntax')
+  (name, parse(t))
+
+for line in IN.lines
+  if line.strip() == '': next
+  st = catch(lambda: stmt(line), nil)
+  if st is nil
+    print('error: syntax')
+    next
+  name, e = st
+  r = catch(lambda: ('ok', ev(e)), m => ('err', m))
+  if r[0] == 'err': print('error: ' + r[1])
+  elif name is nil: print(r[1])
+  else
+    env[name] = r[1]
+    print("{name} = {r[1]}")

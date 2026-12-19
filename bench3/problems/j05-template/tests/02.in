@@ -1,0 +1,4 @@
+1
+s=  a{b}c  
+[{s|trim}] [{s}] [{s|len}] {s|nope} {s|upper
+}}}{{{

@@ -1,0 +1,10 @@
+M = 1000000007
+# fast doubling: (F(n), F(n+1))
+fib(n) =
+  if n == 0: ret (0, 1)
+  a, b = fib(n // 2)
+  c = a * ((2 * b - a) % M) % M
+  d = (a * a + b * b) % M
+  n % 2 == 1 ? (d, (c + d) % M) : (c, d)
+xs = IN.ints
+print(xs[1:xs[0] + 1].map(n => fib(n)[0]).join("\n"))

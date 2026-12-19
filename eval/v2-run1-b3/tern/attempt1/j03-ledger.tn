@@ -1,0 +1,37 @@
+# j03: validate ledger lines, total per account
+DIG = "0123456789"
+LET = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+tot = dd(0)
+cnt = dd(0)
+bad = []
+
+leap(y) = y % 4 == 0 and y % 100 != 0 or y % 400 == 0
+mdays(y, m) = m == 2 ? (leap(y) ? 29 : 28) : [31, 0, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]
+isdig(t) = t.len > 0 and t.all(c => c in DIG)
+
+okdate(d) =
+  if d.len != 10 or d[4] != "-" or d[7] != "-": ret false
+  ys = d[0 : 4]
+  ms = d[5 : 7]
+  ds = d[8 : 10]
+  if not (isdig(ys) and isdig(ms) and isdig(ds)): ret false
+  y = int(ys)
+  m = int(ms)
+  dy = int(ds)
+  y >= 1000 and 1 <= m and m <= 12 and 1 <= dy and dy <= mdays(y, m)
+
+okacc(a) = a.len > 0 and a[0] in LET and a.all(c => c in LET or c in DIG or c == "_")
+
+okamt(a) = isdig(a.startswith("-") ? a[1 :] : a)
+
+for (i, ln) in IN.lines.enum:
+  if ln.strip() == "": next
+  f = ln.replace("\t", " ").split(" ").filter(x => x != "")
+  if f.len == 3 and okdate(f[0]) and okacc(f[1]) and okamt(f[2]):
+    tot[f[1]] += int(f[2])
+    cnt[f[1]] += 1
+  else:
+    bad.push(i + 1)
+
+for a in sorted(tot): print("{a} {tot[a]} {cnt[a]}")
+print("invalid: " + (bad.len > 0 ? bad.join(" ") : "none"))

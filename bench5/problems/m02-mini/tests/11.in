@@ -1,0 +1,14 @@
+fn ack(m, n)
+  if m == 0
+    ret n + 1
+  if n == 0
+    ret ack(m - 1, 1)
+  ret ack(m - 1, ack(m, n - 1))
+print ack(2, 3)
+print ack(3, 5)
+fn deep(n, acc)
+  if n == 0
+    ret acc
+  ret deep(n - 1, acc + n % 7)
+print deep(99999, 0)
+let q = undefinedthing + 1

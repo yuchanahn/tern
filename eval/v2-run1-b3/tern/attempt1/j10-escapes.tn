@@ -1,0 +1,65 @@
+# j10: validate and re-encode string literals
+HEX = "0123456789abcdefABCDEF"
+ESC = {"n": "\n", "t": "\t", "\\": "\\", '"': '"'}
+
+dec(s) =
+  if s.len < 2 or s[0] != '"' or s[-1] != '"': ret nil
+  b = s[1 : -1]
+  out = []
+  i = 0
+  while i < b.len:
+    c = b[i]
+    if c == '"': ret nil
+    if c != "\\":
+      out.push(c)
+      i += 1
+      next
+    if i + 1 >= b.len: ret nil
+    e = b[i + 1]
+    if e in ESC:
+      out.push(ESC[e])
+      i += 2
+    elif e == "x":
+      h = b[i + 2 : i + 4]
+      if h.len != 2 or not h.all(ch => ch in HEX): ret nil
+      out.push(chr(int(h, 16)))
+      i += 4
+    elif e == "u":
+      if b[i + 2 : i + 3] != '{': ret nil
+      j = b.find('}', i + 3)
+      if j < 0: ret nil
+      h = b[i + 3 : j]
+      if h.len < 1 or h.len > 6 or not h.all(ch => ch in HEX): ret nil
+      v = int(h, 16)
+      if v > 0x10FFFF or 0xD800 <= v and v <= 0xDFFF: ret nil
+      out.push(chr(v))
+      i = j + 1
+    else:
+      ret nil
+  out
+
+enc(cs) =
+  r = ['"']
+  for c in cs:
+    o = ord(c)
+    if c == '"':
+      r.push('\\"')
+    elif c == "\\":
+      r.push("\\\\")
+    elif c == "\n":
+      r.push("\\n")
+    elif c == "\t":
+      r.push("\\t")
+    elif 32 <= o and o <= 126:
+      r.push(c)
+    elif o < 128:
+      r.push("\\x%02X" % o)
+    else:
+      r.push('\\u{' + "%x" % o + '}')
+  r.push('"')
+  r.join
+
+for ln in IN.lines:
+  if ln == "": next
+  d = dec(ln)
+  print(d == nil ? "invalid" : "{d.len} {enc(d)}")

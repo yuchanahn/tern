@@ -1,0 +1,20 @@
+V = [(1000, "M"), (900, "CM"), (500, "D"), (400, "CD"), (100, "C"), (90, "XC"), (50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")]
+rom(n) =
+  s = ""
+  for (v, r) in V
+    while n >= v
+      s += r
+      n -= v
+  s
+canon = {}
+for i in 1..4000: canon[rom(i)] = str(i)
+ws = IN.words
+q = int(ws[0])
+out = []
+for t in ws[1:q + 1]
+  if t.isascii and t.isdigit
+    n = int(t)
+    out.push(1 <= n <= 3999 ? rom(n) : "INVALID")
+  else
+    out.push(canon.get(t, "INVALID"))
+print(out.join("\n"))

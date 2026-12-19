@@ -1,0 +1,102 @@
+import re
+
+SMALL = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+         'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen']
+TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']
+SCALES = ['', 'thousand', 'million', 'billion', 'trillion', 'quadrillion']
+LIMIT = 10 ** 18
+
+def group_words(n):
+    parts = []
+    h = n // 100
+    rest = n % 100
+    if h > 0:
+        parts.append(SMALL[h] + ' hundred')
+    if rest > 0:
+        if rest < 20:
+            parts.append(SMALL[rest])
+        else:
+            w = TENS[rest // 10]
+            if rest % 10 != 0:
+                w += '-' + SMALL[rest % 10]
+            parts.append(w)
+    return ' '.join(parts)
+
+def to_words(n):
+    if n == 0:
+        return 'zero'
+    if n < 0:
+        return 'minus ' + to_words(-n)
+    groups = []
+    i = 0
+    while n > 0:
+        groups.append((n % 1000, i))
+        n //= 1000
+        i += 1
+    parts = []
+    for g, i in reversed(groups):
+        if g == 0:
+            continue
+        w = group_words(g)
+        if SCALES[i] != '':
+            w += ' ' + SCALES[i]
+        parts.append(w)
+    return ' '.join(parts)
+
+SMALLV = {}
+for i, w in enumerate(SMALL):
+    SMALLV[w] = i
+TENSV = {}
+for i in range(2, 10):
+    TENSV[TENS[i]] = i * 10
+SCALEV = {}
+for i in range(1, 6):
+    SCALEV[SCALES[i]] = 1000 ** i
+
+def from_words(s):
+    toks = s.split(' ')
+    neg = False
+    if len(toks) > 0 and toks[0] == 'minus':
+        neg = True
+        toks = toks[1:]
+    total = 0
+    group = 0
+    for t in toks:
+        if t in SMALLV:
+            group += SMALLV[t]
+        elif t in TENSV:
+            group += TENSV[t]
+        elif '-' in t:
+            a, _, b = t.partition('-')
+            if a not in TENSV or b not in SMALLV:
+                return None
+            group += TENSV[a] + SMALLV[b]
+        elif t == 'hundred':
+            group *= 100
+        elif t in SCALEV:
+            total += group * SCALEV[t]
+            group = 0
+        else:
+            return None
+    total += group
+    if neg:
+        total = -total
+    return total
+
+def solve(line):
+    if re.fullmatch(r'-?[0-9]+', line):
+        n = int(line)
+        if abs(n) >= LIMIT:
+            return 'invalid'
+        return to_words(n)
+    n = from_words(line)
+    if n is None or abs(n) >= LIMIT:
+        return 'invalid'
+    if to_words(n) != line:
+        return 'invalid'
+    return str(n)
+
+out = []
+for line in IN.lines:
+    out.append(solve(line))
+print("\n".join(out))

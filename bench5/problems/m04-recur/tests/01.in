@@ -1,0 +1,18 @@
+standup 2024-01-31 weekly 1 Mon,Wed,Fri until 2024-02-14 except 2024-02-07
+rent 2024-01-31 monthly 1 day 31 count 4
+board 2024-01-01 monthly 2 last Fri
+book 2024-01-01 monthly 1 nth 5 Thu
+leap 2024-02-29 yearly 1
+gym 2024-02-03 daily 3 count 5 except 2024-02-06
+---
+list standup 2024-01-01 2024-03-01
+list rent 2024-01-01 2025-12-31
+list board 2024-01-01 2024-06-30
+list book 2024-01-01 2024-12-31
+list leap 2024-01-01 2036-12-31
+list gym 2024-01-01 2024-12-31
+count book 2000-01-01 2099-12-31
+next 2024-02-14
+next 2099-12-30
+busy 2024-02-01 2024-02-29
+list nobody 2024-01-01 2024-01-02

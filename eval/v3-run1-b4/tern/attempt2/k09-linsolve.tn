@@ -1,0 +1,40 @@
+v = IN.ints
+n = v[0]
+rows = (0..n).map(i => v[1 + i * (n + 1):1 + (i + 1) * (n + 1)])
+
+# fraction-free Gauss-Jordan: every row stays integer, divided by its gcd
+norm(r) =
+  g = r.fold(0, gcd)
+  g == 0 ? r : r.map(x => x // g)
+
+piv = []   # (row, column) of each pivot
+r = 0
+for c in 0..n
+  k = r
+  while k < n and rows[k][c] == 0: k += 1
+  if k == n: next
+  rows[r], rows[k] = rows[k], rows[r]
+  p = rows[r][c]
+  for i in 0..n
+    if i != r and rows[i][c] != 0
+      f = rows[i][c]
+      rows[i] = norm((0..=n).map(t => rows[i][t] * p - rows[r][t] * f))
+  piv.push((r, c))
+  r += 1
+
+bad = (r..n).any(i => rows[i][n] != 0)
+if bad
+  print("no solution")
+elif r < n
+  print("infinitely many")
+else
+  for (i, c) in piv
+    a = rows[i][c]
+    b = rows[i][n]
+    if a < 0
+      a = -a
+      b = -b
+    g = gcd(a, b)
+    a = a // g
+    b = b // g
+    print(a == 1 ? "x{c + 1} = {b}" : "x{c + 1} = {b}/{a}")

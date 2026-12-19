@@ -1,0 +1,62 @@
+ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.words
+TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']
+SCALES = ['', 'thousand', 'million', 'billion', 'trillion', 'quadrillion']
+LIMIT = 10 ** 18
+
+VAL = {}
+for i in 1..20: VAL[ONES[i]] = i
+for t in 2..10: VAL[TENS[t]] = t * 10
+
+grp(n) =
+  ws = []
+  if n >= 100: ws += [ONES[n // 100], 'hundred']
+  r = n % 100
+  if r >= 20: ws.append(TENS[r // 10] + (r % 10 > 0 ? '-' + ONES[r % 10] : ''))
+  elif r > 0: ws.append(ONES[r])
+  ws
+
+say(v) =
+  if v == 0: ret 'zero'
+  if v < 0: ret 'minus ' + say(-v)
+  parts = []
+  k = 0
+  while v > 0
+    g = v % 1000
+    v = v // 1000
+    if g > 0: parts.append((grp(g) + (k > 0 ? [SCALES[k]] : [])).join(' '))
+    k += 1
+  parts.rev.join(' ')
+
+# loose parse; the caller checks the result by printing it back
+unsay(s) =
+  ts = s.split(' ')
+  neg = false
+  if ts[0] == 'minus'
+    neg = true
+    ts = ts.drop(1)
+  total = 0
+  g = 0
+  for t in ts
+    if t in VAL: g += VAL[t]
+    elif t == 'hundred': g *= 100
+    elif t in SCALES and t != '':
+      total += g * 1000 ** SCALES.index(t)
+      g = 0
+    elif '-' in t
+      a, b = t.split('-', 1)
+      if a not in VAL or b not in VAL: ret nil
+      g += VAL[a] + VAL[b]
+    elif t == 'zero' and ts.len == 1: g = 0
+    else: ret nil
+  total += g
+  neg ? -total : total
+
+solve(s) =
+  if s.fullmatch(r'-?[0-9]+') is not nil
+    v = int(s)
+    ret abs(v) < LIMIT ? say(v) : 'invalid'
+  v = unsay(s)
+  if v is nil or abs(v) >= LIMIT or say(v) != s: ret 'invalid'
+  str(v)
+
+for line in IN.lines: print(solve(line))

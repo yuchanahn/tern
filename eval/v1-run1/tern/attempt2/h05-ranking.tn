@@ -1,0 +1,10 @@
+ws = IN.words
+n = int(ws[0])
+cs = (0..n).map(i => (ws[1 + 3 * i], int(ws[2 + 3 * i]), int(ws[3 + 3 * i])))
+cs = cs.sort(key=c => (-c[1], c[2]))
+out = []
+rank = 0
+for (i, c) in cs.enum
+  if i == 0 or c[1] != cs[i - 1][1] or c[2] != cs[i - 1][2]: rank = i + 1
+  out.push("{rank} {c[0]}")
+print(out.join("\n"))

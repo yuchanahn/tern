@@ -1,0 +1,8 @@
+{Z|upper}a,b   {a{Z|trim}
+<?x>{x|x}texttext
+<?name><?name>
+{x|x}a,bx=1-{Z|lower}a,btext{name|x}
+{
+text{Z|trim}a,b
+}{a|x} <?name>
+-}x=1

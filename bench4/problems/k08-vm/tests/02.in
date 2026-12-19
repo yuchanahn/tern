@@ -1,0 +1,12 @@
+mov a 0
+mov b 1
+mov c 50
+fib: jz c end
+out a
+mov d a
+add d b
+mov a b
+mov b d
+sub c 1
+jmp fib
+end: halt

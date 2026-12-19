@@ -1,0 +1,23 @@
+L0: mod a 9
+L1: push -432059554
+L2: call L1
+L3: add b 0
+push b
+push 1008406258
+jnz 0 L3
+mov c c
+jz 2495385917 L1
+halt
+sub c 5
+div b 620393612
+out 8
+push -1658132420
+sub c 2
+halt
+pop a
+push 1
+add d 1
+out 5
+jlt d -4 L1
+add b 1631547658
+jnz -124270619 L2

@@ -1,0 +1,24 @@
+ws = IN.words
+W = int(ws[0])
+wd = ws.drop(1)
+out = []
+i = 0
+while i < wd.len
+  j = i + 1
+  ln = wd[i].len
+  while j < wd.len and ln + 1 + wd[j].len <= W
+    ln += 1 + wd[j].len
+    j += 1
+  g = wd[i:j]
+  if j == wd.len or g.len == 1
+    s = g.join(" ").ljust(W)
+  else
+    gaps = g.len - 1
+    sp = W - g.map(w => w.len).sum
+    s = ""
+    for (k, w) in g.take(gaps).enum
+      s += w + " " * (sp // gaps + (k < sp % gaps ? 1 : 0))
+    s += g.last
+  out.push("|{s}|")
+  i = j
+if out: print(out.join("\n"))

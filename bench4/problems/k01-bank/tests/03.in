@@ -1,0 +1,25 @@
+open cy 38.5
+close d1
+open cy 139
+month
+deposit zed 246.42
+transfer zed d1 26.75
+withdraw al 221.22
+deposit d1 25
+Deposit al 5
+transfer zed bo 64
+withdraw al
+transfer al d1 225.83
+withdraw cy 3.65
+open al 1e3
+transfer cy cy 10.41
+deposit al 235
+  deposit   al  118  
+  deposit   Al  13.23  
+
+withdraw cy .5
+withdraw zed 4.9
+deposit bo 230
+open zed 297
+withdraw cy 195
+withdraw bo 169.67

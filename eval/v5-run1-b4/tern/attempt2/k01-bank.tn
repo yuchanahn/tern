@@ -1,0 +1,87 @@
+import re
+
+NFIELDS = {'open': 3, 'deposit': 3, 'withdraw': 3, 'transfer': 4, 'limit': 3, 'close': 2, 'month': 1}
+
+def parse_amount(s):
+    m = re.fullmatch(r'([0-9]+)(?:\.([0-9]{1,2}))?', s)
+    if m is None:
+        return None
+    frac = m.group(2) or ''
+    frac = (frac + '00')[:2]
+    return int(m.group(1)) * 100 + int(frac)
+
+bal = {}
+lim = {}
+out = []
+
+def check(p):
+    cmd = p[0]
+    if cmd not in NFIELDS or len(p) != NFIELDS[cmd]:
+        return 'syntax'
+    amt = None
+    if cmd in ('open', 'deposit', 'withdraw', 'limit', 'transfer'):
+        amt = parse_amount(p[-1])
+        if amt is None:
+            return 'bad amount'
+        if amt == 0 and cmd not in ('open', 'limit'):
+            return 'bad amount'
+    if cmd == 'open':
+        if p[1] in bal:
+            return 'exists'
+        bal[p[1]] = amt
+        lim[p[1]] = 0
+        return None
+    if cmd == 'month':
+        for name in bal:
+            b = bal[name]
+            if b < 0:
+                fee = (-b * 5 + 50) // 100
+                if fee < 100:
+                    fee = 100
+                bal[name] = b - fee
+            elif b > 0:
+                bal[name] = b + b // 1000
+        return None
+    if p[1] not in bal:
+        return 'no account'
+    if cmd == 'transfer' and p[2] not in bal:
+        return 'no account'
+    name = p[1]
+    if cmd == 'deposit':
+        bal[name] += amt
+    elif cmd == 'withdraw':
+        if bal[name] - amt < -lim[name]:
+            return 'insufficient'
+        bal[name] -= amt
+    elif cmd == 'limit':
+        lim[name] = amt
+    elif cmd == 'close':
+        if bal[name] != 0:
+            return 'nonzero balance'
+        del bal[name]
+        del lim[name]
+    else:
+        to = p[2]
+        if name == to:
+            return 'same account'
+        if bal[name] - amt < -lim[name]:
+            return 'insufficient'
+        bal[name] -= amt
+        bal[to] += amt
+    return None
+
+for i, line in enumerate(IN.lines):
+    p = line.split()
+    if len(p) == 0:
+        continue
+    r = check(p)
+    if r is not None:
+        out.append(f"line {i + 1}: {r}")
+
+for name in sorted(bal):
+    b = bal[name]
+    sign = '-' if b < 0 else ''
+    b = abs(b)
+    out.append(f"{name} {sign}{b // 100}.{b % 100:02d}")
+
+print("\n".join(out))

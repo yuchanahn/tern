@@ -1,0 +1,39 @@
+# h06: grid operations, lazy row/column offsets
+t = IN.words
+R = int(t[0])
+C = int(t[1])
+Q = int(t[2])
+perm = list(0..R)
+radd = fill(R, 0)
+cadd = fill(C, 0)
+cells = [{} for _ in 0..R]
+i = 3
+for _ in 0..Q:
+  op = t[i]
+  if op == "set":
+    p = perm[int(t[i + 1]) - 1]
+    c = int(t[i + 2]) - 1
+    cells[p][c] = (int(t[i + 3]), radd[p], cadd[c])
+    i += 4
+  elif op == "addrow":
+    radd[perm[int(t[i + 1]) - 1]] += int(t[i + 2])
+    i += 3
+  elif op == "addcol":
+    cadd[int(t[i + 1]) - 1] += int(t[i + 2])
+    i += 3
+  else:
+    a = int(t[i + 1]) - 1
+    b = int(t[i + 2]) - 1
+    perm[a], perm[b] = perm[b], perm[a]
+    i += 3
+
+for r in 0..R:
+  p = perm[r]
+  row = []
+  for c in 0..C:
+    if c in cells[p]:
+      v, ra, ca = cells[p][c]
+      row.push(v + radd[p] - ra + cadd[c] - ca)
+    else:
+      row.push(radd[p] + cadd[c])
+  print(row)

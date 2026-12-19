@@ -1,0 +1,17 @@
+let a = 1
+let i = 0
+while i < 400
+  let a = a * 3
+  let i = i + 1
+print a
+print a % 1000000007
+print -a / 7 % 1000
+print (0 - 13) % 5
+print 13 % (0 - 5)
+print (0 - 13) / (0 - 5)
+print 1 < 2 < 3
+print 3 > 2 > 1
+print 1 - 2 - 3
+print 2 * 3 % 4
+print -2 * -3
+print --4

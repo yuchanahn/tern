@@ -1,0 +1,4 @@
+#!/bin/sh
+# Tern v2 runner: sh v2/tern prog.tn < input   (compiles with the native compiler, then runs)
+# First time in a new machine: sh compiler/build.sh
+TERN_COMPAT=4 exec sh "$(dirname "$0")/../compiler/tern" "$@"

@@ -1,0 +1,45 @@
+ls = IN.lines
+n = int(ls[0])
+bal = {}
+frozen = set()
+rej = [0]
+isamt(x) = x.findall("[+-]?[0-9]+") == [x]
+live(a) = a in bal and a not in frozen
+run(p) =
+  if p.len == 0: ret false
+  c = p[0]
+  if c == "open" and p.len == 2
+    if p[1] in bal: ret false
+    bal[p[1]] = 0
+    ret true
+  if c == "deposit" and p.len == 3 and isamt(p[2])
+    x = int(p[2])
+    if not live(p[1]) or x <= 0: ret false
+    bal[p[1]] += x
+    ret true
+  if c == "withdraw" and p.len == 3 and isamt(p[2])
+    x = int(p[2])
+    if not live(p[1]) or x <= 0 or bal[p[1]] < x: ret false
+    bal[p[1]] -= x
+    ret true
+  if c == "transfer" and p.len == 4 and isamt(p[3])
+    (a, b, x) = (p[1], p[2], int(p[3]))
+    if not live(a) or not live(b) or a == b or x <= 0 or bal[a] < x: ret false
+    bal[a] -= x
+    bal[b] += x
+    ret true
+  if c == "freeze" and p.len == 2
+    if p[1] not in bal or p[1] in frozen: ret false
+    frozen.add(p[1])
+    ret true
+  if c == "unfreeze" and p.len == 2
+    if p[1] not in frozen: ret false
+    frozen.remove(p[1])
+    ret true
+  false
+for i in 1..=n
+  ln = i < ls.len ? ls[i] : ""
+  if not run(ln.split()): rej[0] += 1
+for a in bal.keys().sort
+  print(a in frozen ? "{a} {bal[a]} frozen" : "{a} {bal[a]}")
+print("rejected {rej[0]}")

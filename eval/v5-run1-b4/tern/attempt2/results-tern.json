@@ -1,0 +1,62 @@
+{
+ "k01-bank": {
+  "status": "pass",
+  "tests": 9,
+  "max_time": 0.02,
+  "detail": null
+ },
+ "k02-calc": {
+  "status": "pass",
+  "tests": 7,
+  "max_time": 0.03,
+  "detail": null
+ },
+ "k03-justify": {
+  "status": "pass",
+  "tests": 13,
+  "max_time": 0.02,
+  "detail": null
+ },
+ "k04-rooms": {
+  "status": "pass",
+  "tests": 9,
+  "max_time": 0.69,
+  "detail": null
+ },
+ "k05-fuel": {
+  "status": "pass",
+  "tests": 10,
+  "max_time": 0.05,
+  "detail": null
+ },
+ "k06-cache": {
+  "status": "pass",
+  "tests": 9,
+  "max_time": 0.29,
+  "detail": null
+ },
+ "k07-diff": {
+  "status": "pass",
+  "tests": 12,
+  "max_time": 0.08,
+  "detail": null
+ },
+ "k08-vm": {
+  "status": "pass",
+  "tests": 27,
+  "max_time": 0.2,
+  "detail": null
+ },
+ "k09-linsolve": {
+  "status": "pass",
+  "tests": 16,
+  "max_time": 0.08,
+  "detail": null
+ },
+ "k10-config": {
+  "status": "pass",
+  "tests": 9,
+  "max_time": 0.1,
+  "detail": null
+ }
+}

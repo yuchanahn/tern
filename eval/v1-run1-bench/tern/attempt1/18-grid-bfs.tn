@@ -1,0 +1,23 @@
+ls = IN.lines
+hd = ls[0].ints
+R = hd[0]
+C = hd[1]
+g = ls[1:R + 1].join
+# flat index p = i * C + j
+st = g.index("S")
+en = g.index("E")
+dist = fill(R * C, -1)
+dist[st] = 0
+q = deque([st])
+while q
+  p = q.popleft()
+  if p == en: break
+  i = p // C
+  j = p % C
+  for (a, b) in [(i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)]
+    if 0 <= a < R and 0 <= b < C
+      t = a * C + b
+      if g[t] != "#" and dist[t] < 0
+        dist[t] = dist[p] + 1
+        q.push(t)
+print(dist[en])

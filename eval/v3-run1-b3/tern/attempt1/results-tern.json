@@ -1,0 +1,62 @@
+{
+ "j01-json-pretty": {
+  "status": "pass",
+  "tests": 20,
+  "max_time": 0.11,
+  "detail": null
+ },
+ "j02-c-braces": {
+  "status": "pass",
+  "tests": 26,
+  "max_time": 0.06,
+  "detail": null
+ },
+ "j03-ledger": {
+  "status": "pass",
+  "tests": 7,
+  "max_time": 0.11,
+  "detail": null
+ },
+ "j04-recur": {
+  "status": "pass",
+  "tests": 12,
+  "max_time": 0.07,
+  "detail": null
+ },
+ "j05-template": {
+  "status": "pass",
+  "tests": 13,
+  "max_time": 8.59,
+  "detail": null
+ },
+ "j06-sales-table": {
+  "status": "pass",
+  "tests": 6,
+  "max_time": 0.09,
+  "detail": null
+ },
+ "j07-c-expr": {
+  "status": "pass",
+  "tests": 3,
+  "max_time": 0.04,
+  "detail": null
+ },
+ "j08-csv-multiline": {
+  "status": "pass",
+  "tests": 8,
+  "max_time": 0.08,
+  "detail": null
+ },
+ "j09-log-hours": {
+  "status": "pass",
+  "tests": 4,
+  "max_time": 0.2,
+  "detail": null
+ },
+ "j10-escapes": {
+  "status": "pass",
+  "tests": 4,
+  "max_time": 0.06,
+  "detail": null
+ }
+}

@@ -1,0 +1,24 @@
+xs = IN.ints
+n = xs[0]
+adj = [[] for _ in 0..=n]
+for i in 0..n - 1
+  u = xs[1 + 2 * i]
+  v = xs[2 + 2 * i]
+  adj[u].push(v)
+  adj[v].push(u)
+par = fill(n + 1, 0)
+par[1] = -1
+order = [1]
+i = 0
+# BFS order, then accumulate sizes bottom-up
+while i < order.len
+  u = order[i]
+  i += 1
+  for v in adj[u]
+    if v != par[u]
+      par[v] = u
+      order.push(v)
+size = fill(n + 1, 1)
+for u in order.rev
+  if par[u] > 0: size[par[u]] += size[u]
+print(size.drop(1))

@@ -1,0 +1,92 @@
+import bisect
+
+def ptime(s):
+    h, m = s.split(':')
+    return int(h) * 60 + int(m)
+
+trips = []      # list of list of (station, time)
+transfer = {}
+queries = []
+for line in IN.lines:
+    p = line.split()
+    if len(p) == 0:
+        continue
+    if p[0] == 'trip':
+        stops = []
+        for x in p[2:]:
+            st, tm = x.split('@')
+            stops.append((st, ptime(tm)))
+        trips.append(stops)
+    elif p[0] == 'transfer':
+        transfer[p[1]] = int(p[2])
+    elif p[0] == 'query':
+        queries.append((p[1], p[2], ptime(p[3])))
+
+# boarding points per station, sorted by time (last stops excluded: the train leaves no more)
+board_at = {}
+for ti, stops in enumerate(trips):
+    for i in range(len(stops) - 1):
+        st, tm = stops[i]
+        if st not in board_at:
+            board_at[st] = []
+        board_at[st].append((tm, ti, i))
+board_times = {}
+for st in board_at:
+    board_at[st].sort()
+    board_times[st] = [x[0] for x in board_at[st]]
+
+INF = 10 ** 9
+
+def answer(a, b, t0):
+    if a == b:
+        return f"{t0 // 60:02d}:{t0 % 60:02d} 0"
+    reach = [len(s) for s in trips]
+    done = {}
+    best = None
+    level = 1
+    boards = []
+    if a in board_at:
+        lst = board_at[a]
+        for j in range(bisect.bisect_left(board_times[a], t0), len(lst)):
+            boards.append((lst[j][1], lst[j][2]))
+    done[a] = t0
+    while len(boards) > 0:
+        earliest = {}
+        for ti, i in boards:
+            old = reach[ti]
+            if i >= old:
+                continue
+            reach[ti] = i
+            stops = trips[ti]
+            for j in range(i, old):
+                st, tm = stops[j]
+                if st == b:
+                    if best is None or (tm, level) < best:
+                        best = (tm, level)
+                if j > i:
+                    if st not in earliest or tm < earliest[st]:
+                        earliest[st] = tm
+        nb = []
+        for st, e in earliest.items():
+            thr = e + transfer.get(st, 0)
+            prev = done.get(st, INF)
+            if thr >= prev or st not in board_at:
+                continue
+            times = board_times[st]
+            lst = board_at[st]
+            lo = bisect.bisect_left(times, thr)
+            hi = bisect.bisect_left(times, prev)
+            for j in range(lo, hi):
+                nb.append((lst[j][1], lst[j][2]))
+            done[st] = thr
+        boards = nb
+        level += 1
+    if best is None:
+        return 'impossible'
+    tm, k = best
+    return f"{tm // 60:02d}:{tm % 60:02d} {k}"
+
+out = []
+for a, b, t0 in queries:
+    out.append(answer(a, b, t0))
+print("\n".join(out))

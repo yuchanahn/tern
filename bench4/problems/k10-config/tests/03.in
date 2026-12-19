@@ -1,0 +1,30 @@
+ [ ]
+ K2= \"  in  "v # c ${name}
+ x.y = 
+x.y= x#y;c3
+name=
+path=v # cfoo # c2;c3
+name= "${k}" /p/q ${path}
+K2  =  "${k}" x#y "a\"b""t\tab"
+path =  \v # c; tail comment ${nope}
+x.y  =  \ "back\\"
+k= \
+[a]
+ name=
+k= a;ba ;b"t\tab"${core.x.K2}
+ k=
+%%
+B.k
+B.x.y
+.name
+B.K2
+z z.name
+B.K2
+core.x.x.y
+z z.K2
+.K2
+B.path
+nokey
+.k
+A.K
+ a . k 

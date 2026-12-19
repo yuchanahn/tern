@@ -1,0 +1,17 @@
+{"store": {"book": [
+  {"title": "Dune", "price": 9.5, "tags": ["sf"], "year": 1965},
+  {"title": "Emma", "price": 4, "year": 1815, "used": true},
+  {"title": "Ulysses", "price": 12.25, "isbn": null}
+ ], "bike": {"color": "red", "price": 100}},
+ "price": 1, "odd key": {"a\"b": [1, 2, 3]}}
+---
+$.store.book[0].title
+$..price
+$.store.book[?price < 10].title
+$.store.book[-1]
+$["odd key"]["a\"b"][*]
+$.store.*.color
+$.store.book[?used == 1]
+$.store.book[?isbn == null].year
+$.store.book[5]
+$.store.[0]

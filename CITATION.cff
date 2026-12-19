@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use Tern or its benchmarks in your research, please cite it as below."
+title: "Tern: a programming language for LLMs and AI coding agents"
+type: software
+authors:
+  - alias: yuchanahn
+repository-code: "https://github.com/yuchanahn/tern"
+url: "https://yuchanahn.github.io/tern/"
+abstract: >-
+  Tern is a programming language designed to be written by large language models.
+  It is Python 3 compiled to native code through C, plus short forms that save tokens,
+  with a self-hosting compiler and held-out benchmark sets comparing token cost and
+  first-try accuracy against Python.
+keywords:
+  - programming language
+  - large language models
+  - LLM
+  - AI coding agents
+  - code generation
+  - token efficiency
+  - compiler
+  - self-hosting
+  - benchmark
+license: MIT
+version: "5"
+date-released: "2026-12-19"

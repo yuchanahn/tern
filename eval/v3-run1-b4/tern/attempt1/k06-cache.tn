@@ -1,0 +1,59 @@
+ls = IN.lines
+K = int(ls[0].strip)
+val = {}     # key -> value
+used = {}    # key -> last-use stamp
+sid = {}     # key -> stamp of its last set
+lru = heap()   # (stamp, key)
+exps = heap()  # (expiry, set stamp, key)
+clock = [0]
+out = []
+
+touch(k) =
+  clock[0] += 1
+  used[k] = clock[0]
+  hpush(lru, (clock[0], k))
+
+drop(k) =
+  val.pop(k)
+  used.pop(k)
+  sid.pop(k)
+
+for ln in ls[1:]
+  w = ln.words
+  if w.len == 0: next
+  t = int(w[0])
+  while exps and hpeek(exps)[0] <= t
+    e, s, k = hpop(exps)
+    if k in sid and sid[k] == s: drop(k)
+  c = w[1]
+  if c == "set"
+    k = w[2]
+    ttl = int(w[4])
+    if k not in val and val.len >= K
+      while true
+        st, old = hpop(lru)
+        if old in used and used[old] == st
+          drop(old)
+          out.push("evicted " + old)
+          break
+    val[k] = w[3]
+    touch(k)
+    sid[k] = clock[0]
+    if ttl > 0: hpush(exps, (t + ttl, clock[0], k))
+  elif c == "get"
+    k = w[2]
+    if k in val
+      out.push(val[k])
+      touch(k)
+    else
+      out.push("miss")
+  elif c == "del"
+    k = w[2]
+    if k in val
+      drop(k)
+      out.push("ok")
+    else
+      out.push("miss")
+  elif c == "count"
+    out.push(str(val.len))
+puts(out)

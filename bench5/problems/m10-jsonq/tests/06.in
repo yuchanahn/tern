@@ -1,0 +1,1094 @@
+{
+ "items": [
+  {
+   "a b": "y",
+   "sub": {
+    "price": -1,
+    "name": "x",
+    "tags": [
+     "r",
+     1
+    ],
+    "sub": {
+     "sub": 2,
+     "price": 0.5
+    },
+    "a b": "alpha"
+   }
+  },
+  {
+   "name": "x",
+   "x": [
+    [
+     30,
+     null,
+     "delta"
+    ],
+    [
+     10,
+     "z",
+     11,
+     2,
+     false
+    ],
+    [],
+    -3
+   ]
+  },
+  {
+   "name": "x",
+   "price": 2.5,
+   "a b": "quo\"te",
+   "sub": {
+    "tags": [],
+    "sub": {
+     "flag": false,
+     "x": 1.0,
+     "price": 2.5
+    }
+   },
+   "id": 9
+  },
+  {
+   "price": 0,
+   "x": {
+    "x": {
+     "new\nline": "price",
+     "x": "back\\slash",
+     "name": "quo\"te"
+    },
+    "alpha": [
+     "id",
+     "id"
+    ],
+    "z": {
+     "new\nline": 6,
+     "\u00fcn\u00ef": true,
+     "\u65e5\u672c": "price",
+     "name": 1,
+     "a b": 0
+    },
+    "name": 9,
+    "y": -1.25
+   },
+   "id": 2.0,
+   "a b": "z",
+   "tags": [],
+   "flag": false,
+   "sub": {
+    "a b": "gamma",
+    "x": 2,
+    "name": "\u65e5\u672c",
+    "flag": 0,
+    "price": 19,
+    "tags": [
+     1,
+     "q",
+     null
+    ],
+    "sub": {
+     "sub": 4,
+     "x": 6,
+     "id": 3,
+     "flag": false,
+     "price": 16,
+     "a b": "\u65e5\u672c"
+    }
+   }
+  },
+  {
+   "a b": "\u00fcn\u00ef",
+   "tags": [
+    null,
+    "p"
+   ],
+   "id": 2.0,
+   "x": {
+    "beta": {
+     "price": 2,
+     "y": 3,
+     "beta": "id"
+    },
+    "gamma": [
+     "\u65e5\u672c",
+     7
+    ],
+    "price": {
+     "a b": 5
+    }
+   },
+   "name": "Beta",
+   "price": 2.5,
+   "flag": false
+  },
+  {
+   "flag": false,
+   "name": "quo\"te"
+  },
+  {
+   "name": "quo\"te",
+   "x": 6,
+   "flag": 1,
+   "a b": "back\\slash",
+   "tags": [
+    "p",
+    "r"
+   ],
+   "sub": {
+    "id": true,
+    "sub": {
+     "a b": "a b",
+     "price": null,
+     "tags": [],
+     "flag": true,
+     "x": [
+      {
+       "price": "alpha",
+       "new\nline": -2,
+       "beta": 27,
+       "a b": 1,
+       "name": 1
+      },
+      false,
+      {
+       "\u65e5\u672c": 3.0
+      },
+      [
+       false
+      ],
+      null
+     ],
+     "sub": 4
+    },
+    "price": 0.5,
+    "tags": [
+     "r"
+    ],
+    "a b": "id"
+   },
+   "id": 2
+  },
+  {
+   "tags": [
+    "p",
+    "q",
+    null
+   ],
+   "name": "x",
+   "x": "z",
+   "flag": 1,
+   "price": 2.5,
+   "id": 3.0,
+   "sub": {
+    "flag": 0,
+    "sub": {
+     "name": "\u65e5\u672c",
+     "sub": 0,
+     "x": [
+      21,
+      [],
+      {
+       "quo\"te": 6,
+       "a b": false
+      }
+     ],
+     "a b": "price",
+     "id": true,
+     "flag": true
+    },
+    "name": "Beta"
+   }
+  },
+  {
+   "name": "x",
+   "tags": [
+    "p",
+    null,
+    "p"
+   ],
+   "a b": "x",
+   "x": 29,
+   "price": null,
+   "id": 6
+  },
+  {
+   "price": 0.5,
+   "sub": {
+    "a b": "delta",
+    "name": "quo\"te",
+    "price": 2.5,
+    "sub": {
+     "flag": false,
+     "sub": 5,
+     "name": "x",
+     "price": 2.5
+    }
+   }
+  },
+  {
+   "name": "Beta",
+   "x": -3,
+   "a b": "x",
+   "tags": [
+    "p"
+   ],
+   "sub": {
+    "name": "Beta",
+    "flag": 0
+   },
+   "flag": true,
+   "id": true
+  },
+  {
+   "name": "Beta",
+   "id": 2.0,
+   "tags": [],
+   "a b": "price",
+   "sub": {
+    "id": 1,
+    "price": null,
+    "x": "quo\"te",
+    "sub": {
+     "sub": 3,
+     "a b": "alpha",
+     "x": {
+      "\u65e5\u672c": {
+       "quo\"te": 9,
+       "z": 6
+      },
+      "delta": [
+       3.0,
+       17,
+       "y",
+       -1.25,
+       3
+      ],
+      "gamma": [
+       "z",
+       6
+      ]
+     },
+     "price": null,
+     "id": true,
+     "tags": [
+      "q",
+      "q"
+     ],
+     "name": "Beta"
+    },
+    "name": "\u65e5\u672c"
+   },
+   "x": 5
+  },
+  {
+   "sub": {
+    "a b": "back\\slash",
+    "flag": false,
+    "sub": {
+     "id": 7,
+     "price": null,
+     "x": [
+      [],
+      [
+       9,
+       -2,
+       1
+      ],
+      {
+       "\u65e5\u672c": 7
+      },
+      {
+       "name": 2.5
+      }
+     ],
+     "tags": [
+      null,
+      "q"
+     ]
+    }
+   },
+   "tags": [],
+   "flag": false
+  },
+  {
+   "sub": {
+    "flag": true,
+    "name": "quo\"te",
+    "sub": {
+     "name": "\u65e5\u672c",
+     "id": 4,
+     "x": 7,
+     "tags": [
+      "q"
+     ]
+    }
+   },
+   "id": 9,
+   "tags": [
+    "p"
+   ],
+   "flag": true,
+   "x": false
+  },
+  {
+   "price": 12,
+   "flag": 1,
+   "name": "beta",
+   "a b": "\u00fcn\u00ef",
+   "sub": {
+    "a b": "quo\"te",
+    "sub": {
+     "a b": "y",
+     "name": "Beta",
+     "x": [
+      "\u00fcn\u00ef",
+      "gamma",
+      true,
+      [
+       1
+      ],
+      10
+     ],
+     "sub": 5
+    },
+    "tags": [
+     "p",
+     "r"
+    ],
+    "name": "x",
+    "price": -1,
+    "x": [
+     -3,
+     [
+      19,
+      null,
+      8,
+      "\u65e5\u672c"
+     ],
+     {},
+     true
+    ]
+   },
+   "id": 0
+  },
+  {
+   "price": 0.5,
+   "flag": 0
+  },
+  {
+   "name": "alpha",
+   "price": 0.5,
+   "sub": {
+    "tags": [
+     null,
+     null,
+     null
+    ],
+    "flag": 0,
+    "id": true,
+    "sub": {
+     "price": 0.5,
+     "id": 8,
+     "tags": [
+      "r",
+      "q",
+      "p"
+     ],
+     "x": {
+      "id": 7,
+      "back\\slash": "beta"
+     }
+    },
+    "price": 20,
+    "x": {
+     "x": false,
+     "z": {
+      "x": 0.5,
+      "\u00fcn\u00ef": 9
+     },
+     "a b": {
+      "y": false,
+      "\u00fcn\u00ef": 8,
+      "tags": false,
+      "price": "a b"
+     }
+    }
+   },
+   "x": [
+    [],
+    {
+     "delta": 9,
+     "\u65e5\u672c": "price",
+     "alpha": true
+    }
+   ],
+   "tags": [],
+   "id": 1.0
+  },
+  {
+   "a b": "z",
+   "tags": []
+  },
+  {
+   "tags": [
+    "r",
+    1
+   ],
+   "a b": "id",
+   "price": null,
+   "name": "alpha",
+   "x": [
+    [
+     1,
+     7,
+     28,
+     15
+    ],
+    {
+     "name": 17,
+     "z": 24,
+     "alpha": 1.0
+    }
+   ]
+  },
+  {
+   "flag": 0,
+   "x": {
+    "\u65e5\u672c": 4,
+    "\u00fcn\u00ef": {
+     "gamma": 2,
+     "z": true,
+     "alpha": 0.5
+    },
+    "new\nline": {
+     "delta": null,
+     "name": "\u65e5\u672c",
+     "alpha": 4,
+     "x": null,
+     "a b": true
+    },
+    "a b": true
+   }
+  },
+  {
+   "sub": {
+    "price": 2.5,
+    "flag": 1,
+    "x": false,
+    "sub": {
+     "price": 10,
+     "tags": [
+      "r",
+      null,
+      "r"
+     ],
+     "id": 2.0
+    },
+    "id": 2
+   },
+   "price": 0.5,
+   "flag": true,
+   "a b": "delta"
+  },
+  {
+   "x": {
+    "alpha": {
+     "gamma": "y"
+    }
+   },
+   "flag": 1,
+   "a b": "name",
+   "price": 0.5,
+   "id": "0",
+   "sub": {
+    "x": false,
+    "sub": {
+     "price": 0.5,
+     "a b": "tags",
+     "tags": [],
+     "id": true,
+     "flag": false,
+     "x": 5
+    },
+    "id": 7,
+    "price": null,
+    "tags": [
+     "r"
+    ],
+    "a b": "quo\"te",
+    "name": "quo\"te"
+   }
+  },
+  {
+   "x": {
+    "new\nline": [
+     3
+    ],
+    "quo\"te": "z",
+    "gamma": {
+     "z": -3,
+     "alpha": 3,
+     "\u65e5\u672c": 27,
+     "tags": true,
+     "beta": 9
+    }
+   },
+   "id": 1.0,
+   "a b": "price",
+   "flag": true,
+   "name": "Beta"
+  },
+  {
+   "a b": "new\nline",
+   "sub": {
+    "id": "1",
+    "tags": [
+     "r"
+    ],
+    "sub": {
+     "tags": [
+      null,
+      1,
+      "q"
+     ],
+     "sub": 2,
+     "price": 2.5,
+     "name": "Beta",
+     "x": [
+      [
+       "a b",
+       9,
+       18,
+       3,
+       8
+      ]
+     ]
+    },
+    "x": [
+     "a b",
+     "id",
+     {
+      "new\nline": 5
+     }
+    ],
+    "a b": "\u00fcn\u00ef"
+   },
+   "flag": true,
+   "x": {},
+   "name": "\u65e5\u672c",
+   "id": "0"
+  },
+  {
+   "price": -1,
+   "sub": {
+    "id": 2.0,
+    "name": "quo\"te",
+    "sub": {
+     "x": [
+      {
+       "alpha": null,
+       "\u00fcn\u00ef": "id",
+       "gamma": true,
+       "quo\"te": 1.0,
+       "back\\slash": 3
+      },
+      [
+       17,
+       "delta",
+       null,
+       13,
+       7
+      ]
+     ],
+     "tags": [
+      null
+     ],
+     "price": 14,
+     "name": "beta"
+    }
+   },
+   "id": 0,
+   "flag": 1,
+   "x": 0,
+   "name": "\u65e5\u672c"
+  },
+  {
+   "id": 3,
+   "flag": true,
+   "a b": "quo\"te"
+  },
+  {
+   "a b": "tags",
+   "x": [
+    19
+   ],
+   "tags": [
+    "r",
+    "r"
+   ]
+  },
+  {
+   "name": "x",
+   "x": 5
+  },
+  {
+   "x": {
+    "back\\slash": {
+     "a b": false,
+     "price": "\u65e5\u672c",
+     "x": 1,
+     "quo\"te": 14
+    }
+   },
+   "name": "x"
+  },
+  {
+   "flag": 0,
+   "x": [],
+   "tags": [
+    "q",
+    null,
+    "q"
+   ],
+   "price": -1,
+   "name": "\u65e5\u672c",
+   "a b": "name",
+   "id": 6
+  },
+  {
+   "a b": "a b",
+   "id": "2",
+   "price": 2.5,
+   "name": "quo\"te",
+   "sub": {
+    "tags": [
+     "r",
+     "q",
+     "q"
+    ],
+    "id": 4,
+    "flag": 0,
+    "sub": {
+     "sub": 1,
+     "price": 3
+    }
+   },
+   "tags": []
+  },
+  {
+   "flag": 0,
+   "sub": {
+    "name": "Beta",
+    "sub": {
+     "id": true,
+     "price": null,
+     "a b": "a b"
+    },
+    "tags": [
+     "q",
+     "q",
+     "q"
+    ],
+    "flag": 1,
+    "price": 0.5,
+    "a b": "name",
+    "x": {
+     "gamma": [
+      true,
+      5,
+      3.0
+     ],
+     "beta": {},
+     "\u65e5\u672c": 21,
+     "y": {
+      "gamma": 20,
+      "quo\"te": 26,
+      "id": 10,
+      "alpha": 30,
+      "delta": 1.0
+     },
+     "a b": [
+      "price",
+      null
+     ]
+    }
+   },
+   "a b": "\u00fcn\u00ef",
+   "id": 7,
+   "x": {
+    "back\\slash": []
+   },
+   "price": null
+  },
+  {
+   "name": "quo\"te",
+   "tags": [
+    1
+   ]
+  },
+  {
+   "price": 0.5,
+   "flag": true,
+   "a b": "y",
+   "name": "x",
+   "x": {},
+   "tags": [
+    1
+   ]
+  },
+  {
+   "a b": "\u00fcn\u00ef",
+   "name": "alpha",
+   "x": [
+    {
+     "quo\"te": 1.0,
+     "price": "delta",
+     "name": "name",
+     "back\\slash": "quo\"te",
+     "a b": 6
+    },
+    {
+     "price": 28,
+     "alpha": 9
+    },
+    {
+     "x": null
+    },
+    7,
+    4
+   ]
+  },
+  {
+   "x": 12,
+   "flag": true
+  },
+  {
+   "sub": {
+    "price": -1,
+    "tags": [
+     1
+    ]
+   },
+   "x": {},
+   "name": "quo\"te",
+   "price": 0.5,
+   "flag": 1
+  },
+  {
+   "a b": "price",
+   "id": 1
+  },
+  {
+   "x": [
+    [
+     7,
+     2
+    ],
+    [
+     1.0,
+     null,
+     10
+    ],
+    {},
+    20,
+    "alpha"
+   ],
+   "a b": "beta",
+   "sub": {
+    "x": {
+     "beta": [
+      "\u65e5\u672c",
+      28,
+      30
+     ],
+     "x": {},
+     "new\nline": [
+      true,
+      27,
+      19
+     ],
+     "name": {
+      "\u65e5\u672c": 8,
+      "z": "new\nline",
+      "new\nline": null,
+      "\u00fcn\u00ef": 9
+     }
+    },
+    "name": "alpha",
+    "price": -1,
+    "sub": {
+     "a b": "beta",
+     "x": [
+      [
+       -2,
+       "alpha",
+       2,
+       25
+      ],
+      1,
+      2.5
+     ],
+     "name": "quo\"te",
+     "flag": false,
+     "id": 1.0,
+     "tags": [
+      "r",
+      "r",
+      "r"
+     ]
+    },
+    "id": 2
+   },
+   "flag": 1
+  },
+  {
+   "name": "\u65e5\u672c",
+   "flag": true,
+   "tags": [
+    "r",
+    null
+   ],
+   "sub": {
+    "a b": "x",
+    "flag": 0,
+    "x": 7,
+    "sub": {
+     "a b": "y",
+     "x": {},
+     "sub": 1,
+     "flag": 0
+    },
+    "price": 2.5
+   },
+   "a b": "a b"
+  }
+ ],
+ "meta": {
+  "id": 99,
+  "name": "meta",
+  "tags": [
+   "m"
+  ]
+ },
+ "x": [
+  {
+   "flag": false,
+   "price": null
+  },
+  {
+   "a b": "a b",
+   "tags": [
+    "q",
+    null
+   ]
+  },
+  {
+   "id": 1,
+   "a b": "a b",
+   "name": "Beta",
+   "price": null,
+   "x": []
+  }
+ ]
+}
+---
+$..sub..name
+$.x[?price=="alpha"].name..
+$.x[-2][-1][?name>= -1][?sub > 10]
+$.items[?tags == false].name
+$.items[?id!=null]
+$.items[?sub >3].x["delta"]
+$.items[*][?name>= "x"].nope[0]
+$.items..id..tags
+$.x[?sub< 2.5]..id[1][?id>= null].items
+$..tags
+$.items[-3].id
+$.items[?name > "1"].tags
+$.items[4].sub
+$.items[*].sub[?sub>=false]
+$.x[?flag ==1]["id"].id.price
+$["items"][5]["a b"]
+$..sub..tags
+$.items[?name=="1"].id
+$.items[*].price
+$.items[*].tags[5]
+$.items[*].name[2][*]..tags.items
+$.items[*].sub[?x<=3]
+$.items[3].flag
+$.items[?flag>= "beta"][-1]
+$.x[*]..price
+$.items[*].sub[?name==3]
+$.items[?sub<-1]
+$["items"][-1]["a b"]
+$.items[?price < -1].id
+$.x[*]..name
+$.items[2].id
+$.items[2].sub.tags
+$.items[2].price
+$.x.items["delta"]
+$.items[?id > 2.5].name
+$.items[?sub < 2.5].name
+$.id["a b"]..sub[-4][?name >10]
+$[?price < true].*
+$.x[*]..sub
+$.items[?x<=-1].name
+$.meta.*
+$.items[*].tags
+$..price
+$.meta.*
+$.items[*].tags[5]
+$$[0].name.*["y"].items
+$.items[*].sub[?name>false]
+$.items[*]["id"].*.items[?id ==0][-1]
+$.items[*].tags
+$.items[*].tags[-3]
+$.items[*].tags[-2]
+$..sub
+$.items[*].sub
+$.items[-2].x
+$.items[-1].sub.id
+$.items[*][?tags> 3][3].*..name.items
+$.items.*[4][?price== true]
+$.items[2].sub.price
+$.x.name.nope.name.items[3]
+$.items[*][*][?name >= 0].tags
+$.items[*].tags[5]
+$.items[?x==-1].id
+$.items[*].tags[0]
+$..id
+$.items[*].tags[-3]
+$.items[?sub>true].nope[?sub !=-1][-4]
+$..sub..name
+$.items[5].tags
+$.items[4].name
+$.x.items[?name >false][?price!=false]
+$.items[*].tags[6]
+$..sub..flag
+$.items[5].sub.sub
+$..price
+$.items[?sub==3].price
+$["name"]
+$.items[-3].sub.price
+$.items[*][?sub>="Beta"][*][?flag > 3][-1].tags[
+$.items[*].x
+$.items..sub[?name>=1][-3].id
+$.x[?tags>= true]
+$.x[*]..id
+$.items[*][?name> "x"]
+$["items"].id..price
+$.x[*]..tags
+$.x.nope.meta[?sub <= null][0]
+$.items["日本"].id[1]
+$.items[*].sub[?id<=10]
+$.items[-3].x
+$.items[5].x
+$.items.price.nope[?tags < -1].sub
+$.items[1].name
+$[?id >= -1][?id==false][?sub ==true]
+$.items[*].sub[?price!=10]
+$.x["alpha"]
+$..name
+$.items[6].flag
+$.x[*]..x
+$.items[2].x
+$.items[1].sub.tags
+$.items[-1].tags
+$.items[1].price
+$.items[*].tags[4]
+$.meta.*
+$.items[3].name
+$.meta.*
+$.items[6].name
+$..price..tags.sub
+$.items[6].tags
+$.items[*][?id >3]..x.id[?price<1][1]
+$.x[*]..name
+$..sub..id
+$.price.x["quo\"te"]
+$..name
+$[-3].name[-3]..tags
+$.items[?flag > 10]
+$.items[*]..alpha[-4][0]..
+$.items[?flag == -1].id
+$.items[?name != 3]
+$.items["gamma"].*["tags"]
+$.items.sub.tags[?sub >3][?price > 1]
+$.items[*].sub[?price>2.5]
+$.x[?tags>= true]..sub[?name > "1"]
+$["items"][-3]["a b"]
+$.x[?tags <= 2.5]..sub.*..sub
+$.items[2].tags
+$.items..price[?name != 3][4].items.nope
+$.items[0].sub.id
+$.items[0].sub.name
+$.items[*].tags[1]
+$["items"]["a b"]
+@.items[*][-4].x.*["x"][?sub<= -1]
+$.items[?id==1.0]
+$[?tags==-1][?sub > false][?tags!=0]
+$.items[*].flag
+$["items"][?sub ==1].name[*][-3]..id
+$.items[?tags >= null].price
+$.items[4].id
+$.items[*].sub[?id==0]
+$.items[-1].name
+$["items"][2][?flag>= -1][?sub== "beta"]
+$.meta.*
+$.x.id[?name >= 0][?id<= 10]..name
+$.items[?x>-1].tags
+$.sub[?id >= true]["price"]
+$.items[?price > false].id
+$.items[*].sub[?tags<"1"]
+$["items"][4][*].items.name
+$.items[*].price
+$.items[*].tags[2]
+$[*][3][?sub <= true]
+$..name
+$["items"][4]["a b"]
+$..sub
+$["items"][-1]["a b"]
+$.items[0][?id != -1].sub
+$.items[*].sub[?x!="Beta"]
+$.items[*].sub[?name==true]
+$.items[?x <= null]
+$.items[*][-1][?tags== 10][?price >null].tags
+$.items[*].name
+$.items[?sub!=false]
+$..x
+$..sub..price
+$.x[*]..flag
+$..name
+$..sub..id
+$.items[*].tags[2]
+$.x[*]..price
+$.x[*]..sub
+$.items[*][*].*[*][2]["beta"]
+$["items"]..name.*
+$.meta.*
+$.items[*].tags
+$..sub..id
+$.*
+$.items[*].flag
+$.x[?price < true]
+$.items[*].sub[?price<=-1]
+$.items[-1].sub.tags
+$["items"][?sub <3]..tags.nope..x.id
+$.x["tags"].tags
+$.items.price[?price <=true]
+$.x.x.id
+$.items[*].flag
+$.items.*[-1].sub["back\\slash"][*]
+$.items[5].sub.id
+$[0][?flag < true][?name == -1][*]
+$.x[3][?price>= -1][?flag != true]
+$.items[*].sub[?x!=2.5]
+$.items[?price !=0]..sub
+$..sub..id
+$..sub..name
+$.items[?name!=1.0].name
+$.items[*].tags[1]
+$.items[1].flag
+$.meta.*
+$.items[*].x
+$.meta.*
+$.meta.*

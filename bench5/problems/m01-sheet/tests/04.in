@@ -1,0 +1,9 @@
+A1 = A1
+A2 = A3 + 1
+A3 = 1 / 0
+A4 = A3 + A1
+A5 = A1 + A3
+A6 = SUM(A1:A5)
+A7 = SUM(A2:A3)
+A8 = MAX(A9:A9)
+B1 = SUM(A1:B9)

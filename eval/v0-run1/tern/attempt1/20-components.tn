@@ -1,0 +1,21 @@
+xs = IN.ints
+n, m = xs[0], xs[1]
+parent = list(0..=n)
+size = fill(n + 1, 1)
+findset(x) =
+  r = x
+  while parent[r] != r: r = parent[r]
+  while parent[x] != r
+    nxt = parent[x]
+    parent[x] = r
+    x = nxt
+  r
+for k in 0..m
+  a = findset(xs[2 + 2*k]); b = findset(xs[3 + 2*k])
+  if a != b
+    if size[a] < size[b]: a, b = b, a
+    parent[b] = a
+    size[a] += size[b]
+sizes = [size[i] for i in 1..=n if findset(i) == i]
+print(sizes.len)
+print(sizes.sort(desc=true))

@@ -1,0 +1,14 @@
+; factorial of 5, then a division error
+      mov a 5
+      mov b 1
+loop: jz a done
+      mul b a
+      sub a 1
+      jmp loop
+done: out b
+      call f
+      out c
+      div c 0
+f:    mov c 2147483647
+      add c 1        ; wraps
+      ret

@@ -1,0 +1,110 @@
+import bisect
+import calendar
+
+WD = {'Mon': 0, 'Tue': 1, 'Wed': 2, 'Thu': 3, 'Fri': 4, 'Sat': 5, 'Sun': 6}
+
+pdate(s) =
+  y, m, d = s.split('-').map(int)
+  days(y, m, d)
+
+show(n) =
+  y, m, d = ymd(n)
+  "{y:04d}-{m:02d}-{d:02d}"
+
+wday(n) = (n + 3) % 7
+LIMIT = pdate('2099-12-31')
+
+gen(start, rule, end) =
+  kind = rule[0]
+  n = int(rule[1])
+  out = []
+  if kind == 'daily'
+    out = list(range(start, end + 1, n))
+  elif kind == 'weekly'
+    ws = sorted(set(rule[2].split(',').map(x => WD[x])))
+    mon = start - wday(start)
+    while mon <= end
+      for w in ws
+        o = mon + w
+        if o >= start and o <= end: out.append(o)
+      mon += 7 * n
+  elif kind == 'monthly'
+    y, m, _ = ymd(start)
+    idx = y * 12 + m - 1
+    while idx // 12 <= 2099
+      yy = idx // 12
+      mm = idx % 12 + 1
+      last = calendar.monthrange(yy, mm)[1]
+      d = 0
+      if rule[2] == 'day'
+        d = int(rule[3])
+      elif rule[2] == 'last'
+        d = last - (wday(days(yy, mm, last)) - WD[rule[3]]) % 7
+      else
+        first = wday(days(yy, mm, 1))
+        d = 1 + (WD[rule[4]] - first) % 7 + 7 * (int(rule[3]) - 1)
+      if d <= last
+        o = days(yy, mm, d)
+        if o >= start and o <= end: out.append(o)
+      idx += n
+  else
+    y, m, d = ymd(start)
+    while y <= 2099
+      if not (m == 2 and d == 29 and not calendar.isleap(y))
+        o = days(y, m, d)
+        if o <= end: out.append(o)
+      y += n
+  out
+
+lines = IN.lines
+sep = [i for i in 0..lines.len if lines[i].strip() == '---'][0]
+
+events = {}
+byday = dd([])
+for line in lines[:sep]
+  ps = line.words
+  if ps.len == 0: next
+  name = ps[0]
+  start = pdate(ps[1])
+  k = ps[2]
+  rl = k == 'monthly' ? (ps[4] == 'nth' ? 5 : 4) : (k == 'weekly' ? 3 : 2)
+  rule = ps[2:2 + rl]
+  opts = ps[2 + rl:]
+  end = LIMIT
+  cnt = nil
+  ex = set()
+  for j in range(0, opts.len - 1, 2)
+    key = opts[j]
+    val = opts[j + 1]
+    if key == 'until': end = min(end, pdate(val))
+    elif key == 'count': cnt = int(val)
+    else: ex = ex | set(val.split(',').map(pdate))
+  ds = gen(start, rule, end)
+  if cnt is not nil: ds = ds.take(cnt)
+  ds = ds.filter(o => o not in ex)
+  events[name] = ds
+  for o in ds: byday[o].push(name)
+
+busy = sorted(byday.keys())
+for line in lines[sep + 1:]
+  q = line.words
+  if q.len == 0: next
+  c = q[0]
+  if c == 'list' or c == 'count'
+    if q[1] not in events
+      print('unknown')
+      next
+    xs = events[q[1]]
+    a = bisect.bisect_left(xs, pdate(q[2]))
+    b = bisect.bisect_right(xs, pdate(q[3]))
+    if c == 'count': print(b - a)
+    elif b > a: print(xs[a:b].map(show).join(' '))
+    else: print('none')
+  elif c == 'next'
+    i = bisect.bisect_left(busy, pdate(q[1]))
+    if i == busy.len: print('none')
+    else
+      o = busy[i]
+      print(show(o) + ' ' + byday[o].sort.join(' '))
+  elif c == 'busy'
+    print(bisect.bisect_right(busy, pdate(q[2])) - bisect.bisect_left(busy, pdate(q[1])))

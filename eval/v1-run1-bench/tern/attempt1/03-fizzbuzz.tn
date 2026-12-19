@@ -1,0 +1,6 @@
+xs = IN.ints
+n = xs[0]
+a = xs[1]
+b = xs[2]
+fz(i) = i % a == 0 and i % b == 0 ? "FizzBuzz" : i % a == 0 ? "Fizz" : i % b == 0 ? "Buzz" : str(i)
+if n > 0: print((1..=n).map(fz).join("\n"))

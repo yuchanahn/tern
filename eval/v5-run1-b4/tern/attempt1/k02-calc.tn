@@ -1,0 +1,158 @@
+class Syn(Exception):
+    pass
+
+class CalcErr(Exception):
+    def __init__(self, msg):
+        self.msg = msg
+
+def tokenize(s):
+    toks = []
+    i = 0
+    n = len(s)
+    while i < n:
+        c = s[i]
+        if c == ' ' or c == '\t':
+            i += 1
+        elif '0' <= c <= '9':
+            j = i
+            while j < n and '0' <= s[j] <= '9':
+                j += 1
+            toks.append(('num', int(s[i:j])))
+            i = j
+        elif 'a' <= c <= 'z':
+            j = i
+            while j < n and 'a' <= s[j] <= 'z':
+                j += 1
+            toks.append(('name', s[i:j]))
+            i = j
+        elif c in '+-*/%^()=':
+            toks.append(('op', c))
+            i += 1
+        else:
+            raise Syn()
+    return toks
+
+class Parser:
+    def __init__(self, toks, i):
+        self.t = toks
+        self.i = i
+
+    def isop(self, c):
+        return self.i < len(self.t) and self.t[self.i][0] == 'op' and self.t[self.i][1] == c
+
+    def expr(self):
+        n = self.term()
+        while self.isop('+') or self.isop('-'):
+            op = self.t[self.i][1]
+            self.i += 1
+            n = ('bin', op, n, self.term())
+        return n
+
+    def term(self):
+        n = self.unary()
+        while self.isop('*') or self.isop('/') or self.isop('%'):
+            op = self.t[self.i][1]
+            self.i += 1
+            n = ('bin', op, n, self.unary())
+        return n
+
+    def unary(self):
+        if self.isop('-'):
+            self.i += 1
+            return ('neg', self.unary())
+        return self.power()
+
+    def power(self):
+        a = self.atom()
+        if self.isop('^'):
+            self.i += 1
+            return ('bin', '^', a, self.unary())
+        return a
+
+    def atom(self):
+        if self.i >= len(self.t):
+            raise Syn()
+        tk = self.t[self.i]
+        if tk[0] == 'num':
+            self.i += 1
+            return ('num', tk[1])
+        if tk[0] == 'name':
+            if tk[1] == 'let':
+                raise Syn()
+            self.i += 1
+            return ('var', tk[1])
+        if self.isop('('):
+            self.i += 1
+            n = self.expr()
+            if not self.isop(')'):
+                raise Syn()
+            self.i += 1
+            return n
+        raise Syn()
+
+env = {}
+
+def ev(n):
+    k = n[0]
+    if k == 'num':
+        return n[1]
+    if k == 'var':
+        if n[1] not in env:
+            raise CalcErr('undefined ' + n[1])
+        return env[n[1]]
+    if k == 'neg':
+        return -ev(n[1])
+    a = ev(n[2])
+    b = ev(n[3])
+    op = n[1]
+    if op == '+':
+        return a + b
+    if op == '-':
+        return a - b
+    if op == '*':
+        return a * b
+    if op == '/':
+        if b == 0:
+            raise CalcErr('division by zero')
+        return a // b
+    if op == '%':
+        if b == 0:
+            raise CalcErr('division by zero')
+        return a % b
+    if b < 0:
+        raise CalcErr('negative exponent')
+    if b > 10000 and a not in (-1, 0, 1):
+        raise CalcErr('too big')
+    return a ** b
+
+def run(line):
+    try:
+        toks = tokenize(line)
+        target = None
+        start = 0
+        if len(toks) > 0 and toks[0] == ('name', 'let'):
+            if len(toks) < 3 or toks[1][0] != 'name' or toks[1][1] == 'let' or toks[2] != ('op', '='):
+                raise Syn()
+            target = toks[1][1]
+            start = 3
+        p = Parser(toks, start)
+        tree = p.expr()
+        if p.i != len(toks):
+            raise Syn()
+    except Syn:
+        return 'error: syntax'
+    try:
+        v = ev(tree)
+    except CalcErr as e:
+        return 'error: ' + e.msg
+    if target is not None:
+        env[target] = v
+        return f"{target} = {v}"
+    return str(v)
+
+out = []
+for line in IN.lines:
+    if line.strip() == '':
+        continue
+    out.append(run(line))
+print("\n".join(out))

@@ -1,0 +1,19 @@
+xs = IN.ints
+n, m, s = xs[0], xs[1], xs[2]
+adj = fill(n + 1, [])
+for k in 0..m
+  u, v, w = xs[3 + 3*k], xs[4 + 3*k], xs[5 + 3*k]
+  adj[u].push((v, w))
+best = fill(n + 1, inf)
+best[s] = 0
+h = heap()
+hpush(h, (0, s))
+while h
+  d, u = hpop(h)
+  if d > best[u]: next
+  for (v, w) in adj[u]
+    nd = d + w
+    if nd < best[v]
+      best[v] = nd
+      h.hpush((nd, v))
+print([best[i] == inf ? -1 : best[i] for i in 1..=n])

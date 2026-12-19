@@ -1,0 +1,43 @@
+# j09: count ERROR lines per UTC hour
+DIG = "0123456789"
+PAT = "dddd-dd-ddTdd:dd:dd+dd:dd"
+LV = ["INFO", "WARN", "ERROR"]
+
+leap(y) = y % 4 == 0 and y % 100 != 0 or y % 400 == 0
+mlen(y, m) = m == 2 ? (leap(y) ? 29 : 28) : [31, 0, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]
+
+parse(ln) =
+  f = ln.split(" ")
+  if f.len < 2: ret nil
+  ts = f[0]
+  lv = f[1]
+  if lv not in LV: ret nil
+  if ts.len != 25: ret nil
+  for i in 0..25:
+    c = ts[i]
+    k = PAT[i]
+    ok = k == "d" ? c in DIG : k == "+" ? c in "+-" : c == k
+    if not ok: ret nil
+  y, mo, d, hh, mi, ss, oh, om = ts.ints
+  if mo < 1 or mo > 12 or d < 1 or d > mlen(y, mo): ret nil
+  if hh > 23 or mi > 59 or ss > 59 or oh > 23 or om > 59: ret nil
+  sg = ts[19] == "+" ? 1 : -1
+  t = days(y, mo, d) * 1440 + hh * 60 + mi - sg * (oh * 60 + om)
+  (t // 60, lv)
+
+tot = 0
+bad = 0
+cnt = dd(0)
+for ln in IN.lines:
+  if ln.strip() == "": next
+  tot += 1
+  r = parse(ln)
+  if r == nil:
+    bad += 1
+  elif r[1] == "ERROR":
+    cnt[r[0]] += 1
+
+print(tot, bad)
+for h in sorted(cnt):
+  y, m, d = ymd(h // 24)
+  print("%04d-%02d-%02d %02d %d" % (y, m, d, h % 24, cnt[h]))

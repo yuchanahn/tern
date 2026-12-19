@@ -1,0 +1,65 @@
+parse(s) =
+  t = s.findall(r'[0-9]+|[a-z]+|[-+*/^()]|[^ ]')
+  p = [0]
+  peek() = t[p[0]] ?? nil
+  take() =
+    if p[0] >= t.len: fail('eof')
+    p[0] += 1
+    t[p[0] - 1]
+  expr() =
+    a = term()
+    while peek() in ('+', '-')
+      op = take()
+      a = ('b', op, a, term())
+    a
+  term() =
+    a = unary()
+    while peek() in ('*', '/')
+      op = take()
+      a = ('b', op, a, unary())
+    a
+  unary() =
+    if peek() == '-'
+      take()
+      ret ('neg', unary())
+    power()
+  power() =
+    a = atom()
+    if peek() == '^'
+      take()
+      ret ('b', '^', a, unary())
+    a
+  atom() =
+    v = take()
+    if v.fullmatch(r'[0-9]+'): ret ('a', str(int(v)))
+    if v.fullmatch(r'[a-z]+'): ret ('a', v)
+    if v == '('
+      e = expr()
+      if take() != ')': fail('paren')
+      ret e
+    fail('bad')
+  e = expr()
+  if p[0] != t.len: fail('extra')
+  e
+
+LV = {'+': 1, '-': 1, '*': 2, '/': 2, '^': 4}
+
+lvl(n) =
+  if n[0] == 'a': 5
+  elif n[0] == 'neg': 3
+  else: LV[n[1]]
+
+show(n, need) =
+  s = text(n)
+  lvl(n) < need ? "({s})" : s
+
+text(n) =
+  if n[0] == 'a': ret n[1]
+  if n[0] == 'neg': ret '-' + show(n[1], 3)
+  op = n[1]
+  if op == '^': ret show(n[2], 5) + '^' + show(n[3], 3)
+  if op in ('+', '-'): ret show(n[2], 1) + ' ' + op + ' ' + show(n[3], 2)
+  show(n[2], 2) + ' ' + op + ' ' + show(n[3], 3)
+
+for line in IN.lines
+  print(catch(lambda: text(parse(line)), 'error'))

@@ -1,0 +1,4 @@
+fn f(a, b)
+  ret a - b
+print f(1, 2)
+print f(1)

@@ -1,0 +1,22 @@
+ls = IN.split("\n")
+cap, q = ints(ls[0])
+val = {}       # key -> value
+stamp = {}     # key -> time of last use
+order = deque([])   # (time, key), oldest first; stale entries skipped lazily
+t = 0
+for i in 1..=q
+  p = words(ls[i])
+  k = p[1]
+  if p[0] == "get"
+    if k in val
+      t += 1; stamp[k] = t; order.push((t, k))
+      print(val[k])
+    else: print(-1)
+  else
+    val[k] = p[2]
+    t += 1; stamp[k] = t; order.push((t, k))
+    while val.len > cap
+      s, key = order.popleft
+      if key in stamp and stamp[key] == s
+        val.pop(key)
+        stamp.pop(key)

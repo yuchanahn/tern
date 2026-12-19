@@ -1,0 +1,145 @@
+import math
+
+DIG = '0123456789'
+
+mk(p, q) =
+  if q < 0
+    p = -p
+    q = -q
+  g = math.gcd(p, q)
+  (p // g, q // g)
+
+num(ip, a, b) =
+  la = a.len
+  v = mk(int(ip + a), 10 ** la)
+  if b == '': ret v
+  r = mk(int(b), 10 ** la * (10 ** b.len - 1))
+  mk(v[0] * r[1] + r[0] * v[1], v[1] * r[1])
+
+tokens(s) =
+  out = []
+  i = 0
+  while i < s.len
+    c = s[i]
+    if c == ' '
+      i += 1
+    elif c in '+-*/()'
+      out.append((c, nil))
+      i += 1
+    elif c in DIG
+      j = i
+      while j < s.len and s[j] in DIG: j += 1
+      ip = s[i:j]
+      a = ''
+      b = ''
+      if j < s.len and s[j] == '.'
+        j += 1
+        k = j
+        while j < s.len and s[j] in DIG: j += 1
+        a = s[k:j]
+        if j < s.len and s[j] == '('
+          j += 1
+          k = j
+          while j < s.len and s[j] in DIG: j += 1
+          b = s[k:j]
+          if b == '' or j >= s.len or s[j] != ')': fail('error')
+          j += 1
+        elif a == ''
+          fail('error')
+      out.append(('n', num(ip, a, b)))
+      i = j
+    else
+      fail('error')
+  out
+
+parse(s) =
+  t = tokens(s)
+  p = [0]
+  kind() = p[0] < t.len ? t[p[0]][0] : nil
+  take() =
+    if p[0] >= t.len: fail('error')
+    p[0] += 1
+    t[p[0] - 1]
+  expr() =
+    a = term()
+    while kind() in ('+', '-')
+      op = take()[0]
+      a = (op, a, term())
+    a
+  term() =
+    a = unary()
+    while kind() in ('*', '/')
+      op = take()[0]
+      a = (op, a, unary())
+    a
+  unary() =
+    if kind() == '-'
+      take()
+      ret ('neg', unary(), nil)
+    atom()
+  atom() =
+    tok = take()
+    if tok[0] == 'n': ret ('n', tok[1], nil)
+    if tok[0] == '('
+      e = expr()
+      if take()[0] != ')': fail('error')
+      ret e
+    fail('error')
+  e = expr()
+  if p[0] != t.len: fail('error')
+  e
+
+ev(e) =
+  op = e[0]
+  if op == 'n': ret e[1]
+  if op == 'neg'
+    a, b = ev(e[1])
+    ret (-a, b)
+  a, b = ev(e[1])
+  c, d = ev(e[2])
+  if op == '+': ret mk(a * d + c * b, b * d)
+  if op == '-': ret mk(a * d - c * b, b * d)
+  if op == '*': ret mk(a * c, b * d)
+  if c == 0: fail('undefined')
+  mk(a * d, b * c)
+
+show(v) =
+  p, q = v
+  neg = p < 0
+  p = abs(p)
+  s = str(p // q)
+  r = p % q
+  if r != 0
+    x = q
+    e2 = 0
+    e5 = 0
+    while x % 2 == 0
+      x //= 2
+      e2 += 1
+    while x % 5 == 0
+      x //= 5
+      e5 += 1
+    ds = []
+    for _ in 0..max(e2, e5)
+      r *= 10
+      ds.append(str(r // q))
+      r %= q
+    frac = ds.join()
+    if r != 0
+      r0 = r
+      rep = []
+      while true
+        r *= 10
+        rep.append(str(r // q))
+        r %= q
+        if r == r0: break
+      frac += '(' + rep.join() + ')'
+    s += '.' + frac
+  (neg ? '-' : '') + s
+
+solve(line) =
+  e = catch(lambda: parse(line), nil)
+  if e is nil: ret 'error'
+  catch(lambda: show(ev(e)), m => 'undefined')
+
+for line in IN.lines: print(solve(line))

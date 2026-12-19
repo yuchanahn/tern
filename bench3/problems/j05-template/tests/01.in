@@ -1,0 +1,4 @@
+2
+name=World
+x={y}
+Hello, {name}! {x} {{name}} {{{name}}} {missing} { name } {name|upper}{name|len}

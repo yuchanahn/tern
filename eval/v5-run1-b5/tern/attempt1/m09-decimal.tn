@@ -1,0 +1,163 @@
+from fractions import Fraction
+
+class Bad(Exception):
+    pass
+
+def isdig(c):
+    return '0' <= c <= '9'
+
+def tokenize(s):
+    toks = []
+    i = 0
+    n = len(s)
+    while i < n:
+        c = s[i]
+        if c == ' ':
+            i += 1
+            continue
+        if isdig(c):
+            j = i
+            while j < n and isdig(s[j]):
+                j += 1
+            ip = s[i:j]
+            fp = ''
+            rp = ''
+            if j < n and s[j] == '.':
+                j += 1
+                k = j
+                while j < n and isdig(s[j]):
+                    j += 1
+                fp = s[k:j]
+                if j < n and s[j] == '(':
+                    j += 1
+                    k = j
+                    while j < n and isdig(s[j]):
+                        j += 1
+                    rp = s[k:j]
+                    if rp == '' or j >= n or s[j] != ')':
+                        raise Bad()
+                    j += 1
+                elif fp == '':
+                    raise Bad()
+            v = Fraction(int(ip))
+            if fp != '':
+                v += Fraction(int(fp), 10 ** len(fp))
+            if rp != '':
+                v += Fraction(int(rp), 10 ** len(fp) * (10 ** len(rp) - 1))
+            toks.append(('num', v))
+            i = j
+        elif c in '+-*/()':
+            toks.append(('op', c))
+            i += 1
+        else:
+            raise Bad()
+    return toks
+
+class Parser:
+    def __init__(self, toks):
+        self.t = toks
+        self.i = 0
+        self.undef = False
+
+    def isop(self, c):
+        return self.i < len(self.t) and self.t[self.i][0] == 'op' and self.t[self.i][1] == c
+
+    def expr(self):
+        v = self.term()
+        while self.isop('+') or self.isop('-'):
+            op = self.t[self.i][1]
+            self.i += 1
+            w = self.term()
+            v = v + w if op == '+' else v - w
+        return v
+
+    def term(self):
+        v = self.unary()
+        while self.isop('*') or self.isop('/'):
+            op = self.t[self.i][1]
+            self.i += 1
+            w = self.unary()
+            if op == '*':
+                v = v * w
+            elif w == 0:
+                self.undef = True
+                v = Fraction(0)
+            else:
+                v = v / w
+        return v
+
+    def unary(self):
+        if self.isop('-'):
+            self.i += 1
+            return -self.unary()
+        return self.atom()
+
+    def atom(self):
+        if self.i >= len(self.t):
+            raise Bad()
+        tk = self.t[self.i]
+        if tk[0] == 'num':
+            self.i += 1
+            return tk[1]
+        if self.isop('('):
+            self.i += 1
+            v = self.expr()
+            if not self.isop(')'):
+                raise Bad()
+            self.i += 1
+            return v
+        raise Bad()
+
+def fmt(fr):
+    p = fr.numerator
+    q = fr.denominator
+    neg = p < 0
+    p = abs(p)
+    s = ('-' if neg else '') + str(p // q)
+    r = p % q
+    if r == 0:
+        return s
+    m = q
+    a = 0
+    while m % 2 == 0:
+        m //= 2
+        a += 1
+    b = 0
+    while m % 5 == 0:
+        m //= 5
+        b += 1
+    digs = []
+    for _ in range(max(a, b)):
+        r *= 10
+        digs.append(str(r // q))
+        r %= q
+    s += '.' + ''.join(digs)
+    if r == 0:
+        return s
+    r0 = r
+    rep = []
+    while True:
+        r *= 10
+        rep.append(str(r // q))
+        r %= q
+        if r == r0:
+            break
+    return s + '(' + ''.join(rep) + ')'
+
+def solve(line):
+    try:
+        toks = tokenize(line)
+        p = Parser(toks)
+        v = p.expr()
+        if p.i != len(toks):
+            return 'error'
+        if p.undef:
+            return 'undefined'
+        return fmt(v)
+    except Bad:
+        return 'error'
+
+out = []
+for line in IN.lines:
+    out.append(solve(line))
+print("\n".join(out))

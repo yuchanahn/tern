@@ -1,0 +1,19 @@
+Region         | Product                |    Revenue
+---------------+------------------------+-----------
+Central-Europe | Widget                 |  40,664.97
+Central-Europe | Gizmo Pro              |  40,438.64
+N              | Very Long Product Name |  37,985.34
+N              | Thing                  |  24,886.74
+Central-Europe | Thing                  |  16,248.54
+West           | x                      |  12,436.00
+East           | x                      |   9,414.05
+North          | Very Long Product Name |   8,171.84
+West           | Thing                  |   8,153.18
+North          | Gadget                 |   5,930.62
+Central-Europe | Very Long Product Name |   5,058.80
+N              | Gizmo Pro              |   4,600.47
+North          | Thing                  |   3,585.92
+South          | Very Long Product Name |   2,118.90
+N              | Widget                 |   1,393.04
+---------------+------------------------+-----------
+TOTAL          |                        | 221,087.05

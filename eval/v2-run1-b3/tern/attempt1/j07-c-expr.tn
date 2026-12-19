@@ -1,0 +1,86 @@
+# j07: evaluate C-style 64-bit integer expressions
+M = 2 ** 64
+H = 2 ** 63
+DIG = "0123456789"
+er = [nil]
+
+wrap(x) = (x + H) % M - H
+
+toks(s) =
+  r = []
+  i = 0
+  while i < s.len:
+    c = s[i]
+    if c == " ":
+      i += 1
+    elif c in DIG:
+      j = i
+      while j < s.len and s[j] in DIG: j += 1
+      v = int(s[i : j])
+      r.push(v > H - 1 ? ["bad"] : ["num", v])
+      i = j
+    elif c in "+-*/%()":
+      r.push([c])
+      i += 1
+    else:
+      r.push(["bad"])
+      i += 1
+  r.push(["end"])
+  r
+
+factor(t, p) =
+  k = t[p[0]][0]
+  if k == "num":
+    p[0] += 1
+    ret t[p[0] - 1][1]
+  if k == "-":
+    p[0] += 1
+    ret wrap(-factor(t, p))
+  if k == "(":
+    p[0] += 1
+    v = expr(t, p)
+    if er[0]: ret 0
+    if t[p[0]][0] != ")":
+      er[0] = "syntax"
+      ret 0
+    p[0] += 1
+    ret v
+  er[0] = "syntax"
+  0
+
+term(t, p) =
+  v = factor(t, p)
+  while not er[0] and t[p[0]][0] in ["*", "/", "%"]:
+    op = t[p[0]][0]
+    p[0] += 1
+    w = factor(t, p)
+    if er[0]: ret 0
+    if op == "*":
+      v = wrap(v * w)
+    elif w == 0:
+      er[0] = "division by zero"
+      ret 0
+    else:
+      q = abs(v) // abs(w)
+      if (v < 0) != (w < 0): q = -q
+      v = op == "/" ? wrap(q) : wrap(v - q * w)
+  v
+
+expr(t, p) =
+  v = term(t, p)
+  while not er[0] and t[p[0]][0] in ["+", "-"]:
+    op = t[p[0]][0]
+    p[0] += 1
+    w = term(t, p)
+    if er[0]: ret 0
+    v = wrap(op == "+" ? v + w : v - w)
+  v
+
+for ln in IN.lines:
+  if ln == "": next
+  t = toks(ln)
+  p = [0]
+  er[0] = nil
+  v = expr(t, p)
+  if not er[0] and t[p[0]][0] != "end": er[0] = "syntax"
+  print(er[0] ? "error: {er[0]}" : v)

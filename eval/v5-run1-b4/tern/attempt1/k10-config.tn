@@ -1,0 +1,155 @@
+import sys
+
+src = IN.lines
+sep = len(src)
+for i in range(len(src)):
+    if src[i] == '%%':
+        sep = i
+        break
+cfg = src[:sep]
+queries = src[sep + 1:]
+
+ESCAPES = {'"': '"', '\\': '\\', 'n': '\n', 't': '\t'}
+
+def parse_value(s, li):
+    # returns (parts, next line index); parts: list of (quoted?, text)
+    parts = []
+    s = s.lstrip(' ')
+    cur = ''
+    i = 0
+    prev_space = True   # a ';' or '#' at the very start of VALUE starts a comment
+    while True:
+        if i >= len(s) or (s[i] in ';#' and prev_space):
+            t = cur.rstrip(' ')
+            if t.endswith('\\'):
+                t = t[:-1].rstrip(' ')
+                if li < len(cfg):
+                    cur = t + ' '
+                    s = cfg[li].strip(' ')
+                    li += 1
+                    i = 0
+                    prev_space = True
+                    continue
+            if t != '':
+                parts.append((False, t))
+            break
+        c = s[i]
+        if c == '"':
+            if cur != '':
+                parts.append((False, cur))
+                cur = ''
+            j = i + 1
+            buf = []
+            while j < len(s):
+                ch = s[j]
+                if ch == '\\' and j + 1 < len(s) and s[j + 1] in ESCAPES:
+                    buf.append(ESCAPES[s[j + 1]])
+                    j += 2
+                elif ch == '"':
+                    j += 1
+                    break
+                else:
+                    buf.append(ch)
+                    j += 1
+            parts.append((True, ''.join(buf)))
+            i = j
+            prev_space = False
+            continue
+        cur += c
+        prev_space = c == ' '
+        i += 1
+    return parts, li
+
+data = {}
+section = ''
+li = 0
+while li < len(cfg):
+    line = cfg[li].strip(' ')
+    li += 1
+    if line == '' or line[0] == ';' or line[0] == '#':
+        continue
+    if line[0] == '[' and line[-1] == ']':
+        section = line[1:-1].strip(' ').lower()
+        continue
+    if '=' in line:
+        key, _, rest = line.partition('=')
+        key = key.strip(' ').lower()
+        if key == '':
+            continue
+        parts, li = parse_value(rest, li)
+        if section not in data:
+            data[section] = {}
+        data[section][key] = parts
+
+def split_ref(s, sec):
+    if '.' in s:
+        k = s.rfind('.')
+        return s[:k].strip(' ').lower(), s[k + 1:].strip(' ').lower()
+    return sec, s.strip(' ').lower()
+
+class Missing(Exception):
+    def __init__(self, name):
+        self.name = name
+
+class Cycle(Exception):
+    pass
+
+memo = {}
+active = set()
+
+def resolve(sec, key):
+    if (sec, key) in memo:
+        return memo[(sec, key)]
+    if (sec, key) in active:
+        raise Cycle()
+    active.add((sec, key))
+    res = []
+    for quoted, text in data[sec][key]:
+        if quoted:
+            res.append(text)
+            continue
+        p = 0
+        while True:
+            a = text.find('${', p)
+            if a < 0:
+                res.append(text[p:])
+                break
+            b = text.find('}', a + 2)
+            if b < 0:
+                res.append(text[p:])
+                break
+            res.append(text[p:a])
+            s2, k2 = split_ref(text[a + 2:b], sec)
+            if s2 not in data or k2 not in data[s2]:
+                raise Missing(f"{s2}.{k2}")
+            res.append(resolve(s2, k2))
+            p = b + 1
+    active.discard((sec, key))
+    v = ''.join(res)
+    memo[(sec, key)] = v
+    return v
+
+out = []
+for q in queries:
+    if q.strip() == '':
+        continue
+    if '.' in q:
+        k = q.rfind('.')
+        sec = q[:k].strip(' ').lower()
+        key = q[k + 1:].strip(' ').lower()
+    else:
+        sec = ''
+        key = q.strip(' ').lower()
+    if sec not in data or key not in data[sec]:
+        out.append('not found')
+        continue
+    active = set()
+    try:
+        out.append(resolve(sec, key))
+    except Missing as e:
+        out.append('error: missing ' + e.name)
+    except Cycle:
+        out.append('error: cycle')
+
+if len(out) > 0:
+    sys.stdout.write("\n".join(out) + "\n")

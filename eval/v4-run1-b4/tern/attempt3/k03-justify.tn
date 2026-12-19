@@ -1,0 +1,53 @@
+ls = IN.lines
+W = int(ls[0].strip())
+
+# paragraphs: lists of words, split only on spaces
+paras = []
+cur = []
+for line in ls.drop(1)
+  ws = line.split(' ').filter(w => w != '')
+  if ws.len == 0
+    if cur.len > 0: paras.append(cur)
+    cur = []
+  else
+    cur += ws
+if cur.len > 0: paras.append(cur)
+
+justify(ws) =
+  if ws.len < 2: ret ws.join(' ')
+  gaps = ws.len - 1
+  total = W - ws.map(w => w.len).sum
+  base = total // gaps
+  extra = total % gaps
+  s = ws[0]
+  for i in 1..ws.len
+    s += ' ' * (base + (i <= extra ? 1 : 0)) + ws[i]
+  s
+
+blocks = []
+for words in paras
+  done = []
+  line = []
+  size = 0
+  for w in words
+    while true
+      if line.len == 0
+        if w.len <= W
+          line = [w]
+          size = w.len
+          break
+        done.append([w[:W - 1] + '-'])
+        w = w[W - 1:]
+      elif size + 1 + w.len <= W
+        line.append(w)
+        size += 1 + w.len
+        break
+      else
+        done.append(line)
+        line = []
+        size = 0
+  out = done.map(justify)
+  if line.len > 0: out.append(line.join(' '))
+  blocks.append(out.join('\n'))
+
+if blocks.len > 0: print(blocks.join('\n\n'))

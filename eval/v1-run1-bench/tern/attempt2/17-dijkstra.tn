@@ -1,0 +1,15 @@
+xs = IN.ints
+n = xs[0]
+m = xs[1]
+s = xs[2]
+adj = [[] for _ in 0..=n]
+for i in 0..m: adj[xs[3 + 3 * i]].push((xs[4 + 3 * i], xs[5 + 3 * i]))
+d = fill(n + 1, -1)
+h = heap([(0, s)])
+while h
+  (du, u) = hpop(h)
+  if d[u] >= 0: next
+  d[u] = du
+  for (v, w) in adj[u]
+    if d[v] < 0: hpush(h, (du + w, v))
+print(d.drop(1))

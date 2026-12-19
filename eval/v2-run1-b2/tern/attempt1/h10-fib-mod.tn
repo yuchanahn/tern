@@ -1,0 +1,11 @@
+# h10: Fibonacci mod p by fast doubling
+P = 1000000007
+fib(n) =
+  if n == 0: ret (0, 1)
+  a, b = fib(n // 2)
+  c = a * ((2 * b - a) % P) % P
+  d = (a * a + b * b) % P
+  n % 2 == 0 ? (c, d) : (d, (c + d) % P)
+
+xs = IN.ints
+for n in xs.drop(1).take(xs[0]): print(fib(n)[0])

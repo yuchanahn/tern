@@ -1,0 +1,28 @@
+# h11: number of shortest paths 1 -> N by BFS
+P = 1000000007
+xs = IN.ints
+n = xs[0]
+m = xs[1]
+g = fill(n + 1, [])
+for i in 0..m:
+  u = xs[2 + 2 * i]
+  v = xs[3 + 2 * i]
+  g[u].push(v)
+  g[v].push(u)
+dist = fill(n + 1, -1)
+ways = fill(n + 1, 0)
+dist[1] = 0
+ways[1] = 1
+q = [1]
+i = 0
+while i < q.len:
+  u = q[i]
+  i += 1
+  for v in g[u]:
+    if dist[v] < 0:
+      dist[v] = dist[u] + 1
+      ways[v] = ways[u]
+      q.push(v)
+    elif dist[v] == dist[u] + 1:
+      ways[v] = (ways[v] + ways[u]) % P
+print(ways[n])

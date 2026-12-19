@@ -3,7 +3,7 @@
 !/.gitignore
 !/.gitattributes
 !/tern.db
-!/ti.py
+!/bin/
 !/README.md
 !/README.ko.md
 !/LICENSE

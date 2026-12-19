@@ -1,2 +1,3 @@
 * text=auto eol=lf
 tern.db binary
+bin/* binary

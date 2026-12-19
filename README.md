@@ -1,3 +1,5 @@
+English | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Español](README.es.md) | [Português](README.pt-BR.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Русский](README.ru.md)
+
 # Tern: a programming language for LLMs and AI coding agents
 
 **Tern is a programming language designed to be written by large language models (LLMs) and AI coding agents, not by people.** It is Python 3 compiled to native code through C, plus a few short forms that save tokens. The compiler is written in Tern itself and is self-hosting: it builds from a C seed with gcc alone and reproduces itself byte for byte.

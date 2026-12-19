@@ -103,7 +103,7 @@ See `CONTRIBUTING.md` for how to get started.
 ## Support
 If Tern is useful to you, you can support the work through [GitHub Sponsors](https://github.com/sponsors/yuchanahn). Crypto donations are also accepted.
 
-- Crypto: address coming soon
+- Crypto (EVM: Ethereum, Polygon, Arbitrum, Base, BNB Chain): `0x2988Fbf745164e5b805AfF37d7aeF22c711409Ca`
 
 ## License
 MIT. See `LICENSE`.

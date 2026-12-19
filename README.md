@@ -138,24 +138,25 @@ for w, c in words.tally.items().sort(key=p => (-p[1], p[0])): print(w, c)
 ## Project layout (paths inside tern.db)
 Paths are names the export uses, not a place where code is kept.
 - `vN/SPEC.md` — the language reference for version N (self-contained; what a model learns Tern from). Latest: `v5/`
-- `v2/tern` … `v5/tern` — runners (v2–v4 run with `TERN_COMPAT=4`, the old string-interpolation rule) (native compiler in `compiler/`); `v0/`, `v1/` `tern.py` — the old Python interpreters, kept as references
+- `v2/tern` … `v5/tern` — runners (v2–v4 run with `TERN_COMPAT=4`, the old string-interpolation rule) (native compiler in `compiler/`); the v0/v1 interpreters are retired (in the history: `bin/ti log`)
 - `compiler/` — the self-hosting native compiler and its C runtime; see `compiler/README.md`
 - `items/` — `ti.tn` (the database tool, written in Tern; built as `bin/ti`) and `DESIGN.md`
 - `CHANGES.md` — what changed between versions and why
 - `bench/` … `bench5/` `problems/<key>/` — problem sets (`problem.md` + `tests/`): 25 base tasks, then held-out sets of 15 harder tasks, 10 where the language itself is a risk, 10 long rule-heavy tasks, 10 stateful simulations and parsers
 - `research/` — token-attribution and notation-rewrite measurements behind v4
-- `tools/runtests.py` — run a directory of solutions against the tests
-- `tools/metrics.py` — token counts (legacy Claude BPE tokenizer, `tools/tok.py`), pass rates, attempts
+- `tools/runtests.tn` — run a directory of solutions against the tests
+- `tools/metrics.tn` — token counts (legacy Claude BPE tokenizer, `tools/tok.tn`), pass rates, attempts
+- Every tool is a Tern program; there is no Python in the project
 - `EVAL_PROTOCOL.md` — how an evaluator runs a measurement
 - `eval/<run>/` — measurement runs
 - `private/` — reference solutions and test generators; kept out of the public repo so the benchmarks stay uncontaminated
 
 Run tests
 ```
-python3 tools/runtests.py [--set bench|bench2|bench3|bench4|bench5] --lang tern --dir SOLDIR [keys...]   # uses the newest version's runner
-python3 tools/runtests.py [--set bench|bench2|bench3|bench4|bench5] --lang py   --dir SOLDIR [keys...]
+sh v5/tern tools/runtests.tn [--set bench|bench2|bench3|bench4|bench5] --lang tern --dir SOLDIR [keys...]   # uses the newest version's runner
+sh v5/tern tools/runtests.tn [--set bench|bench2|bench3|bench4|bench5] --lang py   --dir SOLDIR [keys...]   # the Python baseline, run with python3
 ```
-Token counter: `python3 tools/tok.py file...` (needs `tokenizers` 0.21.4: `pip install tokenizers==0.21.4`, or put it in `tools/vendor/`).
+Token counter: `sh v5/tern tools/tok.tn file...` (BPE written in Tern; same counts as the `tokenizers` library).
 
 ## Contributing
 Anyone is welcome to join in. Useful contributions include:

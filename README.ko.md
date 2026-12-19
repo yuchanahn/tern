@@ -138,24 +138,25 @@ for w, c in words.tally.items().sort(key=p => (-p[1], p[0])): print(w, c)
 ## 프로젝트 구성 (tern.db 안의 경로)
 경로는 내보낼 때 쓰는 이름일 뿐, 코드가 보관되는 장소가 아닙니다.
 - `vN/SPEC.md` — 버전 N의 언어 레퍼런스(그 자체로 완결, 모델이 Tern을 배우는 문서). 최신: `v5/`
-- `v2/tern` … `v5/tern` — 실행기(v2–v4는 예전 문자열 보간 규칙인 `TERN_COMPAT=4`로 실행)(네이티브 컴파일러는 `compiler/`); `v0/`, `v1/`의 `tern.py` — 예전 Python 인터프리터, 참고용으로 보관
+- `v2/tern` … `v5/tern` — 실행기(v2–v4는 예전 문자열 보간 규칙인 `TERN_COMPAT=4`로 실행)(네이티브 컴파일러는 `compiler/`); v0/v1 인터프리터는 현재 상태에서 빠짐(이력에 있음: `bin/ti log`)
 - `compiler/` — 셀프 호스팅 네이티브 컴파일러와 C 런타임, `compiler/README.md` 참고
 - `items/` — `ti.tn`(Tern으로 쓴 데이터베이스 도구, `bin/ti`로 빌드됨)와 `DESIGN.md`
 - `CHANGES.md` — 버전 사이에 무엇이 왜 바뀌었는지
 - `bench/` … `bench5/`의 `problems/<key>/` — 문제 세트(`problem.md` + `tests/`): 기본 25문제, 이어서 공개되지 않은 세트로 더 어려운 15문제, 언어 자체가 위험 요소인 10문제, 규칙이 많은 긴 10문제, 상태 기반 시뮬레이션과 파서 10문제
 - `research/` — v4의 근거가 된 토큰 기여도 분석과 표기법 재작성 측정
-- `tools/runtests.py` — 풀이 디렉터리를 테스트에 돌림
-- `tools/metrics.py` — 토큰 수(레거시 Claude BPE 토크나이저, `tools/tok.py`), 통과율, 시도 횟수
+- `tools/runtests.tn` — 풀이 디렉터리를 테스트에 돌림
+- `tools/metrics.tn` — 토큰 수(레거시 Claude BPE 토크나이저, `tools/tok.tn`), 통과율, 시도 횟수
+- 도구는 모두 Tern 프로그램이고, 프로젝트에 Python 코드는 없음
 - `EVAL_PROTOCOL.md` — 평가자가 측정을 진행하는 방법
 - `eval/<run>/` — 측정 실행 기록
 - `private/` — 정답 풀이와 테스트 생성기. 벤치마크 오염을 막기 위해 공개 저장소에서 제외
 
 테스트 실행
 ```
-python3 tools/runtests.py [--set bench|bench2|bench3|bench4|bench5] --lang tern --dir SOLDIR [keys...]   # 최신 버전 실행기 사용
-python3 tools/runtests.py [--set bench|bench2|bench3|bench4|bench5] --lang py   --dir SOLDIR [keys...]
+sh v5/tern tools/runtests.tn [--set bench|bench2|bench3|bench4|bench5] --lang tern --dir SOLDIR [keys...]   # 최신 버전 실행기 사용
+sh v5/tern tools/runtests.tn [--set bench|bench2|bench3|bench4|bench5] --lang py   --dir SOLDIR [keys...]   # Python 기준선, python3로 실행
 ```
-토큰 카운터: `python3 tools/tok.py file...` (`tokenizers` 0.21.4 필요: `pip install tokenizers==0.21.4`, 또는 `tools/vendor/`에 두기).
+토큰 카운터: `sh v5/tern tools/tok.tn file...` (Tern으로 쓴 BPE, `tokenizers` 라이브러리와 같은 결과).
 
 ## 기여
 누구나 참여할 수 있습니다. 도움이 되는 기여:

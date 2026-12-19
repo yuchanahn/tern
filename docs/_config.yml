@@ -1,5 +1,5 @@
-title: "Tern: a programming language for LLMs"
-description: "Tern is a programming language designed to be written by LLMs and AI coding agents: Python 3 compiled to native code through C, token-efficient, with a self-hosting compiler and open benchmarks."
+title: "Tern: an environment for LLMs to write software in"
+description: "Tern asks what software development looks like when an LLM writes, reads and maintains the code: a codebase stored as one database of items, with a self-hosting native toolchain written in its own language."
 url: "https://yuchanahn.github.io"
 baseurl: "/tern"
 lang: en

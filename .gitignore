@@ -1,11 +1,14 @@
-__pycache__/
-*.pyc
-tools/vendor/
-*.o
-*.a
-*.so
-*.exe
-.tern-build/
-
-private/
-*.db
+# The project is tern.db. Git carries only the database and the files `ti publish` writes.
+/*
+!/.gitignore
+!/.gitattributes
+!/tern.db
+!/ti.py
+!/README.md
+!/README.ko.md
+!/LICENSE
+!/CITATION.cff
+!/docs/
+!/.github/
+/.github/*
+!/.github/FUNDING.yml

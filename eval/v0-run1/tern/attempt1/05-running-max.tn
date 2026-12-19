@@ -1,5 +1,0 @@
-xs = IN.ints
-n = xs[0]
-vals = xs[1:n+1]
-# scan includes the init value, so drop it
-print(vals.scan(vals[0], max).drop(1))

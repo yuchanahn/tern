@@ -1,5 +1,0 @@
-mov a 1
-L1: add a a
-jnz a L1 ; until it wraps to 0
-out a
-jmp L2

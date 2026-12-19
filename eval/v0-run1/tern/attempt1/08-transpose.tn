@@ -1,5 +1,0 @@
-xs = IN.ints
-r, c = xs[0], xs[1]
-m = xs[2:]
-for j in 0..c
-  print([m[i*c + j] for i in 0..r])

@@ -1,7 +1,0 @@
-# h02: exact floor and ceil of a / b
-xs = IN.ints
-q = xs[0]
-for i in 0..q:
-  a = xs[1 + 2 * i]
-  b = xs[2 + 2 * i]
-  print(a // b, -(-a // b))

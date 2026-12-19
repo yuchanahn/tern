@@ -1,1 +1,0 @@
-print(IN.strip().runs.map(p => "{p[0]}{p[1]}").join)

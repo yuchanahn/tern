@@ -1,4 +1,0 @@
-mov a 3
-done:
-out a
-mov b x

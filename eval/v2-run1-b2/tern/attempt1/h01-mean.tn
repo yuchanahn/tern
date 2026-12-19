@@ -1,7 +1,0 @@
-# h01: mean rounded half away from zero, exact
-xs = IN.ints
-n = xs[0]
-s = xs.drop(1).take(n).sum
-q = (2 * abs(s) * 100 + n) // (2 * n)
-sg = s < 0 and q > 0 ? "-" : ""
-print("{sg}{q // 100}.{q % 100:02d}")

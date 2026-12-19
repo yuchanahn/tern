@@ -1,7 +1,0 @@
-6
-deposit x 5
-open x
-withdraw x 0
-transfer x x 0
-unfreeze x
-freeze x

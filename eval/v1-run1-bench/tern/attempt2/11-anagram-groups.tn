@@ -1,4 +1,0 @@
-ws = IN.words
-n = int(ws[0])
-g = ws[1:n + 1].group(w => w.sort.join)
-print(g.values().map(v => v.sort).sort(key=v => (-v.len, v[0])))

@@ -1,5 +1,0 @@
-push 1
-push 2
-pop a
-pop b
-pop c

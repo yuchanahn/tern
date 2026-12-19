@@ -1,4 +1,0 @@
-# N, then N integers; sum of the even ones
-xs = IN.ints
-n = xs[0]
-print(xs[1:n+1].filter(x => x % 2 == 0).sum)

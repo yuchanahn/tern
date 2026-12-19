@@ -1,8 +1,0 @@
-xs = IN.ints
-q = xs[0]
-out = []
-for i in 0..q
-  a = xs[1 + 2 * i]
-  b = xs[2 + 2 * i]
-  out.push("{a // b} {-((-a) // b)}")
-print(out.join("\n"))

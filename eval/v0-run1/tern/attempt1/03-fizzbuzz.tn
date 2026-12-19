@@ -1,6 +1,0 @@
-n, a, b = IN.ints
-for i in 1..=n
-  if i % a == 0 and i % b == 0: print("FizzBuzz")
-  elif i % a == 0: print("Fizz")
-  elif i % b == 0: print("Buzz")
-  else: print(i)

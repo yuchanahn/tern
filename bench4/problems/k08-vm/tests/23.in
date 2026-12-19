@@ -1,9 +1,0 @@
-L0: push 0
-L1: jlt a a L1
-L2: jnz -4 L0
-L3: out c
-out 1
-jlt 3 c L1
-jz -2399082588 L3
-div d -2321406076
-push 0

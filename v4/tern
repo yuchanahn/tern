@@ -1,3 +1,0 @@
-#!/bin/sh
-# Tern v4 runner: the native compiler in ../compiler (build it once with sh compiler/build.sh)
-TERN_COMPAT=4 exec sh "$(dirname "$0")/../compiler/tern" "$@"

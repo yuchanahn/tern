@@ -1,2 +1,0 @@
-xs = IN.ints
-print(xs[1:xs[0] + 1].filter(x => x % 2 == 0).sum)

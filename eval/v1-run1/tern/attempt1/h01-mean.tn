@@ -1,8 +1,0 @@
-xs = IN.ints
-n = xs[0]
-s = xs[1:n + 1].sum
-# exact rounding: r = round-half-up(|s| * 100 / n)
-a = abs(s) * 100
-r = (2 * a + n) // (2 * n)
-sg = s < 0 and r > 0 ? "-" : ""
-print("{sg}{r // 100}.{r % 100:02d}")

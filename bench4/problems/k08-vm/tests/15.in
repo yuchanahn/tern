@@ -1,4 +1,0 @@
-jlt 3 4 yes
-out 0
-yes: out 1 ; comment
-end:

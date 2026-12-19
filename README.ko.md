@@ -9,7 +9,24 @@
 | 단계 | 질문 | 상태 |
 |---|---|---|
 | 1. 언어 | LLM을 위해 설계한 언어가 더 적은 토큰으로 올바른 코드를 쓰게 할 수 있는가? | 완료: 셀프 호스팅 컴파일러, 평가 11회, 결과는 아래 |
-| 2. 코드베이스 | 사람이 아닌 LLM에 맞춰 정리한 코드베이스가 에이전트를 더 빠르고, 싸고, 정확하게 만드는가? | 계획 단계: 가설과 측정 설계는 아래, 아직 구현된 것 없음 |
+| 2. 코드베이스 | 사람이 아닌 LLM에 맞춰 정리한 코드베이스가 에이전트를 더 빠르고, 싸고, 정확하게 만드는가? | 시작: 이 프로젝트는 이제 데이터베이스 하나에 있음(아래), 가설과 측정 설계는 아래 |
+
+## 이 저장소는 데이터베이스 하나입니다
+여기에는 소스 폴더가 없습니다. 프로젝트 전체(컴파일러, 런타임, 명세, 벤치마크, 평가 기록, 도구, 그리고 전체 이력)가 SQLite 파일 하나, `tern.db`입니다. 에이전트는 `ti.py`로 이 파일을 다루고, 파일과 폴더는 여기서 내보낸 화면으로만 존재합니다. 깃은 데이터베이스를 기기 사이에 옮기고, 이 페이지와 라이선스, 후원을 걸어 두는 용도로만 남겨 둡니다.
+
+- **아이템**이 코드의 단위입니다. 주석을 포함한 최상위 정의 하나(Tern과 Python은 이렇게 쪼갭니다), 그 밖의 파일은 파일 하나가 아이템 하나입니다. 아이템마다 이름, 태그, 계산된 의존성, 자기만의 이력이 있습니다.
+- **버전**도 데이터베이스 안에 있습니다: `ti commit`, `ti log`, `ti diff`, `ti checkout`. 전환 전의 깃 이력 6개 커밋을 모두 가져왔습니다.
+- **화면**: `ti export -o DIR`은 빌드용 파일을 씁니다. `ti pack NAME`은 에이전트에게 아이템 하나와 그것이 의존하는 모든 것을 줍니다(컴파일러의 중앙값 함수에서 프로그램의 5.6%). `ti publish .`은 깃이 나르는 몇 개 파일을 씁니다.
+- 내용은 해시로 주소를 매기고 압축합니다. 파일과 이력 97.6MB가 42MB 데이터베이스에 들어 있고, 내보낸 파일은 모두 깃에 있던 것과 바이트 단위로 같습니다.
+
+```
+python ti.py files                       # 프로젝트에 무엇이 있는지
+python ti.py show compiler/ternc.tn:lex  # 아이템 하나
+python ti.py pack p_if                   # 아이템과 그것이 의존하는 것
+python ti.py log                         # 이력
+python ti.py export -o tree              # 빌드하거나 읽을 파일
+```
+설계 메모와 열린 질문: `ti.py show items/DESIGN.md`.
 
 ## 왜 2단계인가
 - **1단계는 작은 항목을 최적화했습니다.** 줄인 것은 출력 토큰(모델이 쓰는 코드)이었습니다. 에이전트 코딩에서는 입력 토큰(파일 읽기, 검색, 탐색, 빌드 로그)이 보통 출력 토큰보다 몇 배에서 수십 배 많습니다. 그 큰 항목을 결정하는 것이 폴더 구조, 빌드 도구, 의존성 관리입니다.
@@ -93,9 +110,10 @@
 - 표면 문법은 이미 토큰 바닥에 가깝습니다(`research/`). 지렛대는 언어에 있지 않고, 그래서 2단계가 있습니다.
 
 ## 빠른 시작 (1단계 언어)
-gcc, libgc-dev, libgmp-dev, libpcre2-dev가 필요합니다(Debian/Ubuntu: `apt install gcc libgc-dev libgmp-dev libpcre2-dev`).
+Python 3, gcc, libgc-dev, libgmp-dev, libpcre2-dev가 필요합니다(Debian/Ubuntu: `apt install gcc libgc-dev libgmp-dev libpcre2-dev`).
 ```
 git clone https://github.com/yuchanahn/tern && cd tern
+python ti.py export -o tree && cd tree   # tern.db에서 프로젝트 파일 꺼내기
 sh compiler/build.sh             # C 시드에서 컴파일러를 빌드 (약 20초)
 sh v5/tern prog.tn < input.txt   # 컴파일(캐시됨) 후 실행
 ```
@@ -117,10 +135,12 @@ for w, c in words.tally.items().sort(key=p => (-p[1], p[0])): print(w, c)
 
 **제 실험에 써도 되나요?** 네, MIT 라이선스입니다. 결과를 발표한다면 `CITATION.cff`에 인용 정보가 있습니다.
 
-## 저장소 구성
+## 프로젝트 구성 (tern.db 안의 경로)
+경로는 내보낼 때 쓰는 이름일 뿐, 코드가 보관되는 장소가 아닙니다.
 - `vN/SPEC.md` — 버전 N의 언어 레퍼런스(그 자체로 완결, 모델이 Tern을 배우는 문서). 최신: `v5/`
 - `v2/tern` … `v5/tern` — 실행기(v2–v4는 예전 문자열 보간 규칙인 `TERN_COMPAT=4`로 실행)(네이티브 컴파일러는 `compiler/`); `v0/`, `v1/`의 `tern.py` — 예전 Python 인터프리터, 참고용으로 보관
 - `compiler/` — 셀프 호스팅 네이티브 컴파일러와 C 런타임, `compiler/README.md` 참고
+- `items/` — `ti.py`(데이터베이스 도구, `ti.py`로 게시됨)와 `DESIGN.md`
 - `CHANGES.md` — 버전 사이에 무엇이 왜 바뀌었는지
 - `bench/` … `bench5/`의 `problems/<key>/` — 문제 세트(`problem.md` + `tests/`): 기본 25문제, 이어서 공개되지 않은 세트로 더 어려운 15문제, 언어 자체가 위험 요소인 10문제, 규칙이 많은 긴 10문제, 상태 기반 시뮬레이션과 파서 10문제
 - `research/` — v4의 근거가 된 토큰 기여도 분석과 표기법 재작성 측정
@@ -140,6 +160,7 @@ python3 tools/runtests.py [--set bench|bench2|bench3|bench4|bench5] --lang py   
 ## 기여
 누구나 참여할 수 있습니다. 도움이 되는 기여:
 - 2단계: 에이전트가 토큰을 어디에 쓰는지에 대한 근거, 측정에 쓸 저장소와 수정 작업, 위 가설들의 프로토타입
+- 프로젝트 변경: 풀 리퀘스트를 보낼 소스 파일이 없습니다. 변경 내용을 이슈로 올려 주세요(`ti diff` 출력이면 가장 좋습니다)
 - 이슈: 컴파일러나 런타임의 버그, `v5/SPEC.md`의 불분명한 부분, 동작해야 하는데 동작하지 않는 프로그램
 - 풀 리퀘스트: 수정, 더 빠른 런타임 코드, 더 나은 오류 메시지, 더 많은 테스트
 - 새 벤치마크 문제(`problem.md`와 `tests/NN.in` / `tests/NN.out`)

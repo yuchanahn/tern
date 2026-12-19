@@ -1,7 +1,0 @@
-ls = IN.split("\n")
-n = int(ls[0])
-alnum(c) = "a" <= c <= "z" or "A" <= c <= "Z" or "0" <= c <= "9"
-for i in 1..=n
-  s = i < ls.len ? ls[i] : ""
-  kept = [c.lower for c in s if alnum(c)]
-  print(kept == kept.rev ? "YES" : "NO")

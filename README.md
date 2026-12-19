@@ -9,7 +9,24 @@ Phase 1 built and measured a programming language for LLMs. Its main finding was
 | phase | question | status |
 |---|---|---|
 | 1. Language | Can a language designed for LLMs make them write correct code with fewer tokens? | done: a self-hosting compiler, 11 evaluation runs, results below |
-| 2. Codebase | Can a codebase organized for LLMs instead of humans make agents faster, cheaper and more often right? | planned: hypotheses and measurement design below; nothing implemented yet |
+| 2. Codebase | Can a codebase organized for LLMs instead of humans make agents faster, cheaper and more often right? | started: this project now lives in one database (below); hypotheses and measurement design below |
+
+## This repository is one database
+There are no source folders here. The whole project (compiler, runtime, specs, benchmarks, evaluation runs, tools, and its full history) is one SQLite file, `tern.db`. Agents work on it through `ti.py`; files and folders exist only as views exported from it. Git is kept only to carry the database between machines and to host this page, the license and sponsorship.
+
+- An **item** is the unit of code: one top-level definition with its comments (Tern and Python are split this way), or one whole file for everything else. Items have names, tags, computed dependencies and their own history.
+- **Versions** live in the database: `ti commit`, `ti log`, `ti diff`, `ti checkout`. The git history before the switch was imported, all six commits.
+- **Views**: `ti export -o DIR` writes the files for a build; `ti pack NAME` gives an agent one item and everything it depends on (for the compiler's median function, 5.6% of the program); `ti publish .` writes the few files git carries.
+- Contents are content-addressed and compressed: 97.6 MB of files and history in a 42 MB database. Every exported file is byte-identical to what git held.
+
+```
+python ti.py files                       # what is in the project
+python ti.py show compiler/ternc.tn:lex  # one item
+python ti.py pack p_if                   # an item and what it depends on
+python ti.py log                         # history
+python ti.py export -o tree              # files, for building or reading
+```
+Design notes and open questions: `ti.py show items/DESIGN.md`.
 
 ## Why phase 2
 - **Phase 1 optimized the small term.** It cut output tokens (the code the model writes). In agentic coding, input tokens (reading files, searching, exploring, build logs) usually outnumber output tokens many times over. Folder layout, build tooling and dependency management decide that larger term.
@@ -93,9 +110,10 @@ What this showed:
 - Surface syntax is already near the token floor (`research/`). The language is not where the leverage is, which is why phase 2 exists.
 
 ## Quick start (the phase 1 language)
-Needs gcc, libgc-dev, libgmp-dev and libpcre2-dev (Debian/Ubuntu: `apt install gcc libgc-dev libgmp-dev libpcre2-dev`).
+Needs Python 3, gcc, libgc-dev, libgmp-dev and libpcre2-dev (Debian/Ubuntu: `apt install gcc libgc-dev libgmp-dev libpcre2-dev`).
 ```
 git clone https://github.com/yuchanahn/tern && cd tern
+python ti.py export -o tree && cd tree   # the project's files, from tern.db
 sh compiler/build.sh             # builds the compiler from its C seed (about 20 s)
 sh v5/tern prog.tn < input.txt   # compile (cached) and run
 ```
@@ -117,10 +135,12 @@ for w, c in words.tally.items().sort(key=p => (-p[1], p[0])): print(w, c)
 
 **Can I use it in my own experiments?** Yes, under the MIT license. If you publish results, `CITATION.cff` has citation details.
 
-## Repository layout
+## Project layout (paths inside tern.db)
+Paths are names the export uses, not a place where code is kept.
 - `vN/SPEC.md` — the language reference for version N (self-contained; what a model learns Tern from). Latest: `v5/`
 - `v2/tern` … `v5/tern` — runners (v2–v4 run with `TERN_COMPAT=4`, the old string-interpolation rule) (native compiler in `compiler/`); `v0/`, `v1/` `tern.py` — the old Python interpreters, kept as references
 - `compiler/` — the self-hosting native compiler and its C runtime; see `compiler/README.md`
+- `items/` — `ti.py` (the database tool; published as `ti.py`) and `DESIGN.md`
 - `CHANGES.md` — what changed between versions and why
 - `bench/` … `bench5/` `problems/<key>/` — problem sets (`problem.md` + `tests/`): 25 base tasks, then held-out sets of 15 harder tasks, 10 where the language itself is a risk, 10 long rule-heavy tasks, 10 stateful simulations and parsers
 - `research/` — token-attribution and notation-rewrite measurements behind v4
@@ -140,6 +160,7 @@ Token counter: `python3 tools/tok.py file...` (needs `tokenizers` 0.21.4: `pip i
 ## Contributing
 Anyone is welcome to join in. Useful contributions include:
 - phase 2: evidence on where agents spend their tokens, repositories and change tasks to measure on, prototypes of the hypotheses above
+- changes to the project: there are no source files to send a pull request against; open an issue with the change (a `ti diff` is ideal)
 - issues: bugs in the compiler or runtime, unclear spots in `v5/SPEC.md`, programs that should work but don't
 - pull requests: fixes, faster runtime code, better error messages, more tests
 - new benchmark problems (a `problem.md` plus `tests/NN.in` / `tests/NN.out`)

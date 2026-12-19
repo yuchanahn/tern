@@ -1,8 +1,0 @@
-xs = IN.ints
-n = xs[0]
-iv = (0..n).map(i => [xs[1 + 2 * i], xs[2 + 2 * i]]).sort
-out = []
-for (l, r) in iv
-  if out and l <= out[-1][1]: out[-1][1] = max(out[-1][1], r)
-  else: out.push([l, r])
-print(out)

@@ -1,8 +1,0 @@
-main: mov a 10
-call sq
-out b
-push 3
-ret
-sq: mov b a
-mul b a
-ret

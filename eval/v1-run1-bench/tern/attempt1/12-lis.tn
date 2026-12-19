@@ -1,7 +1,0 @@
-xs = IN.ints
-tails = []
-for x in xs[1:xs[0] + 1]
-  i = bisect(tails, x)
-  if i == tails.len: tails.push(x)
-  else: tails[i] = x
-print(tails.len)

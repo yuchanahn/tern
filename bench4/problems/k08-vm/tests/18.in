@@ -1,4 +1,0 @@
-mov a 0
-lp: add a 1
-jlt a 400000 lp
-out a

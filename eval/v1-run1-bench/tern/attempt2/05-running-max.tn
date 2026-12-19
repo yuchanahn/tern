@@ -1,3 +1,0 @@
-xs = IN.ints
-a = xs[1:xs[0] + 1]
-print(a.drop(1).scan(a[0], max))

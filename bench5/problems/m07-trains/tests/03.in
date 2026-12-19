@@ -1,9 +1,0 @@
-trip a P@06:00 Q@07:00 R@08:00
-trip b P@06:30 R@07:59
-trip c Q@07:00 R@07:30
-transfer Q 1
-query P R 06:00
-trip d P@06:00 Q@06:59
-query P R 06:00
-query Q R 07:00
-query P Q 06:00

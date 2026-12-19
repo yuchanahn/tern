@@ -1,9 +1,0 @@
-L0: out b
-L1: out -2920294497
-L2: call L2
-L3: out 7
-call L3
-jnz c L2
-pop c
-jz d L3
-ret

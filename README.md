@@ -73,7 +73,7 @@ What this shows so far:
 - `tools/metrics.py` — token counts (legacy Claude BPE tokenizer, `tools/tok.py`), pass rates, attempts
 - `EVAL_PROTOCOL.md` — how an evaluator runs a measurement
 - `eval/<run>/` — measurement runs
-- `private/` — reference solutions, test generators, design rationale (not for evaluators)
+- `private/` — reference solutions and test generators; kept out of the public repo so the benchmarks stay uncontaminated
 
 Run a program
 ```

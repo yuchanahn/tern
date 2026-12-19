@@ -111,6 +111,11 @@ For DB-native CLI regression tests, run **ti check PROGRAM checks/suite.json**. 
     [{"args":["--short",{"file":"checks/input.txt"}],"expect":"checks/output.txt"}]
 
 Optional **input** passes a fixture on stdin; **stderr** defaults to empty and **exit** to 0. Fixtures are exact files stored under **checks/**. File arguments are copied to temporary build storage and removed. Like **ti run**, this executes trusted project code with your normal access.
+To add and update several files or items together, save this UTF-8 JSON as plan.json and run **ti batch --file plan.json**:
+
+    {"ops":[{"write":"demo.tn","text":"a() = 1\nb() = 2\n"},{"put":"demo.tn:c","after":"demo.tn:a","text":"c() = 3\n"}]}
+
+Without --file, batch reads UTF-8 JSON on stdin. All text is inline; no operation reads a host file or runs a command. Writes keep exact bytes; named puts retain the usual item trailing-newline convention. A failed operation does not publish the work tree. Keep ordinary single-writer coordination.
 
 ## FAQ
 **Why not just use Python?** For writing code, phase 1 says Python is about as good. That is the reason for phase 2: the gains left are in how a codebase is stored, built and depended on, not in the language. Tern's compiler stays useful as a native, limit-free runtime for Python-style code written by models.

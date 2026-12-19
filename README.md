@@ -77,7 +77,7 @@ Further out
 
 Risks, from phase 1
 - Models learned from millions of conventional repositories; an unfamiliar layout may cost what unfamiliar syntax cost. Mitigation: store in whatever form measures best, but show the agent familiar files.
-- People still review code, so a human-readable view stays.
+- No person reviews changes: this project starts from the hypothesis that collaboration styles and structures built for human readers are the bottleneck. So a change that builds but behaves wrongly has nothing to stop it. Mitigation: checks that agents run on merge (contracts, property tests) take the place of review.
 - Names carry meaning for models. Descriptive names stay, whatever the storage.
 
 ## How phase 2 will be measured
@@ -110,7 +110,7 @@ for w, c in words.tally.items().sort(key=p => (-p[1], p[0])): print(w, c)
 ## FAQ
 **Why not just use Python?** For writing code, phase 1 says Python is about as good. That is the reason for phase 2: the gains left are in how a codebase is stored, built and depended on, not in the language. Tern's compiler stays useful as a native, limit-free runtime for Python-style code written by models.
 
-**Is Tern meant for humans?** No. It is optimized for how fast, cheaply and correctly an LLM works. Humans are welcome to read it, but human convenience is not a goal; a human-readable view is kept only for review.
+**Is Tern meant for humans?** No. It is optimized for how fast, cheaply and correctly an LLM works. Humans are welcome to read it, but neither human convenience nor human review is a goal. The project starts from the hypothesis that structures built for human readers are the bottleneck.
 
 **How fast is the compiled language?** In the last phase 1 run, compiled Tern was faster than CPython on 9 of 10 problems; the one exception used a different algorithm.
 

@@ -1,32 +1,76 @@
-English | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Español](README.es.md) | [Português](README.pt-BR.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Русский](README.ru.md)
+English | [한국어](README.ko.md)
 
-# Tern: a programming language for LLMs and AI coding agents
+# Tern: an environment for LLMs and AI coding agents to write software in
 
-**Tern is a programming language designed to be written by large language models (LLMs) and AI coding agents, not by people.** It is Python 3 compiled to native code through C, plus a few short forms that save tokens. The compiler is written in Tern itself and is self-hosting: it builds from a C seed with gcc alone and reproduces itself byte for byte.
+**Tern asks what software development looks like when the one writing, reading and maintaining the code is a large language model (LLM), not a person.**
 
-The question behind it: if no human ever reads the code, what language lets a model write a correct program fastest, cheapest (fewest output tokens) and right on the first try? Each version of Tern (v0 to v5) was changed only in response to measured results from evaluation runs, and every run is in this repository.
+Phase 1 built and measured a programming language for LLMs. Its main finding was negative: surface syntax barely matters. Phase 2 moves to what the data points at instead, the structure around the code: how a codebase is laid out, built and given its dependencies.
 
-- **Token-efficient:** Tern solutions were 2% to 23% shorter than the same model's Python in 9 of 11 evaluation runs (see Results).
+| phase | question | status |
+|---|---|---|
+| 1. Language | Can a language designed for LLMs make them write correct code with fewer tokens? | done: a self-hosting compiler, 11 evaluation runs, results below |
+| 2. Codebase | Can a codebase organized for LLMs instead of humans make agents faster, cheaper and more often right? | planned: hypotheses and measurement design below; nothing implemented yet |
+
+## Why phase 2
+- **Phase 1 optimized the small term.** It cut output tokens (the code the model writes). In agentic coding, input tokens (reading files, searching, exploring, build logs) usually outnumber output tokens many times over. Folder layout, build tooling and dependency management decide that larger term.
+- **Syntax is at its floor.** Under a real BPE tokenizer, shorter keywords, 1-space indentation and implicit lambdas each saved under 1% (`research/`). First-try accuracy was equal to Python in every run.
+- **A new surface fights the training data.** Each version of the language drifted back toward plain Python, because that is what models already write. A phase 2 design must work with familiar views, not against them.
+
+## Human code organization comes from human limits
+
+| what people do | the human reason | what is different for an LLM |
+|---|---|---|
+| a folder tree | spatial memory to find things | it cannot see the tree; every look costs a tool call |
+| keep the layout stable | people memorize where things are | it remembers nothing; every session starts fresh |
+| split `src/`, `tests/`, `docs/` | different people and tools per artifact | understanding one thing means reading three places |
+| DRY, layers of abstraction | fewer places for a person to change | every indirection is more reading |
+| packages, semver ranges | coordination between teams | there is no one to coordinate with |
+| build configuration files | write once, reuse | config DSLs are where models hallucinate most |
+| the file as the unit | text editors and compile units | edits are string replacements, which fail when text repeats |
+
+The central difference: a human codebase must stay stable because people memorize it. An agent memorizes nothing, so structure can be recomputed for each task.
+
+## Phase 2 hypotheses
+Structure
+- **S1. Group by what changes together**, computed from history, instead of by concept (`models/`, `controllers/`). Target: one change touches one unit.
+- **S2. Group by fact, not artifact type**: code, tests, contract and rationale for one thing live in one unit.
+- **S3. The repository map is a build artifact**: symbol graph, call graph, invariants and entry points, generated on every build; a stale map fails the build. Agents read the map before exploring (a hand-written CLAUDE.md is the primitive version).
+- **S4. Minimize the context closure**: the code needed to change one function safely (its dependencies and callers) is a design metric. Copy a helper rather than share it when sharing grows the closure.
+
+Build
+- **B1. Zero configuration**: the build graph is inferred from the code, one canonical way, nothing to hallucinate.
+- **B2. Hermetic, content-addressed builds**: every artifact is a pure function of input hashes; failures are always local.
+- **B3. Diagnostics as data**: a failing build emits values, paths, minimal counterexamples and the definitions involved, not one line for a person.
+- **B4. Edits address definitions, not text**: stable IDs per definition and a single canonical format, so an edit is never ambiguous.
+
+Dependencies
+- **D1. A dependency is a copy of source with provenance**: vendored per function and pinned by hash; no version resolution, no diamond conflicts; the agent re-syncs patches.
+- **D2. Depend on contracts, not names**: "a sort that passes these property tests" instead of `pkg@1.2`; a hallucinated package name cannot exist.
+- **D3. Zero runtime dependencies by default**: everything needed is pulled in at build time.
+
+Further out
+- **R1. Code is a cache, the spec is the source**: intent, contracts and tests are versioned; the implementation is regenerated from them when the model improves.
+
+Risks, from phase 1
+- Models learned from millions of conventional repositories; an unfamiliar layout may cost what unfamiliar syntax cost. Mitigation: store in whatever form measures best, but show the agent familiar files.
+- People still review code, so a human-readable view stays.
+- Names carry meaning for models. Descriptive names stay, whatever the storage.
+
+## How phase 2 will be measured
+Same discipline as phase 1: change only in response to measured results, keep every run in the repository.
+- metrics: input tokens read before the first correct edit, tool calls per task, context closure size, failures caused by build or dependencies, edits that failed as ambiguous
+- design: one mid-size repository in several variants (conventional; grouped by co-change; grouped by fact; conventional plus a generated map), the same agent, the same 20-40 change tasks, separate sessions per variant
+- first steps: the measurement harness and S3 (generated map), then B1 (zero-config build); they need no change the training data has not seen
+
+## Phase 1 results: the language
+Tern the language is Python 3 compiled to native code through C, plus a few short forms that save tokens. The compiler is written in Tern itself and is self-hosting: it builds from a C seed with gcc alone and reproduces itself byte for byte.
+
+- **Token-efficient, slightly:** Tern solutions were 2% to 23% shorter than the same model's Python in 9 of 11 runs; v5, closest to Python, was about even.
 - **Python-compatible:** 104 of 105 Python solutions written by evaluators run unchanged as Tern.
 - **Native and fast:** compiled to C with a Boehm GC runtime and GMP big integers; no recursion limit, no int-digit limit.
 - **Self-hosting compiler:** `compiler/ternc.tn` compiles itself to C and reaches a fixed point (stage 2 == stage 3).
 - **Spec small enough for a prompt:** the whole v5 language reference (`v5/SPEC.md`) is about 1,800 tokens.
 
-## Quick start
-Needs gcc, libgc-dev, libgmp-dev and libpcre2-dev (Debian/Ubuntu: `apt install gcc libgc-dev libgmp-dev libpcre2-dev`).
-```
-git clone https://github.com/yuchanahn/tern && cd tern
-sh compiler/build.sh             # builds the compiler from its C seed (about 20 s)
-sh v5/tern prog.tn < input.txt   # compile (cached) and run
-```
-A word-frequency program in Tern (50 tokens; the same program in idiomatic Python is 66):
-```
-words = IN.lower().findall(r'[a-z]+')
-for w, c in words.tally.items().sort(key=p => (-p[1], p[0])): print(w, c)
-```
-`IN` is all of stdin, `x.f` is a dot call that needs no parentheses, `tally` counts items, `p => ...` is a lambda. Plain Python also works as written. To teach a model Tern, put `v5/SPEC.md` in its context.
-
-## Results
 One strong model wrote solutions to held-out problem sets in both Tern and Python. Tokens are counted with the legacy Claude BPE tokenizer, comments and blank lines removed. "Break-even" is how many problems one context must hold before the shorter solutions pay for the spec's tokens. Raw data: `eval/<run>/metrics.md`, `metrics.json`, `FEEDBACK.md`.
 
 | run | problems | first try (Tern / Python) | tokens Tern / Python | ratio | spec tokens | break-even |
@@ -43,33 +87,42 @@ One strong model wrote solutions to held-out problem sets in both Tern and Pytho
 | v5-run1-b4 | 10 | 9 / 9 | 6,791 / 6,572 | 1.03 | 1,781 | n/a |
 | v5-run1-b5 | 10 | 10 / 10 | 11,378 / 11,561 | 0.98 | 1,781 | 97 |
 
-What this shows so far:
-- First-try accuracy has been equal in every run. With one strong model and Python-level semantics in both languages, the sets did not separate them (`CHANGES.md` discusses how to measure a real accuracy difference).
-- Tern was shorter in 9 of 11 runs, by up to 23%. v5 moved closer to plain Python (classes, dataclasses, `Fraction`, f-strings only), and the v5 evaluator wrote mostly Python, so v5 solutions are about as long as Python ones.
-- The research behind v4 (`research/`) found that surface syntax is already near the token floor under a real BPE tokenizer: 1-space indentation, shorter keywords and an implicit `it` lambda each saved under 1%. The levers that matter are first-try accuracy, spec size and library coverage.
+What this showed:
+- First-try accuracy was equal in every run. With one strong model and Python-level semantics in both languages, the sets did not separate them (`CHANGES.md` discusses how a real accuracy difference could be measured).
+- Tern was shorter in 9 of 11 runs, by up to 23%, but v5 moved toward plain Python and its solutions are about as long as Python's. The spec's tokens rarely pay for themselves.
+- Surface syntax is already near the token floor (`research/`). The language is not where the leverage is, which is why phase 2 exists.
+
+## Quick start (the phase 1 language)
+Needs gcc, libgc-dev, libgmp-dev and libpcre2-dev (Debian/Ubuntu: `apt install gcc libgc-dev libgmp-dev libpcre2-dev`).
+```
+git clone https://github.com/yuchanahn/tern && cd tern
+sh compiler/build.sh             # builds the compiler from its C seed (about 20 s)
+sh v5/tern prog.tn < input.txt   # compile (cached) and run
+```
+A word-frequency program in Tern (50 tokens; the same program in idiomatic Python is 66):
+```
+words = IN.lower().findall(r'[a-z]+')
+for w, c in words.tally.items().sort(key=p => (-p[1], p[0])): print(w, c)
+```
+`IN` is all of stdin, `x.f` is a dot call that needs no parentheses, `tally` counts items, `p => ...` is a lambda. Plain Python also works as written. To teach a model Tern, put `v5/SPEC.md` in its context.
 
 ## FAQ
-**Why not just use Python?** Tern mostly is Python, and that is deliberate: a model writes the code it already "thinks in". Tern adds short forms that save tokens where the model is sure, removes Python limits that trip models (recursion limit, int-to-str digit limit), and compiles to native code.
+**Why not just use Python?** For writing code, phase 1 says Python is about as good. That is the reason for phase 2: the gains left are in how a codebase is stored, built and depended on, not in the language. Tern's compiler stays useful as a native, limit-free runtime for Python-style code written by models.
 
-**Is Tern meant for humans?** No. It is optimised for how fast, cheaply and correctly an LLM writes it. Humans are welcome to read it, but readability is not a goal.
+**Is Tern meant for humans?** No. It is optimized for how fast, cheaply and correctly an LLM works. Humans are welcome to read it, but human convenience is not a goal; a human-readable view is kept only for review.
 
-**How fast is it?** In the v5 bench5 run, compiled Tern was faster than CPython on 9 of 10 problems. The total (1.98 s against 1.64 s, slowest test per problem) was dominated by one problem where the two solutions used different algorithms. See `eval/v5-run1-b5/FEEDBACK.md` and `CHANGES.md`.
+**How fast is the compiled language?** In the v5 bench5 run, compiled Tern was faster than CPython on 9 of 10 problems. The total (1.98 s against 1.64 s, slowest test per problem) was dominated by one problem where the two solutions used different algorithms. See `eval/v5-run1-b5/FEEDBACK.md` and `CHANGES.md`.
 
 **What is missing from Python?** `with`, `async`, `match`, `*args`/`**kw` parameters, `decimal`, and iterator objects (`__next__`, `iter()`). Generators run eagerly and return a list.
-
-**How do I give Tern to a model?** Paste `v5/SPEC.md` into the prompt or system prompt and ask for Tern. `EVAL_PROTOCOL.md` describes exactly how the evaluation runs were done.
 
 **Can I use it in my own experiments?** Yes, under the MIT license. If you publish results, `CITATION.cff` has citation details.
 
 ## Repository layout
 - `vN/SPEC.md` — the language reference for version N (self-contained; what a model learns Tern from). Latest: `v5/`
 - `v2/tern` … `v5/tern` — runners (v2–v4 run with `TERN_COMPAT=4`, the old string-interpolation rule) (native compiler in `compiler/`); `v0/`, `v1/` `tern.py` — the old Python interpreters, kept as references
+- `compiler/` — the self-hosting native compiler and its C runtime; see `compiler/README.md`
 - `CHANGES.md` — what changed between versions and why
-- `bench/problems/<key>/` — v0 set: 25 tasks (easy 01–08, medium 09–16, hard 17–25), `problem.md` + `tests/`
-- `bench2/problems/<key>/` — held-out set: 15 harder tasks
-- `bench3/problems/<key>/` — held-out set: 10 tasks where the language itself is a risk (escaping, braces, parsing without exceptions, dates, wrapping arithmetic, big formatted output)
-- `bench4/problems/<key>/` — held-out set: 10 long, rule-heavy tasks with edge cases and large inputs (money, calculator, justification, rooms, fuel, cache, diff, VM, exact linear algebra, config files)
-- `bench5/problems/<key>/` — held-out set: 10 stateful simulations, a mini interpreter, parsers, decimal arithmetic, date recurrence
+- `bench/` … `bench5/` `problems/<key>/` — problem sets (`problem.md` + `tests/`): 25 base tasks, then held-out sets of 15 harder tasks, 10 where the language itself is a risk, 10 long rule-heavy tasks, 10 stateful simulations and parsers
 - `research/` — token-attribution and notation-rewrite measurements behind v4
 - `tools/runtests.py` — run a directory of solutions against the tests
 - `tools/metrics.py` — token counts (legacy Claude BPE tokenizer, `tools/tok.py`), pass rates, attempts
@@ -77,12 +130,6 @@ What this shows so far:
 - `eval/<run>/` — measurement runs
 - `private/` — reference solutions and test generators; kept out of the public repo so the benchmarks stay uncontaminated
 
-Run a program
-```
-sh compiler/build.sh                   # once per machine: builds the compiler from its C seed (~20 s, needs gcc, libgc, libgmp, libpcre2)
-sh v5/tern prog.tn < input.txt         # compile (cached) and run
-python3 v1/tern.py prog.tn < input.txt # the old v1 interpreter
-```
 Run tests
 ```
 python3 tools/runtests.py [--set bench|bench2|bench3|bench4|bench5] --lang tern --dir SOLDIR [keys...]   # uses the newest version's runner
@@ -90,15 +137,12 @@ python3 tools/runtests.py [--set bench|bench2|bench3|bench4|bench5] --lang py   
 ```
 Token counter: `python3 tools/tok.py file...` (needs `tokenizers` 0.21.4: `pip install tokenizers==0.21.4`, or put it in `tools/vendor/`).
 
-## Native compiler
-A C-runtime compiler written in Tern. It builds itself from a C seed with gcc alone and reproduces itself exactly. See `compiler/README.md`.
-
 ## Contributing
 Anyone is welcome to join in. Useful contributions include:
+- phase 2: evidence on where agents spend their tokens, repositories and change tasks to measure on, prototypes of the hypotheses above
 - issues: bugs in the compiler or runtime, unclear spots in `v5/SPEC.md`, programs that should work but don't
 - pull requests: fixes, faster runtime code, better error messages, more tests
 - new benchmark problems (a `problem.md` plus `tests/NN.in` / `tests/NN.out`)
-- language ideas: what would make Tern easier for a model to write correctly the first time
 
 See `CONTRIBUTING.md` for how to get started.
 

@@ -12,7 +12,7 @@ Phase 1 built and measured a programming language for LLMs. Its main finding was
 | 2. Codebase | Can a codebase organized for LLMs instead of humans make agents faster, cheaper and more often right? | started: this project lives in one database with branches, item-level merges and builds from items (below) |
 
 ## This repository is one database
-There are no source folders here. The whole project (compiler, runtime, language reference, tools, and its full history) is one database file, `tern.db`, in Tern's own format. Git carries it in 4 MB pieces (`db/`): the file only grows at its end, so a push adds what was appended, and `ti` puts the pieces back together on first use after a clone or pull. One machine writes the pieces; work from anywhere else comes back as a bundle or goes through `ti serve`, never as a second copy of the file. Agents work on it through `ti`, a tool written in Tern (`bin/ti` is its Linux x86-64 build, `bin/ti.exe` its Windows x64 build); files and folders exist only as views exported from it. Git is kept only to carry the database between machines and to host this page, the license and sponsorship.
+There are no source folders here. The whole project (compiler, runtime, language reference, tools, and its full history) is one database file, `tern.db`, in Tern's own format. Git carries it in 4 MB pieces (`db/`): the file only grows at its end, so a push adds what was appended, and `ti` puts the pieces back together on first use after a clone or pull. One machine writes the pieces; work from anywhere else (a cloud session, another computer) comes back as a bundle, never as a second copy of the file. `ti serve` is for agents on the same machine or network; this project does not expose it to the internet. Agents work on it through `ti`, a tool written in Tern (`bin/ti` is its Linux x86-64 build, `bin/ti.exe` its Windows x64 build); files and folders exist only as views exported from it. Git is kept only to carry the database between machines and to host this page, the license and sponsorship.
 
 - An **item** is the unit of code: one top-level definition with its comments (Tern and Python are split this way), or one whole file for everything else. Items have names, tags, computed dependencies and their own history.
 - **Versions** live in the database: `ti commit`, `ti log`, `ti diff`, `ti checkout`. The git history before the switch was imported, all six commits.
@@ -34,7 +34,7 @@ bin/ti merge fix-x                  # into main, item by item
 bin/ti run tok README.md            # build from items and run
 bin/ti mcp                          # the same, as MCP tools for an agent
 bin/ti -b fix-x bundle fix-x.tnb   # a branch as one file; elsewhere: bin/ti fetch fix-x.tnb
-bin/ti serve --host 0.0.0.0         # the database for agents elsewhere: bin/ti -r HOST:7411 ...
+bin/ti serve                        # the database for agents on this machine or LAN: bin/ti -r HOST:7411 ...
 ```
 Design notes and open questions: `bin/ti show items/DESIGN.md`.
 
@@ -119,6 +119,18 @@ To add and update several files or items together, save this UTF-8 JSON as plan.
     {"ops":[{"write":"demo.tn","text":"a() = 1\nb() = 2\n"},{"put":"demo.tn:c","after":"demo.tn:a","text":"c() = 3\n"}]}
 
 Without --file, batch reads UTF-8 JSON on stdin. All text is inline; no operation reads a host file or runs a command. Writes keep exact bytes; named puts retain the usual item trailing-newline convention. A failed operation does not publish the work tree. Keep ordinary single-writer coordination.
+
+For multiline bodies without JSON quoting, use **ti batch --blocks --file plan.txt**:
+
+    <<< write demo.tn
+    a() = 1
+    b() = 2
+    >>>
+    <<< put demo.tn:c after demo.tn:a
+    c() = 3
+    >>>
+
+Headers start at column one and target paths in block headers cannot contain spaces. An exact **>>>** line closes a block; its own newline is not included. **>>>!** drops one trailing LF or CRLF from the body, useful for fixtures without a final newline. Prefix either sentinel with a backslash for a literal body line; on lines consisting of one or more backslashes followed by a sentinel, one backslash is removed. Other body bytes, including line endings, are preserved for write; put still applies its existing item newline convention. The default JSON form is unchanged.
 
 ## FAQ
 **Why not just use Python?** For writing code, phase 1 says Python is about as good. That is the reason for phase 2: the gains left are in how a codebase is stored, built and depended on, not in the language. Tern's compiler stays useful as a native, limit-free runtime for Python-style code written by models.

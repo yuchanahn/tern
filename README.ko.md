@@ -97,6 +97,7 @@ LLM을 위해 설계한 언어는 11번의 측정에서 첫 시도 정확도가 
 git clone https://github.com/yuchanahn/tern && cd tern
 bin/ti bootstrap                                   # tern.db의 아이템에서 도구 체인을 빌드하고 tnc2 == tnc3를 확인
 ~/.tern-build/tern prog.tn < input.txt             # 컴파일(캐시됨) 후 실행
+bin/ti new hello                                   # 새 프로젝트: hello/tern.db와 main.tn, 그 안에서 `ti run`
 ```
 윈도우에서는 `bin\ti.exe`를 쓰고, 드라이버는 `%USERPROFILE%\.tern-build\tern.exe`입니다. 프로젝트 파일을 폴더로 읽고 싶다면 `bin/ti export -o DIR`가 씁니다.
 Tern으로 쓴 단어 빈도 프로그램(50토큰, 관용적인 Python으로는 66토큰):

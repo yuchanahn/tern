@@ -97,6 +97,7 @@ Needs Linux x86-64 or Windows x64 and nothing else; there is no C compiler, asse
 git clone https://github.com/yuchanahn/tern && cd tern
 bin/ti bootstrap                                   # builds the toolchain from the items in tern.db and checks tnc2 == tnc3
 ~/.tern-build/tern prog.tn < input.txt             # compile (cached) and run
+bin/ti new hello                                   # a new project: hello/tern.db with main.tn; in it, `ti run`
 ```
 On Windows use `bin\ti.exe`; the driver is `%USERPROFILE%\.tern-build\tern.exe`. `bin/ti export -o DIR` writes the project's files if you want to read them as a folder.
 A word-frequency program in Tern (50 tokens; the same program in idiomatic Python is 66):

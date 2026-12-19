@@ -12,7 +12,7 @@ Phase 1 built and measured a programming language for LLMs. Its main finding was
 | 2. Codebase | Can a codebase organized for LLMs instead of humans make agents faster, cheaper and more often right? | started: this project now lives in one database (below); hypotheses and measurement design below |
 
 ## This repository is one database
-There are no source folders here. The whole project (compiler, runtime, specs, benchmarks, evaluation runs, tools, and its full history) is one database file, `tern.db`, in Tern's own format. Agents work on it through `ti`, a tool written in Tern (`bin/ti` is its Linux x86-64 build); files and folders exist only as views exported from it. Git is kept only to carry the database between machines and to host this page, the license and sponsorship.
+There are no source folders here. The whole project (compiler, runtime, specs, benchmarks, evaluation runs, tools, and its full history) is one database file, `tern.db`, in Tern's own format. Agents work on it through `ti`, a tool written in Tern (`bin/ti` is its Linux x86-64 build, `bin/ti.exe` its Windows x64 build); files and folders exist only as views exported from it. Git is kept only to carry the database between machines and to host this page, the license and sponsorship.
 
 - An **item** is the unit of code: one top-level definition with its comments (Tern and Python are split this way), or one whole file for everything else. Items have names, tags, computed dependencies and their own history.
 - **Versions** live in the database: `ti commit`, `ti log`, `ti diff`, `ti checkout`. The git history before the switch was imported, all six commits.
@@ -80,12 +80,12 @@ Same discipline as phase 1: change only in response to measured results, keep ev
 - first steps: the measurement harness and S3 (generated map), then B1 (zero-config build); they need no change the training data has not seen
 
 ## Phase 1 results: the language
-Tern the language is Python 3 plus a few short forms that save tokens, compiled directly to a static x86-64 Linux ELF. The compiler and the runtime are both pure Tern: `compiler/front.tn`, `x64.tn`, `gen.tn` and `tnc.tn` cover the front end, the x86-64 encoder and the code generator, and `compiler/rt_*.tn` is the runtime. No C compiler, assembler or linker is involved at any stage.
+Tern the language is Python 3 plus a few short forms that save tokens, compiled directly to x86-64 executables for Linux (static ELF) and Windows (PE32+). The compiler and the runtime are both pure Tern: `compiler/front.tn`, `x64.tn`, `gen.tn` and `tnc.tn` cover the front end, the x86-64 encoder and the code generator, and `compiler/rt_*.tn` is the runtime. No C compiler, assembler or linker is involved at any stage.
 
 - **Token-efficient, slightly:** Tern solutions were 2% to 23% shorter than the same model's Python in 9 of 11 runs; v5, closest to Python, was about even.
 - **Python-compatible:** 104 of 105 Python solutions written by evaluators run unchanged as Tern.
-- **Native and fast:** linked straight from the pure-Tern runtime (mark-and-sweep GC, Lehmer big integers, regex engine, math, datetime, direct Linux syscalls) into a static x86-64 ELF; no recursion limit, no int-digit limit.
-- **Self-hosting compiler:** `compiler/front.tn` + `x64.tn` + `gen.tn` + `tnc.tn` compile themselves to ELF and reach a fixed point; tnc2 is byte-identical to tnc3.
+- **Native and fast:** linked straight from the pure-Tern runtime (mark-and-sweep GC, Lehmer big integers, regex engine, math, datetime, direct Linux syscalls or kernel32 calls) into one x86-64 executable; no recursion limit, no int-digit limit.
+- **Self-hosting compiler:** `compiler/front.tn` + `x64.tn` + `gen.tn` + `tnc.tn` compile themselves and reach a fixed point on Linux and on Windows; tnc2 is byte-identical to tnc3, and each OS's compiler can be cross-built on the other byte for byte.
 - **Spec small enough for a prompt:** the whole v5 language reference (`v5/SPEC.md`) is about 1,800 tokens.
 
 One strong model wrote solutions to held-out problem sets in both Tern and Python. Tokens are counted with the legacy Claude BPE tokenizer, comments and blank lines removed. "Break-even" is how many problems one context must hold before the shorter solutions pay for the spec's tokens. Raw data: `eval/<run>/metrics.md`, `metrics.json`, `FEEDBACK.md`.
@@ -110,13 +110,14 @@ What this showed:
 - Surface syntax is already near the token floor (`research/`). The language is not where the leverage is, which is why phase 2 exists.
 
 ## Quick start (the phase 1 language)
-Needs Linux x86-64 (or WSL) and nothing else; there is no C compiler, assembler, linker or system library to install.
+Needs Linux x86-64 or Windows x64 and nothing else; there is no C compiler, assembler, linker, shell or system library to install.
 ```
 git clone https://github.com/yuchanahn/tern && cd tern
-bin/ti export -o tree && cd tree   # the project's files, from tern.db
-sh compiler/build.sh             # bootstraps the compiler from seed/tnc and checks tnc2 == tnc3 (about 20 s)
-sh v5/tern prog.tn < input.txt   # compile (cached) and run
+bin/ti export -o tree && cd tree                   # the project's files, from tern.db (bin\ti.exe on Windows)
+compiler/seed/tnc-linux-x64 --bootstrap compiler   # builds the compiler from its seed and checks tnc2 == tnc3
+~/.tern-build/tern prog.tn < input.txt             # compile (cached) and run
 ```
+On Windows the seed is `compiler\seed\tnc-windows-x64.exe` and the driver `%USERPROFILE%\.tern-build\tern.exe`.
 A word-frequency program in Tern (50 tokens; the same program in idiomatic Python is 66):
 ```
 words = IN.lower().findall(r'[a-z]+')
@@ -140,7 +141,7 @@ Paths are names the export uses, not a place where code is kept.
 - `vN/SPEC.md` — the language reference for version N (self-contained; what a model learns Tern from). Latest: `v5/`
 - `v2/tern` … `v5/tern` — runners (v2–v4 run with `TERN_COMPAT=4`, the old string-interpolation rule) (native compiler in `compiler/`); the v0/v1 interpreters are retired (in the history: `bin/ti log`)
 - `compiler/` — the self-hosting native compiler (`front.tn`, `x64.tn`, `gen.tn`, `tnc.tn`) and the pure-Tern runtime (`rt_*.tn`); see `compiler/README.md`
-- `items/` — `ti.tn` (the database tool, written in Tern; built as `bin/ti`) and `DESIGN.md`
+- `items/` — `ti.tn` (the database tool, written in Tern; built as `bin/ti` and `bin/ti.exe`) and `DESIGN.md`
 - `CHANGES.md` — what changed between versions and why
 - `bench/` … `bench5/` `problems/<key>/` — problem sets (`problem.md` + `tests/`): 25 base tasks, then held-out sets of 15 harder tasks, 10 where the language itself is a risk, 10 long rule-heavy tasks, 10 stateful simulations and parsers
 - `research/` — token-attribution and notation-rewrite measurements behind v4

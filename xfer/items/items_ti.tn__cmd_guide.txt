@@ -1,0 +1,20 @@
+cmd_guide(args) =
+  if args == ["agent"]:
+    say("Tern item workflow (inside a project):")
+    say("  ti ls main.tn; ti show main.tn --all")
+    say("  ti show main.tn:greet; ti show Cls.method # one item, or one method of a class")
+    say("  ti edit main.tn:greet --old TEXT --new TEXT   # change part of an item or method; several: ti help edit")
+    say("  ti put main.tn:greet --file greet.txt   # payload is one top-level definition, e.g. greet() = print(\"hello\")")
+    say("  ti put main.tn:Cls.method --file m.txt  # replace or add one method of a class")
+    say("  ti batch --file plan.json              # several puts/writes; see ti help batch")
+    say("  ti run main -- input.txt               # CLI-template example: ti guide io")
+    say("  ti check main checks/cases.json        # when fixtures exist; see ti help check")
+    say("  ti diff --stat; ti commit -m \"add greeting\"")
+    ret nil
+  if args != ["io"]: fail("guide io|agent")
+  say("File arguments: ti init --template cli, then ti run main -- FILE")
+  say("Use _argv()[1:] for user arguments; run passes everything after -- to the program.")
+  say("Read a file with _fopen(path, \"rb\"), _fread(handle), and _fclose(handle). An open failure returns nil.")
+  say("Use _utf8dec(data) when the bytes are UTF-8 text, or _fwrite(1, data) to copy bytes unchanged.")
+  say("Runnable main.tn used by the cli template:")
+  out_bytes(utf8(CLI_START))

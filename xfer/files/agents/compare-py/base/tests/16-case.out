@@ -1,0 +1,45 @@
+OK
+OK 4
+id | level
+---+-------
+ 1 | urgent
+ 2 | low
+ 3 | normal
+ 4 | low
+(4 rows)
+id | code
+---+-----
+ 1 | O
+ 2 | C
+ 3 | O
+ 4 | NULL
+(4 rows)
+id | billed
+---+-------
+ 1 |    2.5
+ 2 |    8.0
+ 3 |      0
+ 4 |    1.0
+(4 rows)
+id
+--
+ 1
+(1 row)
+id | bucket
+---+-------
+ 1 | NULL
+ 3 | later
+ 2 | later
+ 4 | NULL
+(4 rows)
+ERROR: CASE WHEN expects BOOLEAN, got INT
+c1  | c2
+----+---------
+one | no match
+(1 row)
+lazy
+----
+a
+(1 row)
+ERROR: syntax error near 'END'
+ERROR: syntax error at end of input

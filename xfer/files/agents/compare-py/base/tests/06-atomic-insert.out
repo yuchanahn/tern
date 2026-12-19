@@ -1,0 +1,22 @@
+OK
+OK 1
+ERROR: NOT NULL constraint failed: orders.customer
+id | customer
+---+---------
+ 1 | acme
+(1 row)
+ERROR: cannot store TEXT in REAL column: total
+ERROR: duplicate primary key in orders: 1
+ERROR: division by zero
+id | customer | total
+---+----------+------
+ 1 | acme     |  99.5
+(1 row)
+OK 3
+id | customer | total
+---+----------+------
+ 1 | acme     |  99.5
+ 2 | globex   |  10.0
+ 3 | soylent  |  20.0
+ 4 | initech  |  30.0
+(4 rows)

@@ -1,0 +1,40 @@
+# Where member NAME (a method) of a class item's text is: [start, end, indent] as character offsets of its lines,
+# with its decorators and the comments right above it, and its indentation; nil if the class has no such member.
+# A missing NAME gives the end of the class (where a new member goes) with start = end and found = false.
+member_span(text, name) =
+  ls = lines_keep(text)
+  offs = []
+  o = 0
+  for l in ls
+    offs.append(o)
+    o += len(l)
+  offs.append(o)
+  mi = -1
+  for k in range(1, len(ls))
+    s = ls[k].lstrip(" \t")
+    if s.strip() != "" and not s.startswith("#") and len(ls[k]) > len(s)
+      mi = len(ls[k]) - len(s)
+      break
+  if mi <= 0: ret nil
+  last = 0
+  for k in range(len(ls))
+    if ls[k].strip() != "": last = k + 1
+  for k in range(len(ls))
+    s = ls[k].lstrip(" \t")
+    if len(ls[k]) - len(s) != mi: continue
+    if not (s.startswith("def " + name + "(") or (s.startswith(name + "(") and ") =" in s)): continue
+    a = k
+    while a > 0
+      p = ls[a - 1].lstrip(" \t")
+      if len(ls[a - 1]) - len(p) == mi and (p.startswith("@") or p.startswith("#")): a -= 1
+      else: break
+    e = k + 1
+    end = k + 1
+    while e < len(ls)
+      s2 = ls[e].lstrip(" \t")
+      if s2.strip() != ""
+        if len(ls[e]) - len(s2) <= mi: break
+        end = e + 1
+      e += 1
+    ret [offs[a], offs[end], mi, true]
+  [offs[last], offs[last], mi, false]

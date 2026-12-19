@@ -1,0 +1,21 @@
+-- DROP COLUMN removes the column and its values; the key keeps working.
+CREATE TABLE devices (serial TEXT, model TEXT, id INT PRIMARY KEY, owner TEXT DEFAULT 'it', notes TEXT);
+INSERT INTO devices VALUES ('s1', 'X1', 10, 'amy', 'new'), ('s2', 'X2', 20, NULL, NULL);
+ALTER TABLE devices DROP COLUMN serial;
+ALTER TABLE devices DROP notes;
+SELECT * FROM devices ORDER BY id;
+INSERT INTO devices VALUES ('X3', 30, 'raj');
+INSERT INTO devices (model, id) VALUES ('X4', 10);
+INSERT INTO devices (model, id) VALUES ('X4', 40);
+SELECT * FROM devices ORDER BY id;
+ALTER TABLE devices DROP COLUMN id;
+ALTER TABLE devices DROP serial;
+SELECT serial FROM devices;
+ALTER TABLE devices ADD notes TEXT;
+SELECT id, notes FROM devices ORDER BY id;
+CREATE TABLE pair (a INT, b TEXT);
+INSERT INTO pair VALUES (1, 'one');
+ALTER TABLE pair DROP a;
+ALTER TABLE pair DROP COLUMN b;
+SELECT * FROM pair;
+ALTER TABLE gone DROP COLUMN a;

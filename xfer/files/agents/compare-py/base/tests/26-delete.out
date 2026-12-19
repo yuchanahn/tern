@@ -1,0 +1,37 @@
+OK
+OK 5
+OK 1
+token
+-----
+t1
+t3
+t4
+t5
+(4 rows)
+OK 2
+token | expires
+------+--------
+t4    |    NULL
+t5    |     300
+(2 rows)
+OK 0
+ERROR: cannot compare INT with TEXT
+ERROR: no such column: ghost
+ERROR: no such table: nowhere
+ERROR: syntax error near 'sessions'
+OK 1
+token | user_id
+------+--------
+t1    |       9
+t4    |       3
+t5    |       2
+(3 rows)
+OK 3
+token | user_id | expires | revoked
+------+---------+---------+--------
+(0 rows)
+OK 1
+token
+-----
+t1
+(1 row)

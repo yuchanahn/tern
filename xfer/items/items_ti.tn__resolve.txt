@@ -1,0 +1,26 @@
+# [(path, index)] for a reference
+resolve(t, ref) =
+  k = ref.rfind(":")
+  if k > 0
+    p = ref[:k]
+    n = ref[k + 1:]
+    if p in t["paths"] or p in t["man"]
+      its = man(t, p)
+      for i in range(len(its))
+        if its[i][0] == n: ret [(p, i)]
+  if ref in t["paths"]: ret [(ref, i) for i in range(len(man(t, ref)))]
+  # a path may be shortened to a unique ending at a /: values.tn:NAME for minidb/values.tn:NAME
+  if k > 0 and not (ref[:k] in t["paths"] or ref[:k] in t["man"])
+    ps = [p for p in tree_paths(t) if p.endswith("/" + ref[:k])]
+    if len(ps) == 1: ret resolve(t, ps[0] + ref[k:])
+  hits = []
+  for p in tree_paths(t)
+    if splittable(p)
+      its = man(t, p)
+      for i in range(len(its))
+        # a bare name means code: sections of documents are named with their path
+        if its[i][0] == ref and its[i][1] != "section": hits.append((p, i))
+  if len(hits) == 1: ret hits
+  if hits: fail(ref + " is in several files: " + " ".join([h[0] + ":" + ref for h in hits]))
+  near = close_names(t, ref.split(":")[-1])
+  fail("no item " + ref + ("; close: " + " ".join(near) if near else ""))

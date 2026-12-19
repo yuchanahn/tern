@@ -1,0 +1,1 @@
+FLAGS = {"-c", "--all", "--delete", "-f", "-d", "--abort", "--no-build", "--self", "--update-seed", "--install", "-l", "--stat", "--word", "--raw", "--help", "-i"}

@@ -1,0 +1,38 @@
+OK
+OK 6
+account |    s |     a |   sr |   ar
+--------+------+-------+------+-----
+a       |  357 | 119.0 |  3.0 |  1.0
+b       |  -40 | -40.0 |  2.0 |  2.0
+c       | NULL |  NULL | NULL | NULL
+(3 rows)
+weighted | shifted | halves
+---------+---------+-------
+   432.0 |   358.5 |    178
+(1 row)
+const_avg | const_sum
+----------+----------
+      2.0 |         6
+(1 row)
+    third
+---------
+22.333333
+(1 row)
+whole
+-----
+  2.5
+(1 row)
+mixed
+-----
+  4.5
+(1 row)
+none_sum | none_avg
+---------+---------
+NULL     | NULL
+(1 row)
+ERROR: function SUM expects a number, got TEXT
+ERROR: function AVG expects a number, got TEXT
+ERROR: function SUM expects a number, got BOOLEAN
+ERROR: function AVG expects a number, got BOOLEAN
+ERROR: function AVG expects 1 argument, got 0
+ERROR: function SUM expects 1 argument, got 2

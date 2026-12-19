@@ -1,0 +1,37 @@
+OK
+OK 3
+id | t_name | t_score | t_id | t_cmp
+---+--------+---------+------+--------
+ 1 | TEXT   | REAL    | INT  | BOOLEAN
+ 2 | TEXT   | NULL    | INT  | BOOLEAN
+ 3 | NULL   | REAL    | INT  | BOOLEAN
+(3 rows)
+id | both           | lft             | rgt
+---+----------------+-----------------+-----------------
+ 1 | [Ada Lovelace] | [Ada Lovelace ] | [  Ada Lovelace]
+ 2 | [Grace Hopper] | [Grace Hopper]  | [Grace Hopper]
+ 3 | NULL           | NULL            | NULL
+(3 rows)
+id | at | domain
+---+----+------------
+ 1 |  4 | example.com
+ 2 |  6 | navy.mil
+ 3 |  5 | example.com
+(3 rows)
+id | moved
+---+-----------------
+ 1 | ada@example.org
+ 2 | grace@navy.mil
+ 3 | anon@example.org
+(3 rows)
+r3     | r0 | rneg | i1 | i0
+-------+----+------+----+---
+ababab |    |      |  3 |  0
+(1 row)
+name
+------------
+Grace Hopper
+(1 row)
+ERROR: function TRIM expects TEXT, got INT
+ERROR: function REPEAT expects INT, got REAL
+ERROR: function INSTR expects 2 arguments, got 1

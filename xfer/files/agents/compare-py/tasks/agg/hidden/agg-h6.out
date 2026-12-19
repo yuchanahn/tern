@@ -1,0 +1,30 @@
+OK
+OK 6
+customer | spent
+---------+------
+kim      |  80.0
+lee      |  20.0
+(2 rows)
+customer | n
+---------+--
+lee      | 2
+(1 row)
+customer
+--------
+max
+(1 row)
+customer | most
+---------+-----
+lee      |    1
+(1 row)
+customer
+--------
+kim
+(1 row)
+customer | n
+---------+--
+(0 rows)
+ERROR: HAVING expects BOOLEAN, got INT
+ERROR: HAVING expects BOOLEAN, got TEXT
+ERROR: column amount must appear in GROUP BY or be used in an aggregate
+ERROR: column items must appear in GROUP BY or be used in an aggregate

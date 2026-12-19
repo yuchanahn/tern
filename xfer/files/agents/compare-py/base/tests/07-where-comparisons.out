@@ -1,0 +1,58 @@
+OK
+OK 2
+OK 2
+OK 2
+name
+----
+Lyon
+Nice
+Oslo
+(3 rows)
+name
+----
+Graz
+Nice
+(2 rows)
+name
+----
+Graz
+Lyon
+Nice
+(3 rows)
+name
+------
+Bergen
+Graz
+Oslo
+(3 rows)
+name
+----
+Lyon
+Nice
+(2 rows)
+name
+------
+Bergen
+Graz
+(2 rows)
+name   | population
+-------+-----------
+Bergen |     286000
+(1 row)
+name
+------
+Bergen
+Graz
+Oslo
+(3 rows)
+ERROR: cannot compare INT with TEXT
+ERROR: WHERE expects BOOLEAN, got INT
+name    | big
+--------+------
+Bergen  | FALSE
+Graz    | FALSE
+Lyon    | TRUE
+Nice    | FALSE
+Oslo    | TRUE
+Unknown | NULL
+(6 rows)

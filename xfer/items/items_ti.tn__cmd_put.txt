@@ -1,0 +1,59 @@
+cmd_put(t, args, opt, data, raw=false) =
+  ref = args[0]
+  data = utf8(data) if raw else input_bytes(data)
+  mr = member_ref(t, ref, true)
+  if mr != nil
+    its = [x + [] for x in man(t, mr[0])]
+    whole = unutf8(get_blob(its[mr[1]][2]))
+    a = mr[3]
+    b = mr[4]
+    if not mr[6] and opt.get("--after")
+      am = member_ref(t, opt["--after"])
+      if am == nil or am[0] != mr[0] or am[1] != mr[1]: fail("--after must name a member of the same class")
+      a = am[4]
+      b = am[4]
+    body = unutf8(data).rstrip("\n").split("\n")
+    ind = [len(l) - len(l.lstrip(" ")) for l in body if l.strip() != ""]
+    lead = min(ind) if ind else 0
+    if lead == 0: body = [(" " * mr[5] + l) if l.strip() != "" else "" for l in body]
+    text = "\n".join(body) + "\n"
+    if not mr[6]: text = "\n" + text
+    before = [it[0] for it in its]
+    new = whole[:a] + text + whole[b:]
+    chk = member_span(new, mr[2])
+    if chk == nil or not chk[3] or chk[2] != mr[5]: fail("the payload does not fit as member " + mr[2] + " (indentation " + str(mr[5]) + "): nothing changed")
+    its[mr[1]][2] = put_blob(utf8(new))
+    set_man(t, mr[0], its)
+    say(("updated " if mr[6] else "added ") + ref + resplit(t, mr[0], before))
+    ret nil
+  k = ref.rfind(":")
+  exists = false
+  if k > 0
+    p = ref[:k]
+    n = ref[k + 1:]
+    for it in man(t, p)
+      if it[0] == n: exists = true
+  if k > 0 and not exists
+    text = data.rstrip("\n") + "\n"
+    head = ""
+    for l in lines_keep(unutf8(text))
+      if head == "" and is_start(l, true) and not l.startswith("@"): head = l
+    kind = classify(head)[1] if head != "" else "doc"
+    its = man(t, p) + []
+    at = len(its)
+    if opt.get("--after")
+      a = one(t, opt["--after"])
+      if a[0] != p: fail("--after must name an item of " + p)
+      at = a[1] + 1
+    before = [it[0] for it in man(t, p)]
+    its.insert(at, [n, kind, put_blob(text), "\n", []])
+    set_man(t, p, its)
+    say("added " + ref + resplit(t, p, before + [n]))
+  else
+    r = one(t, ref)
+    its = [x + [] for x in man(t, r[0])]
+    text = data if its[r[1]][1] == "file" else data.rstrip("\n") + "\n"
+    before = [it[0] for it in its]
+    its[r[1]][2] = put_blob(text)
+    set_man(t, r[0], its)
+    say("updated " + ref + resplit(t, r[0], before))

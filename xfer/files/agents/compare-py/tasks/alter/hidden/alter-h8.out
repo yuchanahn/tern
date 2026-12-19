@@ -1,0 +1,34 @@
+OK
+OK 2
+OK
+OK
+ERROR: no such table: ghost
+ERROR: no such table: ghost
+ERROR: no such table: ghost
+ERROR: no such table: ghost
+ERROR: duplicate column name: login
+ERROR: no such column: email
+ERROR: duplicate column name: plan
+ERROR: table already exists: accounts
+id | login  | plan | credits
+---+--------+------+--------
+ 1 | a@x.io | free |      50
+ 2 | b@x.io | free |      50
+(2 rows)
+OK 1
+OK
+OK
+id | login  | credits | tier
+---+--------+---------+------
+ 1 | a@x.io |      50 | basic
+ 2 | b@x.io |      50 | basic
+ 3 | c@x.io |      50 | basic
+(3 rows)
+OK 3
+login  | credits
+-------+--------
+a@x.io |     100
+b@x.io |     100
+c@x.io |     100
+(3 rows)
+ERROR: NOT NULL constraint failed: accounts.tier

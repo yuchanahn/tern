@@ -1,0 +1,36 @@
+OK
+OK 4
+id |  qty | price
+---+------+------
+ 1 |   12 |   4.5
+ 2 |   -3 |   0.5
+ 3 |    7 |  10.0
+ 4 | NULL |  NULL
+(4 rows)
+id | total
+---+------
+ 1 |  54.0
+ 2 |  -1.5
+ 3 |  70.0
+(3 rows)
+id | whole | label
+---+-------+------
+ 1 |     2 | 2.75
+ 2 |    10 | 10.0
+ 3 |    -1 | -1.2
+ 4 |  NULL | NULL
+(4 rows)
+CAST(-2.7 AS INT) | CAST(2.7 AS integer) | CAST(TRUE AS INT) | CAST(FALSE AS REAL)
+------------------+----------------------+-------------------+--------------------
+               -2 |                    2 |                 1 |                 0.0
+(1 row)
+msg     | two | f
+--------+-----+------
+5 units | 2.0 | FALSE
+(1 row)
+n1   | n2
+-----+-----
+NULL | NULL
+(1 row)
+ERROR: cannot cast '4.5' to INT
+ERROR: cannot cast 'abc' to REAL

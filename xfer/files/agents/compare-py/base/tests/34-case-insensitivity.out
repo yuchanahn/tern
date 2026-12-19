@@ -1,0 +1,32 @@
+OK
+OK 2
+id | fullname | team
+---+----------+-----
+ 1 | Quinn    | Ops
+ 2 | Rae      | dev
+(2 rows)
+name  | team
+------+-----
+Quinn | Ops
+(1 row)
+id
+--
+(0 rows)
+id | t
+---+----
+ 1 | OPS
+ 2 | DEV
+(2 rows)
+OK 1
+fullname | team
+---------+-----
+Rae      | Dev
+Quinn    | Ops
+(2 rows)
+ERROR: table already exists: staff
+OK
+ERROR: no such table: staff
+answer | conj
+-------+------
+TRUE   | FALSE
+(1 row)

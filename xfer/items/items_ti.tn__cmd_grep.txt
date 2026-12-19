@@ -1,0 +1,18 @@
+# Lines of items matching a regular expression (Python syntax; grep's `\|` also means "or"), -i ignores case;
+# an optional glob limits the paths. Says so when nothing matches.
+cmd_grep(t, args, opt) =
+  if not args: fail("grep REGEX [GLOB] [-i]")
+  pat = args[0].replace("\\|", "|")
+  rx = re.compile(("(?i)" if opt.get("-i") else "") + pat)
+  n = 0
+  for p in tree_paths(t)
+    if len(args) > 1 and not in_glob(p, args[1]): continue
+    for it in man(t, p)
+      b = get_blob(it[2])
+      if len(b) > 1048576 and not opt.get("--all"): continue
+      ls = unutf8(b).split("\n")
+      for k in range(len(ls))
+        if rx.search(ls[k]) != nil
+          say(f"{refstr(p, it[0])}:{k + 1}: {ls[k][:200]}")
+          n += 1
+  if n == 0: say("no matches for " + repr(pat) + (" in " + args[1] if len(args) > 1 else ""))

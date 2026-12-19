@@ -1,0 +1,102 @@
+main() =
+  argv = _argv()[1:]
+  args = []
+  opt = {}
+  i = 0
+  raw = false
+  while i < len(argv)
+    a = argv[i]
+    # ti's own options are taken anywhere; after "--" everything goes to the program `run` starts
+    if raw: args.append(a)
+    elif a == "--" and args and args[0] == "run": raw = true
+    elif a in FLAGS: opt[a] = true
+    elif a in VALUED
+      if i + 1 >= len(argv)
+        _fwrite(2, utf8("ti: option " + a + " requires a value\n"))
+        exit(1)
+      opt[a] = argv[i + 1]
+      i += 1
+    elif a.startswith("-") and "=" in a and a[:a.find("=")] in VALUED
+      eq = a.find("=")
+      opt[a[:eq]] = a[eq + 1:]
+    else: args.append(a)
+    i += 1
+  aliases = {"cat": "show", "list": "ls"}
+  if args: args[0] = aliases.get(args[0]) or args[0]
+  if opt.get("--help") or (args and args[0] == "help"):
+    topics = args[1:] if args and args[0] == "help" else args[:1]
+    try: cmd_help([aliases.get(topic) or topic for topic in topics])
+    except Exception as e:
+      _fwrite(2, utf8("ti: " + str(e) + "\n"))
+      exit(1)
+    ret nil
+  if not args
+    say(USAGE)
+    exit(2)
+  cmd = args[0]
+  branch_opt = "-b" if "-b" in opt else ("--branch" if "--branch" in opt else nil)
+  if branch_opt != nil:
+    if opt[branch_opt].strip() == "":
+      _fwrite(2, utf8("ti: option " + branch_opt + " requires a nonblank branch name\n"))
+      exit(1)
+    opt["-b"] = opt[branch_opt]
+  if cmd == "doctor":
+    cmd_doctor(opt)
+    ret nil
+  if cmd == "guide":
+    try: cmd_guide(args[1:])
+    except Exception as e:
+      _fwrite(2, utf8("ti: " + str(e) + "\n"))
+      exit(1)
+    ret nil
+  # Check operands before db_open can pull pieces. Use the normal error path below so TI_LOG sees the failure.
+  missing = nil
+  if len(args) == 1
+    missing = {"rm": "REF", "put": "REF [--after REF] [--file PATH]", "write": "PATH [--file PATH]",
+               "sync": "DIR [GLOB...] [--delete]", "checkout": "COMMIT|BRANCH [-f]", "meta": "KEY [VALUE]"}.get(cmd)
+  if cmd == "mv" and len(args) < 3: missing = "FROM TO"
+  try
+    if cmd in ["new", "init", "import"]
+      cmd_project(cmd, args[1:], opt)
+      ret nil
+    if not missing: db_open(opt.get("--db") ?? find_db())
+  except Exception as e
+    _fwrite(2, utf8("ti: " + str(e) + "\n"))
+    exit(1)
+  if cmd == "mcp"
+    cmd_mcp()
+    db_close()
+    ret nil
+  logging = env_("TI_LOG") and cmd != "run"
+  data = nil
+  # Only read a payload once there is a ref or path. Logging also measures data supplied on stdin.
+  if len(args) > 1 and cmd in ["put", "write", "edit"]
+    if opt.get("--file") != nil:
+      rawb = read_stdin() if opt["--file"] == "-" else read_file(opt["--file"])
+      if cmd == "write" and (opt.get("--raw") or chr(0) in rawb)
+        data = rawb
+        opt["_raw_data"] = true
+      else: data = unutf8(rawb.replace("\r\n", "\n"))
+    elif logging and (cmd != "edit" or opt.get("--old") == nil): data = unutf8(read_stdin())
+  if logging: OUT[0] = []
+  t0 = _time()
+  err = false
+  try
+    if missing: fail(cmd + " " + missing)
+    if env_("TI_LOG") and cmd == "run": log_call("cli", "run", opt.get("-b") ?? env_("TI_BRANCH") ?? "main", {"args": args[1:]}, 0, -1, false, 0)
+    run_cmd(cmd, args[1:], opt, data)
+  except Exception as e
+    err = true
+    msg = utf8("ti: " + str(e) + "\n")
+    if logging: OUT[0].append(msg)
+    else: _fwrite(2, msg)
+  if logging
+    out = "".join(OUT[0])
+    OUT[0] = nil
+    if err: _fwrite(2, out)
+    else: _fwrite(1, out)
+    named = {"args": args[1:]}
+    for k, v in opt.items(): named[k] = v
+    log_call(env_("TI_SESSION") or "cli", cmd, opt.get("-b") ?? env_("TI_BRANCH") ?? "main", named, len(data or "") + len(opt.get("--old") or "") + len(opt.get("--new") or ""), len(out), err, _time() - t0)
+  db_close()
+  if err: exit(1)

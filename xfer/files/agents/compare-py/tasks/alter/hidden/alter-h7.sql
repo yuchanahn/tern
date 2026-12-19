@@ -1,0 +1,20 @@
+-- RENAME TO renames the table; constraints and defaults follow it.
+CREATE TABLE drafts (id INT PRIMARY KEY, body TEXT NOT NULL, state TEXT DEFAULT 'draft');
+INSERT INTO drafts (id, body) VALUES (1, 'hello');
+ALTER TABLE Drafts RENAME TO Posts;
+SELECT * FROM drafts;
+SELECT * FROM posts;
+INSERT INTO posts (id, body) VALUES (2, 'world');
+INSERT INTO posts (id, body) VALUES (2, 'again');
+INSERT INTO posts (id) VALUES (3);
+SELECT * FROM posts ORDER BY id;
+CREATE TABLE drafts (id INT, body TEXT);
+ALTER TABLE drafts RENAME TO posts;
+ALTER TABLE posts RENAME TO POSTS;
+ALTER TABLE ghosts RENAME TO spirits;
+ALTER TABLE posts RENAME TO archive;
+UPDATE archive SET state = 'live' WHERE id = 1;
+SELECT id, state FROM archive ORDER BY id;
+DROP TABLE archive;
+SELECT * FROM archive;
+SELECT * FROM drafts;

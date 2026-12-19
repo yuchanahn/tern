@@ -1,0 +1,22 @@
+OK
+OK 1
+ERROR: syntax error near 'FROM'
+ERROR: syntax error near 'FORM'
+ERROR: syntax error near 'FROM'
+ERROR: syntax error at end of input
+ERROR: syntax error at end of input
+ERROR: syntax error at end of input
+ERROR: syntax error near 'notes'
+ERROR: syntax error near '2'
+ERROR: syntax error near ')'
+ERROR: unknown column type: VARCHAR
+ERROR: syntax error near ')'
+ERROR: syntax error near ''x''
+ERROR: syntax error near 'id'
+ERROR: syntax error near '='
+ERROR: syntax error near 'extra'
+ERROR: syntax error near 'EXPLAIN'
+id | body
+---+------
+ 1 | hello
+(1 row)

@@ -1,0 +1,13 @@
+fuse(e) =
+  # rw walks every tuple, parameter pairs (name, default) too: only real call/ufcs nodes may be rewritten
+  k = e[0]
+  if k == "ufcs" and len(e) == 6 and e[5] and len(e[3]) == 1 and not e[4] and e[2] in ["any", "all", "map", "filter"] and e[2] not in DEFNAMES and lam1(e[3][0])
+    ret fuse_lam(e[2], e[1], e[3][0])
+  if k == "call" and len(e) == 4 and isinstance(e[1], tuple) and e[1][0] == "name" and not e[3] and e[1][1] not in DEFNAMES
+    nm = e[1][1]
+    a = e[2]
+    if nm in ["any", "all", "map", "filter"] and len(a) == 2
+      if lam1(a[1]) and a[0][0] != "lambda": ret fuse_lam(nm, a[0], a[1])
+      if lam1(a[0]) and a[1][0] != "lambda": ret fuse_lam(nm, a[1], a[0])
+    if nm in ["any", "all", "sum"] and len(a) == 1 and (a[0][0] == "gen" or a[0][0] == "listcomp"): ret ("fold", nm, a[0])
+  e

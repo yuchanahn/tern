@@ -1,0 +1,35 @@
+OK
+OK 4
+id | amount_text | count_text | label_text
+---+-------------+------------+-----------
+ 1 | 2.5         | 10         | a
+ 2 | 2.0         | -3         | b
+ 3 | 100.25      | 0          | NULL
+ 4 | NULL        | NULL       | d
+(4 rows)
+third    | neg  | sum
+---------+------+----
+0.333333 | -1.5 | 0.3
+(1 row)
+t    | f     | cmp
+-----+-------+------
+TRUE | FALSE | FALSE
+(1 row)
+digits | shout | t
+-------+-------+-----
+     5 | 42!   | TEXT
+(1 row)
+c
+--
+-3
+0
+10
+(3 rows)
+line
+----------
+Total: 4.0
+(1 row)
+roundtrip | back
+----------+-----
+12        |  2.5
+(1 row)

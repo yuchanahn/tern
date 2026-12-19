@@ -1,0 +1,33 @@
+show_refs(t, refs0, many, opt) =
+  for a in refs0
+    if ":" not in a and ("*" in a or "?" in a) and a not in t["paths"]
+      ps = [p for p in tree_paths(t) if fnmatch(p, a)]
+      if not ps: fail("no files match " + a)
+      if opt.get("--all") or sum([len(file_bytes(t, p)) for p in ps]) <= 12000
+        show_refs(t, ps, true, opt)
+        continue
+      say(f"# outline of {len(ps)} files: line count and first line of each item, methods indented under their class; read one with show NAME or Class.method, all the text with --all")
+      for p in ps
+        say(f"### {p} ({file_bytes(t, p).count(chr(10))} lines)")
+        for l in outline_of(t, p): say(l)
+      continue
+    if ":" not in a and a in t["paths"]
+      b = file_bytes(t, a)
+      txt = catch(() => unutf8(b), nil)
+      if txt != nil and txt.count("\n") > 400 and not opt.get("--all")
+        say(f"# {a}: {txt.count(chr(10))} lines, {len(man(t, a))} items; show PATH:NAME or Class.method for one, --all for the text")
+        for l in outline_of(t, a): say(l)
+        continue
+      if many: say("### " + a)
+      out_bytes(b)
+      continue
+    mr = member_ref(t, a)
+    if mr != nil
+      if many: say("### " + a)
+      out_bytes(utf8(unutf8(get_blob(man(t, mr[0])[mr[1]][2]))[mr[3]:mr[4]]))
+      continue
+    rs = resolve(t, a)
+    for r in rs
+      it = man(t, r[0])[r[1]]
+      if many or len(rs) > 1: say("### " + refstr(r[0], it[0]))
+      out_bytes(get_blob(it[2]))

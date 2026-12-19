@@ -1,0 +1,30 @@
+OK
+OK 1
+id | theme | size | ratio | steps | offset_by | memo
+---+-------+------+-------+-------+-----------+-----
+ 1 | dark  |  2.0 | -0.75 |     3 |        -4 | NULL
+(1 row)
+ERROR: cannot store BOOLEAN in INT column: flag
+ERROR: cannot store BOOLEAN in TEXT column: flag
+ERROR: cannot store non-integral REAL in INT column: n
+ERROR: cannot store TEXT in INT column: n
+ERROR: cannot store INT in TEXT column: label
+ERROR: cannot store TEXT in REAL column: amount
+ERROR: no such table: b1
+ERROR: no such table: b4
+OK
+OK 1
+OK 1
+n | code
+--+-----
+1 | A
+5 | B
+(2 rows)
+OK
+OK 1
+OK 1
+ a | b
+---+--
+ 1 | z
+10 | y
+(2 rows)

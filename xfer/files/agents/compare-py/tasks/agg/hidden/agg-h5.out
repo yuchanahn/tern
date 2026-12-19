@@ -1,0 +1,40 @@
+OK
+OK
+OK 4
+n | nv |    lo |   hi |  mean
+--+----+-------+------+------
+4 |  3 | 19.25 | 21.0 | 20.25
+(1 row)
+n | total | s
+--+-------+-----
+0 | NULL  | NULL
+(1 row)
+n | m    | s
+--+------+-----
+0 | NULL | NULL
+(1 row)
+label | n
+------+--
+all   | 4
+(1 row)
+tag
+-------
+grouped
+(1 row)
+tag
+---
+(0 rows)
+n
+-
+(0 rows)
+spread
+------
+  1.75
+(1 row)
+COUNT(*)
+--------
+(0 rows)
+ERROR: column sensor must appear in GROUP BY or be used in an aggregate
+ERROR: column id must appear in GROUP BY or be used in an aggregate
+ERROR: column id must appear in GROUP BY or be used in an aggregate
+ERROR: column sensor must appear in GROUP BY or be used in an aggregate

@@ -1,0 +1,15 @@
+# Items or whole files. REF@COMMIT (a commit or branch) shows it as it was there. A whole file longer than 400 lines
+# is shown as an outline of its items (--all: the text). A ref that fails does not stop the others; the failures
+# are reported at the end.
+cmd_show(t, args, opt={}) =
+  errs = []
+  for a in args
+    try
+      if "@" in a and a.rfind("@") > 0
+        k = a.rfind("@")
+        t2 = tree_load(commit_obj(find_commit(a[k + 1:])[0])["root"])
+        show_refs(t2, [a[:k]], len(args) > 1, opt)
+      else: show_refs(t, [a], len(args) > 1, opt)
+    except Exception as e
+      errs.append(str(e))
+  if errs: fail("; ".join(errs))

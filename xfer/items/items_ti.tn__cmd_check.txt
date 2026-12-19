@@ -1,0 +1,62 @@
+cmd_check(t, args, opt) =
+  if len(args) not in [2, 3]: fail("check PROGRAM checks/SUITE.json [NAME] [--self]")
+  if opt.get("--add") != nil
+    check_add(t, args, opt)
+    ret nil
+  cases = json(unutf8(check_fixture(t, args[1])))
+  if type(cases).__name__ != "list" or not cases: fail("check: expected a nonempty case list")
+  plans = []
+  for c in cases
+    if type(c).__name__ != "dict": fail("check: expected a case object")
+    av = c.get("args", [])
+    status = c.get("exit", 0)
+    if type(av).__name__ != "list": fail("check: args must be a list")
+    if type(status).__name__ != "int" or status < 0 or status > 255: fail("check: exit must be an integer from 0 to 255")
+    expect = check_fixture(t, c.get("expect"))
+    err = check_fixture(t, c["stderr"]) if "stderr" in c else ""
+    inp = check_fixture(t, c["input"]) if "input" in c else ""
+    argv = []
+    for a in av
+      if type(a).__name__ == "str" and chr(0) not in a: argv.append((false, a))
+      elif type(a).__name__ == "dict" and len(a) == 1 and "file" in a: argv.append((true, check_fixture(t, a["file"])))
+      else: fail("check: argv entries must be strings or file references")
+    label = c.get("name") ?? c.get("input") ?? ""
+    if len(args) == 3 and args[2] not in label: continue
+    plans.append((argv, inp, expect, err, status, label))
+  exe = build_prog(t, args[0], _os(), tnc_for(t, opt))
+  bad = 0
+  for i in range(len(plans))
+    plan = plans[i]
+    argv = [exe]
+    temps = []
+    try
+      for a in plan[0]
+        if a[0]
+          p = tn_home() + "/check/case-" + tmp_id() + "-" + str(i) + "-" + str(len(argv)) + ".in"
+          mkdirs(p)
+          if _fsize(p) != nil: fail("check: fixture scratch collision")
+          f = _fopen(p, "wb")
+          if f == nil: fail("check: cannot create fixture scratch file")
+          temps.append(p)
+          _fwrite(f, a[1])
+          _fclose(f)
+          argv.append(p)
+        else: argv.append(a[1])
+      r = _run(argv, plan[1], 15)
+      reasons = []
+      if r[4]: reasons.append("timeout")
+      if r[0] != plan[4]: reasons.append(f"exit {r[0]} (expected {plan[4]})")
+      if r[1] != plan[2]: reasons.append("stdout differs")
+      if r[2] != plan[3]: reasons.append("stderr differs")
+      if reasons
+        bad += 1
+        say(f"case {i + 1} {plan[5]} FAIL: " + ", ".join(reasons))
+        if r[1] != plan[2] and bad <= 3
+          u = unified(lines_keep(unutf8(plan[2])), lines_keep(unutf8(r[1])), "expected -> got")
+          ul = u.split("\n")
+          say("\n".join(ul[:40]) + ("\n... (" + str(len(ul) - 40) + " more diff lines)" if len(ul) > 40 else ""))
+        if r[2] != plan[3] and bad <= 3: say("stderr: " + unutf8(r[2])[:400])
+    finally
+      for p in temps: _unlink(p)
+  say(f"check: {len(plans) - bad}/{len(plans)} passed")
+  if bad: fail(f"{bad} case(s) failed")

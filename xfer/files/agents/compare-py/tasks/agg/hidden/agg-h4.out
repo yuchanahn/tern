@@ -1,0 +1,56 @@
+OK
+OK 6
+city | n
+-----+--
+Oslo | 2
+NULL | 2
+Rome | 2
+(3 rows)
+dept | city | n
+-----+------+--
+eng  | Oslo | 2
+ops  | NULL | 1
+Eng  | Rome | 1
+NULL | NULL | 1
+ops  | Rome | 1
+(5 rows)
+d    | n
+-----+--
+ENG  | 3
+OPS  | 2
+NULL | 1
+(3 rows)
+decade | n | someone
+-------+---+--------
+     3 | 2 | Ann
+     4 | 2 | Flo
+     2 | 1 | Cy
+     5 | 1 | Ed
+(4 rows)
+LENGTH(name) | COUNT(*)
+-------------+---------
+           2 |        3
+           3 |        3
+(2 rows)
+n
+-
+6
+(1 row)
+senior | n
+-------+--
+FALSE  | 3
+TRUE   | 3
+(2 rows)
+city | n
+-----+--
+Oslo | 2
+NULL | 1
+Rome | 2
+(3 rows)
+city
+----
+Oslo
+NULL
+Rome
+(3 rows)
+ERROR: column name must appear in GROUP BY or be used in an aggregate

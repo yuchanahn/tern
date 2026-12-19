@@ -1,0 +1,30 @@
+OK
+OK 2
+OK
+OK
+id | name | dept | salary | active
+---+------+------+--------+-------
+ 1 | Ana  | ops  |   1000 | NULL
+ 2 | Ben  | NULL |   1000 | NULL
+(2 rows)
+OK 1
+id | name | dept | salary | active
+---+------+------+--------+-------
+ 1 | Ana  | ops  |   1000 | NULL
+ 2 | Ben  | NULL |   1000 | NULL
+ 3 | Cy   | NULL |   1000 | NULL
+(3 rows)
+ERROR: cannot add NOT NULL column level without a default
+OK
+ERROR: cannot drop primary key column id
+OK
+OK
+id | full_name | salary | active
+---+-----------+--------+-------
+ 1 | Ana       |   1000 | NULL
+ 2 | Ben       |   1000 | NULL
+ 3 | Cy        |   1000 | NULL
+(3 rows)
+ERROR: no such table: staff
+ERROR: duplicate column name: active
+ERROR: no such column: missing

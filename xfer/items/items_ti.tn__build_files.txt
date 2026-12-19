@@ -1,0 +1,27 @@
+# compile files (a program of tree t) for os with compiler tnc; returns the cached executable's path
+build_files(t, files, nm, os, tnc) =
+  for p in files
+    if not has_path(t, p): fail("missing " + p + " on branch " + BR[0])
+  src = view_text(t, files)
+  rt = rt_text(t, os)
+  tid = str(_fsize(tnc)) + ":" + str(_mtime(tnc))
+  key = sha256(src + "\x00" + rt + "\x00" + os + "\x00" + tid)[:20]
+  out = tn_home() + "/cache/v-" + key + exe_ext(os)
+  if _fsize(out) != nil: ret out
+  mkdirs(out)
+  sp = view_file(src, "view", ".tn")
+  rp = view_file(rt, "view", ".tn")
+  tmp = out + "." + tmp_id() + ".tmp"
+  r = _run([tnc, "--target=" + os + "-x64", rp, sp, tmp, nm])
+  if r[0] != 0
+    msg = []
+    for l in (unutf8(r[1]) + unutf8(r[2])).split("\n")
+      m = R_ERRLINE.match(l.rstrip("\r"))
+      if m != nil: msg.append(locate(t, files, int(m.group(1))) + ": " + m.group(2))
+      elif l.strip() != "": msg.append(l)
+    if not any([R_ERRLINE.match(l.rstrip("\r")) != nil for l in (unutf8(r[1]) + unutf8(r[2])).split("\n")]) and "runtime error" in unutf8(r[1]) + unutf8(r[2]): msg.append("(the compiler itself crashed: a compiler bug, not an error it found in your code; the construct that triggers it is in what changed since the last good build)")
+    fail(f"build of {nm} failed on branch {BR[0]}:\n" + "\n".join(msg))
+  _chmodx(tmp)
+  # the same key means the same bytes: if another process finished first, keep its file
+  if not _rename(tmp, out): _unlink(tmp)
+  out

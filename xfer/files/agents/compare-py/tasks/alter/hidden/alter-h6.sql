@@ -1,0 +1,20 @@
+-- RENAME COLUMN keeps data and constraints.
+CREATE TABLE items (sku INT PRIMARY KEY, label TEXT NOT NULL, price REAL DEFAULT 9.99, stock INT);
+INSERT INTO items VALUES (1, 'pen', 1.5, 100), (2, 'ink', 4.25, NULL);
+ALTER TABLE items RENAME COLUMN Price TO Cost;
+ALTER TABLE items RENAME stock TO on_hand;
+SELECT * FROM items ORDER BY sku;
+SELECT price FROM items;
+SELECT label FROM items ORDER BY cost DESC;
+ALTER TABLE items RENAME COLUMN sku TO code;
+INSERT INTO items (code, label) VALUES (3, 'pad');
+INSERT INTO items (code, label) VALUES (1, 'dup');
+INSERT INTO items (code) VALUES (4);
+ALTER TABLE items RENAME label TO name;
+INSERT INTO items (code) VALUES (5);
+SELECT code, name, cost, on_hand FROM items ORDER BY code;
+ALTER TABLE items RENAME COLUMN missing TO other;
+ALTER TABLE items RENAME COLUMN name TO cost;
+ALTER TABLE items RENAME COLUMN name TO NAME;
+UPDATE items SET on_hand = 0 WHERE on_hand IS NULL;
+SELECT code, on_hand FROM items ORDER BY code;

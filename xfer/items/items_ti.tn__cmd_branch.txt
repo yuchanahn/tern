@@ -1,0 +1,24 @@
+cmd_branch(t, args, opt) =
+  if not args
+    for b in branches()
+      h = get_ref(rname("head", b))
+      n = len(changes(head_tree(b), work_tree(b)))
+      mg = "  (merging)" if get_ref(rname("merge", b)) != "" else ""
+      say(f"{'*' if b == BR[0] else ' '} {b:<28} {h[:12] or '-':<12}  {n} uncommitted{mg}")
+    ret
+  b = args[0]
+  if opt.get("-d") or opt.get("--delete")
+    if b == "main": fail("main cannot be deleted")
+    if not has_branch(b): fail("no branch " + b)
+    for k in ["branch", "work", "head", "merge"]: set_ref(k + ":" + b, "")
+    say("deleted branch " + b)
+    ret
+  if has_branch(b): fail("branch " + b + " exists")
+  if R_BRANCH.match(b) == nil or len(b) > 200: fail("bad branch name " + b)
+  src = opt.get("--from") ?? BR[0]
+  if not has_branch(src): fail("no branch " + src)
+  h = get_ref(rname("head", src))
+  set_ref("head:" + b, h)
+  set_ref("work:" + b, commit_obj(h)["root"] if h != "" else "")
+  set_ref("branch:" + b, "1")
+  say(f"branch {b} from {src} at {h[:12] or '(empty)'}")

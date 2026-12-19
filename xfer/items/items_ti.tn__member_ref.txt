@@ -1,0 +1,18 @@
+# A reference to one member of a class item, PATH:Class.method or Class.method: [path, index, name, start, end,
+# indent, found] (see member_span), or nil when REF names an item or a file by itself or is no member reference.
+member_ref(t, ref, missing_ok=false) =
+  if catch(() => resolve(t, ref), nil) != nil: ret nil
+  k = ref.rfind(":")
+  n = ref[k + 1:] if k > 0 else ref
+  d = n.find(".")
+  if d <= 0 or d == len(n) - 1: ret nil
+  cref = (ref[:k + 1] if k > 0 else "") + n[:d]
+  r = catch(() => one(t, cref), nil)
+  if r == nil: ret nil
+  it = man(t, r[0])[r[1]]
+  txt = catch(() => unutf8(get_blob(it[2])), nil)
+  if txt == nil or ("class " not in txt): ret nil
+  sp = member_span(txt, n[d + 1:])
+  if sp == nil: ret nil
+  if not sp[3] and not missing_ok: fail("no member " + n[d + 1:] + " in " + refstr(r[0], it[0]) + "; its members: " + " ".join(member_names(txt)))
+  [r[0], r[1], n[d + 1:], sp[0], sp[1], sp[2], sp[3]]

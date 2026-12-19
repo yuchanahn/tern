@@ -1,0 +1,33 @@
+OK
+OK 5
+id | from_text | from_real
+---+-----------+----------
+ 1 |        42 |         3
+ 2 |       -17 |        -3
+ 3 |         8 |         0
+ 4 |         7 |         0
+ 5 |      NULL |      NULL
+(5 rows)
+same | t | f | cmp
+-----+---+---+----
+  15 | 1 | 0 |   1
+(1 row)
+bumped | neg | half
+-------+-----+-----
+   101 |  -9 |    3
+(1 row)
+t1  | t2
+----+----
+INT | INT
+(1 row)
+ERROR: cannot cast '4.5' to INT
+ERROR: cannot cast ' 4.5 ' to INT
+ERROR: cannot cast '12abc' to INT
+ERROR: cannot cast '1e3' to INT
+ERROR: cannot cast '- 7' to INT
+ERROR: cannot cast '1 2' to INT
+ERROR: cannot cast 'ten' to INT
+id
+--
+ 1
+(1 row)

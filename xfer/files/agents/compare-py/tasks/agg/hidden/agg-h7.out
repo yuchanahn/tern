@@ -1,0 +1,45 @@
+OK
+OK 7
+artist | n | total
+-------+---+------
+Nina   | 3 |   530
+Ruth   | 2 |   360
+Otis   | 2 |   300
+(3 rows)
+artist | n
+-------+--
+Ruth   | 2
+Nina   | 3
+Otis   | 2
+(3 rows)
+artist
+------
+Nina
+Ruth
+(2 rows)
+artist | album  | n
+-------+--------+--
+Nina   | Pastel | 2
+Nina   | Night  | 1
+Otis   | Blue   | 1
+Otis   | Gold   | 1
+Ruth   | Red    | 2
+(5 rows)
+n
+-
+1
+2
+(2 rows)
+album | total
+------+------
+Gold  |   120
+Night |    90
+(2 rows)
+sum(secs) | Max(Secs) | AVG(secs)
+----------+-----------+----------
+      300 |       180 |     150.0
+(1 row)
+ERROR: column album must appear in GROUP BY or be used in an aggregate
+ERROR: column secs must appear in GROUP BY or be used in an aggregate
+ERROR: column id must appear in GROUP BY or be used in an aggregate
+ERROR: column artist must appear in GROUP BY or be used in an aggregate

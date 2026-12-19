@@ -1,0 +1,24 @@
+# check --add NAME --file INPUT: stores INPUT as checks/NAME.EXT, runs the program on it, stores what it printed as
+# checks/NAME.out (the expected output from now on) and adds the case to the suite; prints that output to review.
+check_add(t, args, opt) =
+  nm = opt["--add"]
+  if re.fullmatch(r'[A-Za-z0-9_.-]+', nm) == nil: fail("check --add NAME: use letters, digits, _ . - in NAME")
+  if opt.get("--file") == nil: fail("check PROGRAM SUITE --add NAME --file INPUT (INPUT becomes the case's stdin)")
+  src = opt["--file"]
+  base = src.replace("\\", "/").split("/")[-1]
+  ip = "checks/" + nm + (base[base.rfind("."):] if "." in base else ".in")
+  ep = "checks/" + nm + ".out"
+  if has_path(t, ip) or has_path(t, ep): fail(ip + " or " + ep + " exists; pick another NAME")
+  cases = json(unutf8(check_fixture(t, args[1])))
+  if type(cases).__name__ != "list": fail("check: expected a case list in " + args[1])
+  inp = read_file(src).replace("\r\n", "\n")
+  exe = build_prog(t, args[0], _os(), tnc_for(t, opt))
+  r = _run([exe], inp, 15)
+  set_man(t, ip, file_items(ip, inp))
+  set_man(t, ep, file_items(ep, r[1]))
+  cases.append({"name": nm, "input": ip, "expect": ep})
+  set_man(t, args[1], file_items(args[1], utf8(tojson(cases, indent=1) + "\n")))
+  save_work(t)
+  say(f"added case {nm} ({ip}, {ep}) to {args[1]}; exit {r[0]}; expected output recorded from this run:")
+  out_bytes(r[1])
+  if r[2]: say("stderr: " + unutf8(r[2])[:400])

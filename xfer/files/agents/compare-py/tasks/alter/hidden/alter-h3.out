@@ -1,0 +1,37 @@
+OK
+OK 2
+OK
+OK
+OK
+isbn | title | pages | copies | shelf
+-----+-------+-------+--------+------
+111  | Dune  | NULL  |      1 | A1
+222  | Emma  | NULL  |      1 | A1
+(2 rows)
+OK 1
+OK 1
+ERROR: row 1 has 2 values but 5 columns were given
+isbn | pages | copies | shelf
+-----+-------+--------+------
+111  |  NULL |      1 | A1
+222  |  NULL |      1 | A1
+333  |  NULL |      1 | A1
+444  |   324 |      2 | B2
+(4 rows)
+ERROR: NOT NULL constraint failed: books.copies
+OK 3
+isbn | copies
+-----+-------
+111  |      2
+222  |      2
+333  |      2
+444  |      2
+(4 rows)
+OK
+OK
+ERROR: NOT NULL constraint failed: fresh.code
+OK 1
+id | code
+---+-----
+ 1 | x
+(1 row)

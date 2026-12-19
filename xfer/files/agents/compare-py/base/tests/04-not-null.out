@@ -1,0 +1,13 @@
+OK
+OK 1
+ERROR: NOT NULL constraint failed: accounts.owner
+ERROR: NOT NULL constraint failed: accounts.balance
+OK 1
+ERROR: NOT NULL constraint failed: accounts.balance
+OK 1
+ERROR: NOT NULL constraint failed: accounts.id
+id | owner | email | balance
+---+-------+-------+--------
+ 1 | ana   | NULL  |    10.0
+ 3 | ben   | NULL  |     0.0
+(2 rows)

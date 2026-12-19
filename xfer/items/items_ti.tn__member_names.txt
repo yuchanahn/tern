@@ -1,0 +1,14 @@
+# The names of the methods of a class item's text, in order.
+member_names(text) =
+  ls = lines_keep(text)
+  mi = -1
+  out = []
+  for k in range(len(ls))
+    s = ls[k].lstrip(" \t")
+    d = len(ls[k]) - len(s)
+    if s.strip() == "" or s.startswith("#") or d == 0: continue
+    if mi < 0: mi = d
+    if d != mi: continue
+    m = s.match(r'(?:def\s+)?([A-Za-z_][A-Za-z0-9_]*)\(')
+    if m != nil and (s.startswith("def ") or ") =" in s): out.append(m)
+  out

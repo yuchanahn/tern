@@ -1,0 +1,38 @@
+OK
+OK 2
+OK 1
+full_name
+------------
+Grace Hopper
+Alan Turing
+NULL
+(3 rows)
+tag  | h
+-----+-------
+id-1 | h=1.68
+id-2 | h=1.75
+id-3 | NULL
+(3 rows)
+mix   | digits | empty
+------+--------+------
+x2.5y | 12     |
+(1 row)
+quoted
+---------
+it's fine
+(1 row)
+flag
+-----------
+flag: FALSE
+flag: TRUE
+flag: TRUE
+(3 rows)
+gone
+----
+NULL
+(1 row)
+shout
+-----------
+ALANTURING
+GRACEHOPPER
+(2 rows)

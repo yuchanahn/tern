@@ -1,0 +1,51 @@
+OK
+OK 3
+OK 4
+path
+----------------
+src/main.py
+src/test_main.py
+src/util.py
+(3 rows)
+path
+-------------
+README.md
+docs/guide.md
+(2 rows)
+path
+-------------
+README.md
+a_b.txt
+axb.txt
+docs/guide.md
+(4 rows)
+path
+-------
+a_b.txt
+axb.txt
+(2 rows)
+path
+----------------
+src/main.py
+src/test_main.py
+(2 rows)
+path
+----
+(0 rows)
+exact | mid  | one  | four
+------+------+------+------
+TRUE  | TRUE | TRUE | FALSE
+(1 row)
+empty_any | empty_one | percent
+----------+-----------+--------
+TRUE      | FALSE     | TRUE
+(1 row)
+n1   | n2
+-----+-----
+NULL | NULL
+(1 row)
+ERROR: LIKE expects TEXT, got INT and TEXT
+path
+-----------
+src/util.py
+(1 row)

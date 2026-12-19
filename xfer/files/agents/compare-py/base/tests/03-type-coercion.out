@@ -1,0 +1,26 @@
+OK
+OK 1
+OK 1
+id | reading | count | label
+---+---------+-------+--------------
+ 1 |     5.0 |     3 | int into real
+ 2 |    2.25 |     7 | plain
+(2 rows)
+ERROR: cannot store non-integral REAL in INT column: count
+ERROR: cannot store TEXT in INT column: count
+ERROR: cannot store TEXT in REAL column: reading
+ERROR: cannot store INT in TEXT column: label
+ERROR: cannot store BOOLEAN in REAL column: reading
+OK 1
+id | reading | count | label
+---+---------+-------+--------------
+ 1 |     5.0 |     3 | int into real
+ 2 |    2.25 |     7 | plain
+ 8 |     3.0 |     2 | computed
+(3 rows)
+OK 1
+ERROR: cannot store non-integral REAL in INT column: count
+id | count
+---+------
+ 8 |     3
+(1 row)

@@ -1,0 +1,39 @@
+OK
+OK 2
+OK
+OK
+model | id | owner
+------+----+------
+X1    | 10 | amy
+X2    | 20 | NULL
+(2 rows)
+OK 1
+ERROR: duplicate primary key in devices: 10
+OK 1
+model | id | owner
+------+----+------
+X1    | 10 | amy
+X2    | 20 | NULL
+X3    | 30 | raj
+X4    | 40 | it
+(4 rows)
+ERROR: cannot drop primary key column id
+ERROR: no such column: serial
+ERROR: no such column: serial
+OK
+id | notes
+---+------
+10 | NULL
+20 | NULL
+30 | NULL
+40 | NULL
+(4 rows)
+OK
+OK 1
+OK
+ERROR: cannot drop the only column of pair
+b
+---
+one
+(1 row)
+ERROR: no such table: gone

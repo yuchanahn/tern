@@ -1,0 +1,32 @@
+cmd_batch(t, args, opt) =
+  if args: fail("batch [--file PLAN.json]")
+  raw = read_file(opt["--file"]) if opt.get("--file") != nil else _fread(0)
+  plan = json(unutf8(raw))
+  if type(plan).__name__ != "dict" or any([k != "ops" for k in plan]): fail("batch: expected an object with ops")
+  ops = plan.get("ops")
+  if type(ops).__name__ != "list" or not ops: fail("batch: expected a nonempty ops list")
+  for a in ops
+    # "file": PATH is the text read from a file
+    if type(a).__name__ == "dict" and "file" in a and "text" not in a and type(a["file"]).__name__ == "str"
+      a["text"] = unutf8(read_file(a["file"]).replace("\r\n", "\n"))
+      a.pop("file")
+    if type(a).__name__ != "dict" or type(a.get("text")).__name__ != "str": fail("batch: each operation requires inline text or a file")
+    if "put" in a
+      if any([k not in ["put", "text", "after"] for k in a]): fail("batch: invalid put fields")
+      p = batch_ref(a["put"])
+      if "after" in a and batch_ref(a["after"]) != p: fail("batch: after must be in the same path")
+    elif "write" in a
+      if any([k not in ["write", "text"] for k in a]): fail("batch: invalid write fields")
+      batch_path(a["write"])
+    else: fail("batch: only put and write are permitted")
+  # Keep interim operation messages private. Only save the work tree after all replay succeeds.
+  old = OUT[0]
+  OUT[0] = []
+  try
+    for a in ops
+      if "put" in a: cmd_put(t, [a["put"]], {"--after": a.get("after")}, a["text"], true)
+      else: cmd_write(t, [a["write"]], utf8(a["text"]), true)
+    save_work(t)
+  finally
+    OUT[0] = old
+  say(f"batch: applied {len(ops)} operations")

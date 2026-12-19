@@ -1,0 +1,23 @@
+OK
+OK 1
+OK 2
+OK 1
+id | first | last  | phone    |  age
+---+-------+-------+----------+-----
+ 1 | Ann   | NULL  | NULL     | NULL
+ 2 | John  | Smith | NULL     | NULL
+ 3 | Jane  | Doe   | NULL     | NULL
+ 4 | NULL  | NULL  | 555-0100 |   41
+(4 rows)
+ERROR: no such column: nickname
+ERROR: column listed twice in INSERT: id
+ERROR: row 1 has 1 values but 2 columns were given
+ERROR: row 2 has 3 values but 2 columns were given
+ERROR: row 1 has 2 values but 5 columns were given
+id | first
+---+------
+ 1 | Ann
+ 2 | John
+ 3 | Jane
+ 4 | NULL
+(4 rows)

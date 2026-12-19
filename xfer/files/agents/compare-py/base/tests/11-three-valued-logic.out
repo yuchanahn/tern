@@ -1,0 +1,36 @@
+OK
+OK 5
+id | both_one | either_one | not_b
+---+----------+------------+------
+ 1 | TRUE     | TRUE       | FALSE
+ 2 | FALSE    | TRUE       | TRUE
+ 3 | NULL     | TRUE       | NULL
+ 4 | FALSE    | NULL       | NULL
+ 5 | NULL     | NULL       | NULL
+(5 rows)
+id
+--
+ 1
+ 2
+(2 rows)
+id
+--
+ 1
+ 4
+(2 rows)
+tn   | fn    | t_or_n | f_or_n
+-----+-------+--------+-------
+NULL | FALSE | TRUE   | NULL
+(1 row)
+not_null | not_true | not_false
+---------+----------+----------
+NULL     | FALSE    | TRUE
+(1 row)
+eq   | ne   | lt
+-----+------+-----
+NULL | NULL | NULL
+(1 row)
+ERROR: AND expects BOOLEAN, got INT
+ERROR: NOT expects BOOLEAN, got TEXT
+ERROR: OR expects BOOLEAN, got INT
+ERROR: cannot compare BOOLEAN with INT

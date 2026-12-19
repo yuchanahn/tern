@@ -1,0 +1,48 @@
+OK
+OK 6
+id | t            | l             | r
+---+--------------+---------------+--------------
+ 1 | <hello>      | <hello   >    | <   hello>
+ 2 | <no-pad>     | <no-pad>      | <no-pad>
+ 3 | <>           | <>            | <>
+ 4 | <>           | <>            | <>
+ 5 | NULL         | NULL          | NULL
+ 6 | <two  words> | <two  words > | < two  words>
+(6 rows)
+id |  len
+---+-----
+ 1 |    5
+ 2 |    6
+ 3 |    0
+ 4 |    0
+ 5 | NULL
+ 6 |   10
+(6 rows)
+tabs_kept | underscores | untouched
+----------+-------------+----------
+        5 | __x__       |         4
+(1 row)
+id
+--
+ 3
+ 4
+(2 rows)
+OK 6
+id | b
+---+-------------
+ 1 | <hello>
+ 2 | <no-pad>
+ 3 | <>
+ 4 | <>
+ 5 | NULL
+ 6 | <two  words>
+(6 rows)
+lower_call
+----------
+mixed Case
+(1 row)
+ERROR: function TRIM expects TEXT, got REAL
+ERROR: function LTRIM expects TEXT, got BOOLEAN
+ERROR: function RTRIM expects TEXT, got INT
+ERROR: function TRIM expects 1 argument, got 2
+ERROR: function RTRIM expects 1 argument, got 0

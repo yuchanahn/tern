@@ -1,0 +1,35 @@
+OK
+OK 6
+COUNT(*) | COUNT(qty) | SUM(qty) | AVG(qty) | MIN(price) | MAX(price)
+---------+------------+----------+----------+------------+-----------
+       6 |          5 |       25 |      5.0 |        1.5 |        4.0
+(1 row)
+region | orders | units | avg_price
+-------+--------+-------+----------
+north  |      3 |    14 |       2.5
+south  |      2 |    11 |       1.5
+east   |      1 |  NULL |      2.25
+(3 rows)
+product | low | high | first_region
+--------+-----+------+-------------
+ink     |   3 |    7 | north
+pad     |   1 |    1 | east
+pen     |   4 |   10 | north
+(3 rows)
+region | units
+-------+------
+north  |     4
+east   |  NULL
+(2 rows)
+n | total | avg
+--+-------+-----
+0 | NULL  | NULL
+(1 row)
+count(*) | sum(qty)
+---------+---------
+       3 |       14
+(1 row)
+mid
+---
+1.5
+(1 row)

@@ -1,0 +1,35 @@
+cmd_help(args) =
+  docs = {"put": "ti put REF --file PAYLOAD [--after REF]   (payload on stdin without --file)\nReplaces item REF with the payload, or adds it when REF is new (--after places it). REF may be a method: PATH:Class.method (or Class.method) replaces just that method, or adds it to the class; a payload written at column 0 is indented to fit.\nExample: ti put main.tn:greet --after main.tn:main --file greet.txt",
+          "show": "ti show REF... [--all]   (a path glob such as 'minidb/*' gives an outline of those files: items and class methods with line counts; --all their text)\nREF is PATH:NAME, a unique NAME, a PATH (a file over 400 lines shows as an outline; --all for its text), Class.method or PATH:Class.method (one method of a class), or REF@COMMIT.\nExample: ti show main.tn:greet; ti show Parser.parse_select",
+          "edit": "ti edit REF --old TEXT --new TEXT   or   ti edit REF --file BLOCKS (or blocks on stdin)\nReplaces text inside one item, file or method (REF as in show; Class.method limits the search to that method). OLD must occur exactly once there. Several edits: a file of blocks, each:\n<<<<<<< old\nlines to find\n=======\nlines to put there\n>>>>>>> new\nThe file is split into items again afterwards, so an edit may add or remove definitions.",
+          "replace": "ti replace OLD NEW [GLOB...] [--word]\nReplaces OLD by NEW in every item of the matching files (default: all text files); --word matches whole identifiers only (a rename).",
+          "write": "ti write PATH --file FILE   (or the text on stdin)\nCreates or replaces a whole file; it is split into items.",
+          "files": "ti files [GLOB]\nLists files: bytes, item count, path.",
+          "ls": "ti ls [GLOB | PATHGLOB:NAMEGLOB] [-l]\nLists items (kind, ref, tags). Example: ti ls 'minidb/*:parse_*'",
+          "grep": "ti grep REGEX [GLOB] [-i]\nPrints PATH:ITEM:LINE: text for matching lines. Python regex syntax (a|b); grep's \\| works too. -i ignores case.",
+          "deps": "ti deps NAME\nItems that NAME uses.",
+          "callers": "ti callers NAME\nItems that use NAME.",
+          "pack": "ti pack NAME [--depth N] [-c]\nThe item and one line per item it uses; --depth 1 adds their text; -c the lines that call it.",
+          "rm": "ti rm REF\nRemoves an item, or a whole file when REF is a path.",
+          "mv": "ti mv PATH NEWPATH\nRenames a file.",
+          "run": "ti run PROGRAM [OPTIONS] [-- ARGS]   (stdin is passed to the program)\nBuilds PROGRAM from the items (meta build) and runs it. Example: ti run main < input.txt; ti run main -- input.txt",
+          "build": "ti build PROGRAM [-o OUT] [--target linux|windows] [--self]\nBuilds an executable from the items.",
+          "check": "ti check PROGRAM checks/SUITE.json [NAME] [--self]   |   ti check PROGRAM checks/SUITE.json --add NAME --file INPUT\nRuns each case of the suite (a JSON list of {\"name\", \"input\", \"expect\", \"args\", \"exit\", \"stderr\"}; fixtures are checks/ paths); NAME runs only cases whose name contains it. A failing case is shown by name with a diff of expected and actual output.\n--add NAME --file INPUT adds a case in one step: INPUT is stored as checks/NAME.EXT, the program runs on it, and what it prints is stored as checks/NAME.out (review it: it becomes the expected output). It refuses a NAME that exists; INPUT keeps its extension (.in if it has none).",
+          "batch": "ti batch --file PLAN.json\nSeveral puts and writes at once; each op has inline text or a file to read it from. Example plan: {\"ops\":[{\"put\":\"main.tn:greet\",\"after\":\"main.tn:main\",\"text\":\"greet() = print(1)\"},{\"put\":\"main.tn:Cls.method\",\"file\":\"tmp/m.txt\"},{\"write\":\"note.txt\",\"text\":\"hello\"}]}\nSaves only after all operations succeed; does not commit.",
+          "commit": "ti commit -m MESSAGE\nRecords pending changes on the selected branch; inspect with ti diff --stat first.",
+          "status": "ti status\nBranch, head and the items changed since the last commit.",
+          "diff": "ti diff [COMMIT [COMMIT]] [PATH...] [--stat]\nItem diffs (none: last commit against the work tree).",
+          "log": "ti log\nCommits, newest first.",
+          "branch": "ti branch [NAME] [-d]\nLists branches, creates NAME from the current one, or deletes it with -d (or --delete). Use one with -b NAME before any command.",
+          "merge": "ti merge BRANCH [--abort] [--no-build]\nThree-way, item-level merge into the selected branch; builds affected programs before committing.",
+          "meta": "ti meta KEY [VALUE]\nReads or sets a setting, e.g. ti meta build (programs and their files in build order).",
+          "export": "ti export PATH  (one file to stdout)  or  ti export -o DIR\nWrites files out of the database."}
+  if not args:
+    say("ti [-b BRANCH] COMMAND ...   (ti help COMMAND for details and examples; ti guide agent for the workflow)")
+    for k in ["show", "ls", "files", "grep", "pack", "deps", "callers", "edit", "put", "write", "replace", "rm", "mv", "batch", "run", "build", "check", "status", "diff", "commit", "log", "branch", "merge", "meta", "export"]
+      say("  " + docs[k].split("\n")[0])
+    say("Workflow: ti show 'DIR/*' (outline) -> ti show Class.method or NAME -> ti edit REF --old/--new (or put) -> ti check -> ti diff --stat -> ti commit -m MSG. --file - reads stdin.")
+    say("REF: PATH:NAME | NAME | PATH | Class.method | PATH:Class.method | REF@COMMIT. A loose top-level statement is an item named _stmtN; a new one can be put under any unused name (it gets its _stmt name) or added by editing the item before it.")
+    ret nil
+  if len(args) != 1 or args[0] not in docs: fail("help [" + "|".join(sorted(docs)) + "]")
+  say(docs[args[0]])

@@ -1,0 +1,45 @@
+OK
+OK 5
+student
+-------
+amir
+bea
+cho
+(3 rows)
+student
+-------
+amir
+dov
+(2 rows)
+student
+-------
+bea
+cho
+(2 rows)
+student
+-------
+bea
+cho
+(2 rows)
+student | honors
+--------+-------
+amir    | TRUE
+bea     | FALSE
+cho     | TRUE
+dov     | FALSE
+eli     | NULL
+(5 rows)
+inside | reversed | edge
+-------+----------+-----
+TRUE   | FALSE    | TRUE
+(1 row)
+n1   | n2
+-----+------
+NULL | FALSE
+(1 row)
+student
+-------
+cho
+(1 row)
+ERROR: cannot compare INT with TEXT
+ERROR: syntax error at end of input

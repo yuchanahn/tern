@@ -1,0 +1,34 @@
+OK
+OK 6
+page  | hits | known | timed
+------+------+-------+------
+/home |    3 |     2 |     3
+/docs |    2 |     1 |     0
+/blog |    1 |     1 |     1
+(3 rows)
+compared | slow | ones | nothing
+---------+------+------+--------
+       4 |    2 |    6 |       0
+(1 row)
+page  | timed
+------+------
+/docs |     0
+(1 row)
+COUNT(*)
+--------
+       0
+(1 row)
+c
+-
+0
+(1 row)
+Count(*) | count(page)
+---------+------------
+       3 |           3
+(1 row)
+plus_one | times_ten
+---------+----------
+       7 |        60
+(1 row)
+ERROR: function COUNT expects 1 argument, got 0
+ERROR: function COUNT expects 1 argument, got 2

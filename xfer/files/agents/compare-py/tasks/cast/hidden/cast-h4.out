@@ -1,0 +1,45 @@
+OK
+OK 3
+code | priority | hours
+-----+----------+------
+10   |        3 |   1.5
+100  |        2 |  0.25
+9    |        1 |   2.0
+(3 rows)
+code
+----
+9
+10
+100
+(3 rows)
+code
+----
+100
+10
+(2 rows)
+OK 2
+code | priority
+-----+---------
+10   |        1
+100  |        0
+9    |        1
+(3 rows)
+OK 3
+code | hours
+-----+------
+9    |   9.5
+10   |  10.5
+100  | 100.5
+(3 rows)
+ERROR: cannot cast 'x' to INT
+ERROR: cannot cast '10z' to INT
+code | priority
+-----+---------
+10   |        1
+100  |        0
+9    |        1
+(3 rows)
+mix
+---
+ 10
+(1 row)

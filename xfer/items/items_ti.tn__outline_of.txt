@@ -1,0 +1,23 @@
+# The outline of a file: one line per item (lines, first line of code; loose statements and documents by name),
+# and under a class one indented line per method (lines, signature); show Class.method reads one.
+outline_of(t, p) =
+  out = []
+  for it in man(t, p)
+    body = get_blob(it[2])
+    sg = sig_of(body)
+    lead = "" if it[1] in ["fn", "class", "var", "low"] else it[0] + ": "
+    out.append(f"{body.count(chr(10)):4d} {lead}{sg[:120]}".rstrip())
+    txt = catch(() => unutf8(body), nil)
+    if txt != nil and it[1] == "class"
+      for m in member_names(txt)
+        sp = member_span(txt, m)
+        if sp == nil or not sp[3]: continue
+        seg = txt[sp[0]:sp[1]]
+        ms = ""
+        for l in seg.split("\n")
+          s = l.strip()
+          if s != "" and not s.startswith("#") and not s.startswith("@")
+            ms = s
+            break
+        out.append(f"     {seg.count(chr(10)):4d} {ms[:110]}".rstrip())
+  out

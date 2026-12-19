@@ -1,0 +1,32 @@
+cmd_edit(t, args, opt, data) =
+  if not args: fail("edit REF (--old TEXT --new TEXT, or edit blocks on stdin)")
+  eds = edit_list(opt, data)
+  mr = member_ref(t, args[0])
+  rs = [(mr[0], mr[1])] if mr != nil else resolve(t, args[0])
+  p = rs[0][0]
+  its = man(t, p)
+  texts = catch(() => [unutf8(get_blob(it[2])) for it in its], nil)
+  if texts == nil: fail(p + " is not text")
+  tails = [unutf8(it[3]) for it in its]
+  if len(rs) == 1 and (len(its) > 1 or mr != nil)
+    i = rs[0][1]
+    pre = "".join([texts[k] + tails[k] for k in range(i)])
+    span = texts[i]
+    post = tails[i] + "".join([texts[k] + tails[k] for k in range(i + 1, len(its))])
+    if mr != nil
+      pre = pre + span[:mr[3]]
+      post = span[mr[4]:] + post
+      span = span[mr[3]:mr[4]]
+  else
+    pre = ""
+    span = "".join([texts[k] + tails[k] for k in range(len(its))])
+    post = ""
+  for e in eds
+    if e[0] == "": fail("an edit with empty old text (to add an item use put)")
+    n = span.count(e[0])
+    if n == 0: fail("not found in " + args[0] + ": " + repr(e[0][:120]) + " (show it to see the current text)")
+    if n > 1: fail(f"found {n} times in {args[0]}: " + repr(e[0][:120]) + " (include more of the text around it)")
+    span = span.replace(e[0], e[1])
+  before = [it[0] for it in its]
+  set_man(t, p, file_items(p, utf8(pre + span + post)))
+  say(f"edited {args[0]} ({len(eds)} edit{'s' if len(eds) > 1 else ''})" + split_note(t, p, before))

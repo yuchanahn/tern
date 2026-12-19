@@ -106,6 +106,11 @@ words = IN.lower().findall(r'[a-z]+')
 for w, c in words.tally.items().sort(key=p => (-p[1], p[0])): print(w, c)
 ```
 `IN` is all of stdin, `x.f` is a dot call that needs no parentheses, `tally` counts items, `p => ...` is a lambda. Plain Python also works as written. To teach a model Tern, put `SPEC.md` in its context.
+For DB-native CLI regression tests, run **ti check PROGRAM checks/suite.json**. It builds once and compares stdout, stderr and exit exactly (15-second timeout per case). Example suite:
+
+    [{"args":["--short",{"file":"checks/input.txt"}],"expect":"checks/output.txt"}]
+
+Optional **input** passes a fixture on stdin; **stderr** defaults to empty and **exit** to 0. Fixtures are exact files stored under **checks/**. File arguments are copied to temporary build storage and removed. Like **ti run**, this executes trusted project code with your normal access.
 
 ## FAQ
 **Why not just use Python?** For writing code, phase 1 says Python is about as good. That is the reason for phase 2: the gains left are in how a codebase is stored, built and depended on, not in the language. Tern's compiler stays useful as a native, limit-free runtime for Python-style code written by models.

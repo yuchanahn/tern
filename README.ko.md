@@ -21,7 +21,7 @@
 
 ```
 bin/ti files                       # 프로젝트에 무엇이 있는지
-bin/ti show compiler/ternc.tn:lex  # 아이템 하나
+bin/ti show compiler/front.tn:lex  # 아이템 하나
 bin/ti pack p_if                   # 아이템과 그것이 의존하는 것
 bin/ti log                         # 이력
 bin/ti export -o tree              # 빌드하거나 읽을 파일
@@ -80,12 +80,12 @@ bin/ti export -o tree              # 빌드하거나 읽을 파일
 - 첫 단계: 측정 도구와 S3(생성된 지도), 그다음 B1(설정 없는 빌드). 둘 다 학습 데이터가 본 적 없는 변화를 요구하지 않습니다.
 
 ## 1단계 결과: 언어
-언어로서의 Tern은 C를 거쳐 네이티브 코드로 컴파일되는 Python 3에, 토큰을 아끼는 몇 가지 축약형을 더한 것입니다. 컴파일러는 Tern 자체로 작성되어 셀프 호스팅됩니다. gcc만으로 C 시드에서 빌드되며, 자기 자신을 바이트 단위까지 그대로 재현합니다.
+언어로서의 Tern은 Python 3에 토큰을 아끼는 몇 가지 축약형을 더한 것으로, 정적 x86-64 리눅스 ELF로 곧바로 컴파일됩니다. 컴파일러와 런타임은 모두 순수 Tern입니다. `compiler/front.tn`, `x64.tn`, `gen.tn`, `tnc.tn`이 프런트엔드와 x86-64 부호화, 코드 생성을 담당하고 `compiler/rt_*.tn`이 런타임입니다. 어느 단계에도 C 컴파일러, 어셈블러, 링커는 필요하지 않습니다.
 
 - **토큰 효율, 약간:** 11회 중 9회에서 같은 모델이 쓴 Python보다 2~23% 짧았습니다. Python에 가장 가까운 v5는 거의 같았습니다.
 - **Python 호환:** 평가자가 쓴 Python 풀이 105개 중 104개가 Tern에서 그대로 실행됩니다.
-- **네이티브, 빠름:** Boehm GC 런타임과 GMP 큰 정수를 쓰는 C로 컴파일됩니다. 재귀 한도도, 정수 자릿수 한도도 없습니다.
-- **셀프 호스팅 컴파일러:** `compiler/ternc.tn`은 자기 자신을 C로 컴파일하고 고정점에 도달합니다(2단계 == 3단계).
+- **네이티브, 빠름:** 순수 Tern 런타임(마킹 앤 스위프 GC, Lehmer 큰 정수, 정규식 엔진, 수학, 날짜/시간, 직접 리눅스 시스템 호출)에서 정적 x86-64 ELF로 곧장 링크됩니다. 재귀 한도도, 정수 자릿수 한도도 없습니다.
+- **셀프 호스팅 컴파일러:** `compiler/front.tn` + `x64.tn` + `gen.tn` + `tnc.tn`으로 이루어진 `tnc`는 자신의 코드를 ELF로 컴파일하며, tnc2와 tnc3가 바이트 단위로 같습니다.
 - **프롬프트에 들어갈 만큼 작은 명세:** v5 언어 레퍼런스 전체(`v5/SPEC.md`)가 약 1,800토큰입니다.
 
 강한 모델 하나가 공개되지 않은 문제 세트를 Tern과 Python 양쪽으로 풀었습니다. 토큰은 레거시 Claude BPE 토크나이저로, 주석과 빈 줄을 뺀 뒤 셉니다. "손익분기"는 짧아진 풀이가 명세의 토큰 값을 갚으려면 한 컨텍스트에 문제가 몇 개 들어가야 하는지입니다. 원본 데이터: `eval/<run>/metrics.md`, `metrics.json`, `FEEDBACK.md`.
@@ -110,11 +110,11 @@ bin/ti export -o tree              # 빌드하거나 읽을 파일
 - 표면 문법은 이미 토큰 바닥에 가깝습니다(`research/`). 지렛대는 언어에 있지 않고, 그래서 2단계가 있습니다.
 
 ## 빠른 시작 (1단계 언어)
-리눅스 x86-64(또는 WSL), gcc, libgc-dev, libgmp-dev, libpcre2-dev가 필요합니다(Debian/Ubuntu: `apt install gcc libgc-dev libgmp-dev libpcre2-dev`).
+리눅스 x86-64(또는 WSL)이면 되고, C 컴파일러나 어셈블러, 링커, 시스템 라이브러리를 설치할 필요가 없습니다.
 ```
 git clone https://github.com/yuchanahn/tern && cd tern
 bin/ti export -o tree && cd tree   # tern.db에서 프로젝트 파일 꺼내기
-sh compiler/build.sh             # C 시드에서 컴파일러를 빌드 (약 20초)
+sh compiler/build.sh             # seed/tnc에서 부트스트랩하고 tnc2 == tnc3를 확인 (약 20초)
 sh v5/tern prog.tn < input.txt   # 컴파일(캐시됨) 후 실행
 ```
 Tern으로 쓴 단어 빈도 프로그램(50토큰, 관용적인 Python으로는 66토큰):
@@ -139,7 +139,7 @@ for w, c in words.tally.items().sort(key=p => (-p[1], p[0])): print(w, c)
 경로는 내보낼 때 쓰는 이름일 뿐, 코드가 보관되는 장소가 아닙니다.
 - `vN/SPEC.md` — 버전 N의 언어 레퍼런스(그 자체로 완결, 모델이 Tern을 배우는 문서). 최신: `v5/`
 - `v2/tern` … `v5/tern` — 실행기(v2–v4는 예전 문자열 보간 규칙인 `TERN_COMPAT=4`로 실행)(네이티브 컴파일러는 `compiler/`); v0/v1 인터프리터는 현재 상태에서 빠짐(이력에 있음: `bin/ti log`)
-- `compiler/` — 셀프 호스팅 네이티브 컴파일러와 C 런타임, `compiler/README.md` 참고
+- `compiler/` — 셀프 호스팅 네이티브 컴파일러(`front.tn`, `x64.tn`, `gen.tn`, `tnc.tn`)와 순수 Tern 런타임(`rt_*.tn`), `compiler/README.md` 참고
 - `items/` — `ti.tn`(Tern으로 쓴 데이터베이스 도구, `bin/ti`로 빌드됨)와 `DESIGN.md`
 - `CHANGES.md` — 버전 사이에 무엇이 왜 바뀌었는지
 - `bench/` … `bench5/`의 `problems/<key>/` — 문제 세트(`problem.md` + `tests/`): 기본 25문제, 이어서 공개되지 않은 세트로 더 어려운 15문제, 언어 자체가 위험 요소인 10문제, 규칙이 많은 긴 10문제, 상태 기반 시뮬레이션과 파서 10문제

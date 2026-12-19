@@ -12,13 +12,14 @@ Phase 1 built and measured a programming language for LLMs. Its main finding was
 | 2. Codebase | Can a codebase organized for LLMs instead of humans make agents faster, cheaper and more often right? | started: this project lives in one database with branches, item-level merges and builds from items (below) |
 
 ## This repository is one database
-There are no source folders here. The whole project (compiler, runtime, language reference, tools, and its full history) is one database file, `tern.db`, in Tern's own format. Git carries it in 4 MB pieces (`db/`): the file only grows at its end, so a push adds what was appended, and `ti` puts the pieces back together on first use after a clone or pull. Agents work on it through `ti`, a tool written in Tern (`bin/ti` is its Linux x86-64 build, `bin/ti.exe` its Windows x64 build); files and folders exist only as views exported from it. Git is kept only to carry the database between machines and to host this page, the license and sponsorship.
+There are no source folders here. The whole project (compiler, runtime, language reference, tools, and its full history) is one database file, `tern.db`, in Tern's own format. Git carries it in 4 MB pieces (`db/`): the file only grows at its end, so a push adds what was appended, and `ti` puts the pieces back together on first use after a clone or pull. One machine writes the pieces; work from anywhere else comes back as a bundle or goes through `ti serve`, never as a second copy of the file. Agents work on it through `ti`, a tool written in Tern (`bin/ti` is its Linux x86-64 build, `bin/ti.exe` its Windows x64 build); files and folders exist only as views exported from it. Git is kept only to carry the database between machines and to host this page, the license and sponsorship.
 
 - An **item** is the unit of code: one top-level definition with its comments (Tern and Python are split this way), or one whole file for everything else. Items have names, tags, computed dependencies and their own history.
 - **Versions** live in the database: `ti commit`, `ti log`, `ti diff`, `ti checkout`. The git history before the switch was imported, all six commits.
 - **Branches copy nothing.** A branch is a few refs; it costs only the items it changes, so parallel agents need no worktrees or folder copies. Each command names its branch (`-b NAME`), so agents on different branches never touch each other's state, and two writers on one branch are refused rather than silently merged.
 - **Merges are item by item.** Different items never conflict, only the same item changed on both sides. A merge also reports items that use something the other side changed or removed, builds the affected programs and commits only if they build; compile errors point at `path:item:line`.
 - **Builds read items, not folders.** `ti build` and `ti run` compile a program straight from a branch's items; `ti bootstrap` rebuilds the compiler from its seed item and checks its fixed point. Executables are cached by content.
+- **Work travels as bundles, or stays on one server.** 	i -b NAME bundle FILE writes what the branch added since it left main (its commits, changed items and refs; usually a few KB) and `ti fetch FILE` checks every hash, refuses a damaged or incomplete bundle, appends and sets the branch, so `ti merge NAME` lands it as usual. `ti serve` gives the database to agents elsewhere: `ti -r HOST:PORT COMMAND` (or `TI_REMOTE`) runs any command there, `ti mcp` included, with a shared token (`TI_TOKEN`) and an encrypted channel (X25519, ChaCha20-Poly1305).
 - **Agents use it as tools.** `ti mcp` serves the same commands over MCP (pack, show, put, commit, branch, merge, build, run, ...).
 - **Views**: `ti export -o DIR` writes the files for a build; `ti pack NAME` gives an agent one item and everything it depends on (for the compiler's median function, 5.6% of the program); `ti publish .` writes the few files git carries.
 - Contents are content-addressed (SHA-256) and deflate-compressed, both implemented in Tern: 97.6 MB of files and history in a 36 MB database. Every exported file is byte-identical to what git held.
@@ -32,6 +33,8 @@ bin/ti branch fix-x                 # a branch; then: bin/ti -b fix-x put REF < 
 bin/ti merge fix-x                  # into main, item by item
 bin/ti run tok README.md            # build from items and run
 bin/ti mcp                          # the same, as MCP tools for an agent
+bin/ti -b fix-x bundle fix-x.tnb   # a branch as one file; elsewhere: bin/ti fetch fix-x.tnb
+bin/ti serve --host 0.0.0.0         # the database for agents elsewhere: bin/ti -r HOST:7411 ...
 ```
 Design notes and open questions: `bin/ti show items/DESIGN.md`.
 
@@ -111,6 +114,11 @@ For DB-native CLI regression tests, run **ti check PROGRAM checks/suite.json**. 
     [{"args":["--short",{"file":"checks/input.txt"}],"expect":"checks/output.txt"}]
 
 Optional **input** passes a fixture on stdin; **stderr** defaults to empty and **exit** to 0. Fixtures are exact files stored under **checks/**. File arguments are copied to temporary build storage and removed. Like **ti run**, this executes trusted project code with your normal access.
+To add and update several files or items together, save this UTF-8 JSON as plan.json and run **ti batch --file plan.json**:
+
+    {"ops":[{"write":"demo.tn","text":"a() = 1\nb() = 2\n"},{"put":"demo.tn:c","after":"demo.tn:a","text":"c() = 3\n"}]}
+
+Without --file, batch reads UTF-8 JSON on stdin. All text is inline; no operation reads a host file or runs a command. Writes keep exact bytes; named puts retain the usual item trailing-newline convention. A failed operation does not publish the work tree. Keep ordinary single-writer coordination.
 
 ## FAQ
 **Why not just use Python?** For writing code, phase 1 says Python is about as good. That is the reason for phase 2: the gains left are in how a codebase is stored, built and depended on, not in the language. Tern's compiler stays useful as a native, limit-free runtime for Python-style code written by models.

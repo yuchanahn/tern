@@ -109,11 +109,22 @@ words = IN.lower().findall(r'[a-z]+')
 for w, c in words.tally.items().sort(key=p => (-p[1], p[0])): print(w, c)
 ```
 `IN` is all of stdin, `x.f` is a dot call that needs no parentheses, `tally` counts items, `p => ...` is a lambda. Plain Python also works as written. To teach a model Tern, put `SPEC.md` in its context.
-For DB-native CLI regression tests, run **ti check PROGRAM checks/suite.json**. It builds once and compares stdout, stderr and exit exactly (15-second timeout per case). Example suite:
+For a new CLI project on Windows PowerShell, put ti on PATH (or substitute the full ti.exe path) and run this from a fresh directory. It uses the opt-in file-reader template and writes **one named suite file** with three inline cases:
 
-    [{"args":["--short",{"file":"checks/input.txt"}],"expect":"checks/output.txt"}]
+~~~~powershell
+$ti = (Get-Command ti.exe -CommandType Application -ErrorAction Stop).Path
+$db = Join-Path (Get-Location) 'tern.db'
+& $ti --db $db init --template cli
+$OutputEncoding = [Text.UTF8Encoding]::new($false)
+$cases = '[{"name":"line","args":[{"text":"hello\n"}],"expect":{"text":"hello\n"}},{"name":"empty","args":[{"text":""}],"expect":{"text":""}},{"name":"no LF","args":[{"text":"hello"}],"expect":{"text":"hello"}}]'
+@('<<< write checks/cases.json', $cases, '>>>!') -join [char]10 | & $ti --db $db batch --blocks --stdin --check-program main --check-suite checks/cases.json
+~~~~
 
-Optional **input** passes a fixture on stdin; **stderr** defaults to empty and **exit** to 0. Fixtures are exact files stored under **checks/**. File arguments are copied to temporary build storage and removed. Like **ti run**, this executes trusted project code with your normal access.
+Expect **check: 3/3 passed** and **batch: applied 1 operations**. Keep the pipe attached directly to the pinned native executable: a PowerShell function wrapper may swallow stdin. Set $ti to the full path of your Windows executable if ti.exe is not on PATH, and $db to your existing database path when not creating a new project. The gate checks the proposed source and suite before publishing; omit the two check options to publish without testing and run **ti check main checks/cases.json** separately.
+Each **{"text":"..."}** supplies exact UTF-8 bytes. JSON **\n** means LF; omit it for no final LF. **>>>!** affects only the control block's last body newline, not newlines spelled inside JSON. A text object in **args** becomes a temporary file argument; a plain string in **args** is a literal argument. Optional **input** is stdin, **stderr** defaults to empty and **exit** to 0. File arguments are copied to temporary build storage and removed; **ti check** runs trusted project code with your normal access and a 15-second timeout per case.
+
+On an existing project, start with **ti context [PROGRAM]**: a read-only outline of the active branch, resolved modules/items, candidate suites and installed or available optional std modules. Inspect native items with **ti ls main.tn** and **ti show main.tn:main**. Use **ti put main.tn:main --file body.txt** for one named item, or a **write** block for the complete module; ti splits named items itself. In a POSIX shell on a supported host, pipe UTF-8 raw blocks in the same format or use **--file PLAN**. Use the legacy path-reference JSON form deliberately when reusing shared fixture items, e.g. **{"args":[{"file":"checks/input.txt"}],"expect":"checks/output.txt"}**.
+
 To add and update several files or items together, save this UTF-8 JSON as plan.json and run **ti batch --file plan.json**:
 
     {"ops":[{"write":"demo.tn","text":"a() = 1\nb() = 2\n"},{"put":"demo.tn:c","after":"demo.tn:a","text":"c() = 3\n"}]}
@@ -131,6 +142,43 @@ For multiline bodies without JSON quoting, use **ti batch --blocks --file plan.t
     >>>
 
 Headers start at column one and target paths in block headers cannot contain spaces. An exact **>>>** line closes a block; its own newline is not included. **>>>!** drops one trailing LF or CRLF from the body, useful for fixtures without a final newline. Prefix either sentinel with a backslash for a literal body line; on lines consisting of one or more backslashes followed by a sentinel, one backslash is removed. Other body bytes, including line endings, are preserved for write; put still applies its existing item newline convention. The default JSON form is unchanged.
+
+Use **ti std list**, **ti std help graph**, or **ti std help records** to discover opt-in standard-library modules without opening a project DB. **ti std add graph** installs **std/graph.tn** in the current branch without overwriting an existing file. Put **#!uses std/graph.tn** in the source header before calling **graph_topo({node: [dependency, ...]})**. The helper takes a mapping of string names to lists of string names. It returns prerequisites before dependents, using a FIFO ready queue seeded in string sort order; each node's newly ready dependents are appended in string sort order. Duplicate edges count once, empty input returns an empty list, and an unknown dependency or cycle signals an error rather than returning a partial order.
+
+Use **graph_analyze(mapping)** when the same dependency map also needs scheduling or validation metadata. It returns **status** ("ok", "unknown", or "cycle"), FIFO **order**, original unique incoming **counts** per node, and sorted **dependents** of each known node. **unknown** lists unique pairs **[node, dependency]** in sorted node and input dependency order; unknown nodes are checked before running topology. On a cycle, **order** is only the runnable prefix, and **blocked** lists sorted residual nodes (including downstream nodes, not necessarily all cycle members). For the original throws-on-error contract, use **graph_topo(mapping)**. Standard-library installation remains opt-in and never overwrites an existing module.
+
+For whitespace-delimited tagged input, **ti std add records** installs **std/records.tn** without replacing an existing module:
+
+    #!uses std/records.tn
+    schema = {"part": ["str", "int", ["str", ",", "-"]], "bin": ["str", "bool"]}
+    for line, tag, values in records_parse(IN, schema): print(line, tag, values)
+
+For example, `part bolt 12 new,boxed` gives `["bolt",12,["new","boxed"]]`; `part bolt 12 -` gives `["bolt",12,nil]`. Field types are raw `str`, signed ASCII base-10 `int` (at least one digit), and lowercase `true`/`false` for `bool`. A list descriptor `[type, delimiter]`, or `[type, delimiter, missing_token]`, splits one token on a literal delimiter, rejects empty elements, and returns `nil` only for the exact configured missing token. Tags, delimiters and missing tokens are nonempty and contain no whitespace; there are no comments or quotes. Rows keep source order and 1-based physical line numbers; blank lines are skipped, LF/CRLF accepted, and a trailing newline or its absence changes nothing.
+
+`records_parse` is eager: validates schema first, then either returns all rows or signals the first malformed row (line, tag and field or list-element position when applicable). To control validation order yourself, get `read = records_reader(schema)` once, then call `read(raw_line, line_number)` on each line before your application checks; a blank line returns `nil`. The parsers do not open files or impose application rules.
+
+For keyed lookup, call `tables, collisions = records_index(records_parse(IN, schema), {"part": "unique", "bin": "last"})`.
+The index does not replace or modify the ordered rows; tags absent from the mode map are simply not indexed. Each configured
+tag gets a dictionary, empty if absent. The first field is the key and the remaining fields form a list, even when only one
+or none remain. Keys can be `str`, `int`, or `bool` and use ordinary dictionary equality (`true` and `1` share a key).
+`unique` keeps the first value and reports each later collision as `[line, tag, key]` in input order; deciding whether to
+reject that result is up to the caller. `last` keeps the last value; `many` stores all value lists in order within each key.
+The input must be a list of `[positive line number, tag, values list]` rows; every indexed row must have a first field.
+This helper is included in fresh installs; **ti std add** won't overwrite an earlier module copy or local edits.
+
+Install multiple opt-in modules with **ti std add graph records**, or see both APIs at once with **ti std help graph records** (no DB needed). Multi-add validates the entire list before publishing once, rejects duplicate/unknown names and never replaces a different existing file. A byte-identical existing module is reported and left alone in multi-add; the single-module command retains its existing refusal to overwrite any occupied path. Add your own **#!uses** lines as needed; installation does not change program entry points or import modules. Use ordinary single-writer coordination.
+
+To update several existing named declarations without re-sending their module, send one **<<< replace-items PATH** block plus the usual **--check-program** and **--check-suite** options. For example, given **main.tn** containing **greet** and **label** and a versioned **checks/cases.json** suite for the expected behavior:
+
+    <<< replace-items main.tn
+    greet(name) = "Hello " + name
+
+    label() = "Ready"
+    >>>
+
+Save the block as **plan.txt**, then run **ti batch --blocks --file plan.txt --check-program main --check-suite checks/cases.json**. With a UTF-8 PowerShell pipeline as above, use **--stdin** instead of **--file plan.txt**.
+
+The checked program must load the target module. Native splitting identifies replacements by name and keeps unmentioned items and their order; this operation does not add or delete declarations. Supply whole declarations including their bodies, not signatures or an outline. Shape errors, build errors and a failing suite leave the working state untouched. Use **write** for a whole module or header change and **put** to add a named item. Do not combine this operation with a second mutation of the same module in one batch. The JSON equivalent is **{"replace-items":"main.tn","text":"..."}**.
 
 ## FAQ
 **Why not just use Python?** For writing code, phase 1 says Python is about as good. That is the reason for phase 2: the gains left are in how a codebase is stored, built and depended on, not in the language. Tern's compiler stays useful as a native, limit-free runtime for Python-style code written by models.
